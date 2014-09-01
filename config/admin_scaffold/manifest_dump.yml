@@ -1,0 +1,78 @@
+
+
+account:
+
+  list:
+    columns:
+      order: first_name,last_name,email,email_password,country,zipcode,birthday,gender,country_code,alternate_email,email_exist,facebook_account_exist,facebook_password,created_at,updated_at
+      
+  
+
+      customize:
+      
+    
+  
+        email_exist:
+        
+      
+    
+          value_type: boolean
+          
+      
+    
+    
+  
+        facebook_account_exist:
+        
+      
+    
+          value_type: boolean
+          
+      
+    
+    
+  
+  
+  
+  form:
+    columns:
+      order: first_name,last_name,email,email_password,country,zipcode,birthday,gender,country_code,alternate_email,email_exist,facebook_account_exist,facebook_password
+      
+  
+
+      customize:
+      
+    
+  
+        birthday:
+        
+      
+    
+          field_type: date
+          
+      
+    
+    
+  
+        email_exist:
+        
+      
+    
+          field_type: checkbox
+          
+      
+    
+    
+  
+        facebook_account_exist:
+        
+      
+    
+          field_type: checkbox
+          
+      
+    
+    
+  
+      
+      

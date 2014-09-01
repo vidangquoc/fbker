@@ -1,0 +1,274 @@
+<div ng-controller='AccountIndexController' >
+
+
+
+  <input type='hidden' ng-init='new_account=<%= Account.new.to_json %>' />
+
+  
+  <form class="well form-inline" id='search_form'>
+
+      
+    
+      <div class='form-group'>
+        <input type='text' ng-model='search_params.country' placeholder='Country' class='form-control' />
+      </div>
+    
+      
+    
+      <div class='form-group'>
+        <input type='text' ng-model='search_params.email_exist' placeholder='Email Exist' class='form-control' />
+      </div>
+    
+      
+    
+      <div class='form-group'>
+        <input type='text' ng-model='search_params.facebook_account_exist' placeholder='Facebook Account Exist' class='form-control' />
+      </div>
+    
+  
+    <fbutton class="btn btn-primary" ready-text='Search' busy-text='Loading...' ng-model='busy' ng-click='search()'></fbutton>
+
+    <div class='form-group pull-right' >
+      <select ng-model='params.perPage' ng-change='list()' class='per_page form-control'>
+        <option ng-repeat='num in [5, 10, 15, 20, 30, 40, 50, 60, 80, 100]' value='{{num}}' ng-selected='num==params.perPage'>{{num}}</option>        
+      </select>
+      <span class='help-inline'>items / page</span>
+    </div>    
+  </form>
+  
+  <table class='table table-bordered table-striped table-hover table-responsive'>
+    <thead>
+      <tr>
+
+        <th sortable-header sorting_handler='sort' sorted_column='email_base_name' ng-model='params.sorting' >Email Base Name</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='email_domain' ng-model='params.sorting' >Email Domain</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='email_password' ng-model='params.sorting' >Email Password</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='email_exist' ng-model='params.sorting' >Email Exist</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='facebook_password' ng-model='params.sorting' >Facebook Password</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='facebook_account_exist' ng-model='params.sorting' >Facebook Account Exist</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='first_name' ng-model='params.sorting' >First Name</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='last_name' ng-model='params.sorting' >Last Name</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='country' ng-model='params.sorting' >Country</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='zipcode' ng-model='params.sorting' >Zipcode</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='birthday' ng-model='params.sorting' >Birthday</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='gender' ng-model='params.sorting' >Gender</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='alternate_email' ng-model='params.sorting' >Alternate Email</th>
+        
+        <th>
+
+          <a href="" ng-click='add()'>Add new</a>
+
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      
+      <tr class='editable-row' ng-show='edited_account_id!=null' running-row ng-model='edited_account_id' tr-identity='identity' >
+  
+        <td>
+    
+          <input ng-model='active_account.email_base_name' error-message='account_errors.email_base_name' />
+  
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_account.email_domain' error-message='account_errors.email_domain' />
+  
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_account.email_password' error-message='account_errors.email_password' />
+  
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_account.email_exist' error-message='account_errors.email_exist' />
+  
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_account.facebook_password' error-message='account_errors.facebook_password' />
+  
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_account.facebook_account_exist' error-message='account_errors.facebook_account_exist' />
+  
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_account.first_name' error-message='account_errors.first_name' />
+  
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_account.last_name' error-message='account_errors.last_name' />
+  
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_account.country' error-message='account_errors.country' />
+  
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_account.zipcode' error-message='account_errors.zipcode' />
+  
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_account.birthday' error-message='account_errors.birthday' />
+  
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_account.gender' error-message='account_errors.gender' />
+  
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_account.alternate_email' error-message='account_errors.alternate_email' />
+  
+        </td>
+      
+        <td>
+          <span ng-show='edited_account_id==-1' ><a href="" ng-click='create()'>Create</a> |</span>
+          <span ng-show='edited_account_id!=-1' ><a href="" ng-click='update()'>Update</a> |</span>
+          <a href="" ng-click='edited_account_id=null; account_errors=null'>Cancel</a>
+        </td>
+      </tr>
+
+      
+      <tr ng-repeat="account in accounts" identity='{{account.id}}' ng-show='account.id!=edited_account_id' >        
+
+        <td>
+  
+          {{account.email_base_name}}
+  
+        </td>
+
+        <td>
+  
+          {{account.email_domain}}
+  
+        </td>
+
+        <td>
+  
+          {{account.email_password}}
+  
+        </td>
+
+        <td>
+  
+          {{account.email_exist}}
+  
+        </td>
+
+        <td>
+  
+          {{account.facebook_password}}
+  
+        </td>
+
+        <td>
+  
+          {{account.facebook_account_exist}}
+  
+        </td>
+
+        <td>
+  
+          {{account.first_name}}
+  
+        </td>
+
+        <td>
+  
+          {{account.last_name}}
+  
+        </td>
+
+        <td>
+  
+          {{account.country}}
+  
+        </td>
+
+        <td>
+  
+          {{account.zipcode}}
+  
+        </td>
+
+        <td>
+  
+          {{account.birthday}}
+  
+        </td>
+
+        <td>
+  
+          {{account.gender}}
+  
+        </td>
+
+        <td>
+  
+          {{account.alternate_email}}
+  
+        </td>
+                          
+        <td>
+          
+  
+          <a href="" ng-click='edit(account.id)'>Edit</a> |          
+          <a href="" ng-click="destroy(account.id)">Destroy</a>  
+
+
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <div style='display: inline-block'>
+    <pagination
+      items-per-page = 'params.perPage'
+      total-items="totalItems"
+      page="selectedPage"
+      max-size="10"
+      class="pagination-small"
+      boundary-links="true"
+      rotate="false"
+      num-pages="numPages"
+      on-select-page="changePage(page)"
+    >      
+    </pagination>
+  </div>
+
+</div>

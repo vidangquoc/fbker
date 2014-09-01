@@ -6,7 +6,13 @@ module FacebookerActions
   
   def select(select_field_name, value)
     page.select(value.to_s, :from => select_field_name)
-  end   
+  end
+  
+  def select_by_value(select_field_id, value)
+    within("##{select_field_id}") do
+      find("option[value='#{value}']").click
+    end
+  end
   
   def click(target)
     click_on target

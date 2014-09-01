@@ -20,10 +20,10 @@ Spork.prefork do
   # prefer to use XPath just remove this line and adjust any selectors in your
   # steps to use the XPath syntax.
   Capybara.default_selector = :css
-  #Capybara.run_server = true #Whether start server when testing
+  Capybara.run_server = false #Whether start server when testing
   Capybara.server_port = Rails.application.routes.default_url_options[:port]
-  #Capybara.default_wait_time = 5 #When we testing AJAX, we can set a default wait time
-  Capybara.ignore_hidden_elements = false #Ignore hidden elements when testing, make helpful when you hide or show elements using javascript
+  Capybara.default_wait_time = 30 #When we testing AJAX, we can set a default wait time
+  Capybara.ignore_hidden_elements = true #Ignore hidden elements when testing, make helpful when you hide or show elements using javascript
   Capybara.javascript_driver = :selenium #default driver when you using @javascript tag
   Capybara.current_driver = :selenium
   
@@ -31,17 +31,8 @@ Spork.prefork do
     Capybara::Selenium::Driver.new(app, :browser => :chrome)
   end
   
-  
-  # Remove/comment out the lines below if your app doesn't have a database.
-  # For some databases (like MongoDB and CouchDB) you may need to use :truncation instead.
-  begin
-    DatabaseCleaner.strategy = :truncation #transaction
-  rescue NameError
-    raise "You need to add database_cleaner to your Gemfile (in the :test group) if you wish to use it."
-  end  
   ActionController::Base.allow_rescue = false
-  Cucumber::Rails::Database.javascript_strategy = :truncation
-
+  #Cucumber::Rails::Database.javascript_strategy = :truncation
 
 end
 

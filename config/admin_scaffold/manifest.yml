@@ -1,0 +1,14 @@
+account:
+  
+  list:
+    columns:
+      order: email_base_name,email_domain,email_password,email_exist, facebook_password, facebook_account_exist, first_name,last_name,country,zipcode,birthday,gender,alternate_email
+      
+    form:
+      columns:
+        active: email_base_name,email_domain,email_password,email_exist, facebook_password, facebook_account_exist, first_name,last_name,country,zipcode,birthday,gender,alternate_email
+        
+    search:
+      columns:
+        order: country, email_exist, facebook_account_exist
+ 
