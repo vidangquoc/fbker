@@ -117,7 +117,7 @@ class Account < ActiveRecord::Base
   end
   
   def stop_registering_email
-    File.delete registering_email_file_path
+    File.delete registering_email_file_path if File.exists? registering_email_file_path
   end
   
   def is_email_being_registered?

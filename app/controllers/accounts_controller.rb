@@ -51,8 +51,30 @@ class AccountsController < ApplicationController
   def destroy
     respond_with Account.destroy(params[:id])   
   end
-
   
+  def register_email
+       
+    system "bundle exec cucumber -r features features/register_hotmail.feature"
+       
+    render json: Account.find(params[:id])
+        
+  end
+  
+  def stop_registering_email
+    
+    @account = Account.find(params[:id])
+    
+    success = params[:success]
+    
+    if success == 'true'
+      @account.update_attribute :email_exist, true
+    end
+    
+    @account.stop_registering_email
+    
+    render json: 'ok'
+        
+  end
   
   private
   

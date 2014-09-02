@@ -134,7 +134,34 @@ app.controller "AccountIndexController", ["$scope", "$window", "$http", "storage
       
       $scope.account_errors=response.data.errors
 
-
-
+  $scope.registering_accounts = {}
+  
+  $scope.register_email = (account_id)->
+    
+    $scope.registering_accounts[account_id] = true
+    
+    jQuery.ajax
+    
+      url: '/accounts/' + account_id + '/register_email'
+      
+    .success (response)->          
+           
+      for account, index in $scope.accounts when account.id == account_id
+               
+        $scope.accounts[index] = response            
+      
+      $scope.$digest()
+  
+  $scope.stop_registering_email = (account_id, success) ->
+    
+    $scope.registering_accounts[account_id] = false
+    
+    jQuery.ajax
+      beforeSend: (request) ->      
+          request.setRequestHeader("X-CSRF-TOKEN", jQuery("meta[name=\"csrf-token\"]").attr("content"))  
+      method: 'post'
+      url: '/accounts/' + account_id + '/stop_registering_email'
+      data: $.param({success:success})
+    
 
 ]

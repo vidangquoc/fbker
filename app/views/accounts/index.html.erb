@@ -155,7 +155,19 @@
 
         <td>
   
-          <input type='checkbox' disabled='disabled' ng-checked='account.email_exist'/>
+          <input type='checkbox' disabled='disabled' checked='checked' ng-show = 'account.email_exist'/>
+          
+          <div ng-show = '!account.email_exist'>
+            
+            <a href='#' ng-show='!registering_accounts[account.id]' ng-click= 'register_email(account.id)'>Register</a>
+            
+            <div ng-show = 'registering_accounts[account.id]' >
+              <img src='<%= image_path('loader.gif') %>' /> &nbsp;
+              <a href='#' ng-click= 'stop_registering_email(account.id, true)'>OK</a> &nbsp;&nbsp;
+              <a href='#' ng-click= 'stop_registering_email(account.id, false)'>Abort</a>
+            </div>
+            
+          </div>
   
         </td>
 
