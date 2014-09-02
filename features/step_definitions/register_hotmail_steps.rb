@@ -32,9 +32,9 @@ Then(/^The program registers a hotmail for the account$/) do
       select_by_value 'iSMSCountry', @account.country
       fillin 'iAltEmail', @account.alternate_email
       
-      #while @account.is_email_being_registered?
-      #  sleep 1
-      #end
+      while @account.is_email_being_registered?
+        sleep 1
+      end
  
     else
       

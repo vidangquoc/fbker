@@ -80,6 +80,10 @@ class Account < ActiveRecord::Base
                       'dangquocvi@outlook.com'
                       ]
   
+  COUNTRIES = {
+    'VN' => 'Vietnam'
+  }
+  
   def email
     email_base_name + '@' + email_domain
   end

@@ -2,13 +2,47 @@ account:
   
   list:
     columns:
-      order: email_base_name,email_domain,email_password,email_exist, facebook_password, facebook_account_exist, first_name,last_name,country,zipcode,birthday,gender,alternate_email
+      order: country,email_base_name,email_domain,email_exist, facebook_account_exist, email_password, facebook_password
+      customize:
+        country:
+          value_type: group
+          value_group_expression: Account::COUNTRIES
+        email_base_name:
+          header: E-name
+        email_domain:
+          header: E-domain
+        email_password:
+          header: E-pass
+        email_exist:
+          header: E-exist?
+          value_type: boolean
+        facebook_password:
+          header: F-pass
+        facebook_account_exist:
+          header: F-exist?
+          value_type: boolean
+        first_name:
+          header: F-name
+        last_name:
+          header: L-name
+        alternate_email:
+          header: A-email
       
     form:
       columns:
-        active: email_base_name,email_domain,email_password,email_exist, facebook_password, facebook_account_exist, first_name,last_name,country,zipcode,birthday,gender,alternate_email
+        active: country,email_base_name,email_domain,email_exist, facebook_account_exist, email_password, facebook_password
         
     search:
       columns:
         order: country, email_exist, facebook_account_exist
+        customize:
+          country:
+            field_type: value_group
+            value_group_expression: Account::COUNTRIES
+          email_exist:
+            field_type: boolean
+            title: E-exist?
+          facebook_account_exist:
+            field_type: boolean
+            title: F-exist?
  

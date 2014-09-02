@@ -1,6 +1,6 @@
 <div ng-controller='AccountIndexController' >
 
-
+<input type='hidden' ng-init='countries=<%= Account::COUNTRIES.to_json %>' />
 
   <input type='hidden' ng-init='new_account=<%= Account.new.to_json %>' />
 
@@ -10,19 +10,33 @@
       
     
       <div class='form-group'>
-        <input type='text' ng-model='search_params.country' placeholder='Country' class='form-control' />
+        <select ng-model='search_params.country' class='form-control'>
+  <option value='' ng-selected='!params.search.country'> -- Country -- </option>
+  <option ng-repeat='(key, value) in countries'
+          value='{{key}}'
+          ng-selected='key==params.search.country' >{{value}}
+  </option>
+</select>
       </div>
     
       
     
       <div class='form-group'>
-        <input type='text' ng-model='search_params.email_exist' placeholder='Email Exist' class='form-control' />
+        <select ng-model='search_params.email_exist' class='form-control'>
+  <option value='' ng-selected='!params.search.email_exist'> -- E-exist? -- </option>
+  <option value='0' ng-selected='params.search.email_exist=="0"' >False</option>
+  <option value='1' ng-selected='params.search.email_exist==1' >True</option>
+</select>
       </div>
     
       
     
       <div class='form-group'>
-        <input type='text' ng-model='search_params.facebook_account_exist' placeholder='Facebook Account Exist' class='form-control' />
+        <select ng-model='search_params.facebook_account_exist' class='form-control'>
+  <option value='' ng-selected='!params.search.facebook_account_exist'> -- F-exist? -- </option>
+  <option value='0' ng-selected='params.search.facebook_account_exist=="0"' >False</option>
+  <option value='1' ng-selected='params.search.facebook_account_exist==1' >True</option>
+</select>
       </div>
     
   
@@ -40,31 +54,19 @@
     <thead>
       <tr>
 
-        <th sortable-header sorting_handler='sort' sorted_column='email_base_name' ng-model='params.sorting' >Email Base Name</th>
-
-        <th sortable-header sorting_handler='sort' sorted_column='email_domain' ng-model='params.sorting' >Email Domain</th>
-
-        <th sortable-header sorting_handler='sort' sorted_column='email_password' ng-model='params.sorting' >Email Password</th>
-
-        <th sortable-header sorting_handler='sort' sorted_column='email_exist' ng-model='params.sorting' >Email Exist</th>
-
-        <th sortable-header sorting_handler='sort' sorted_column='facebook_password' ng-model='params.sorting' >Facebook Password</th>
-
-        <th sortable-header sorting_handler='sort' sorted_column='facebook_account_exist' ng-model='params.sorting' >Facebook Account Exist</th>
-
-        <th sortable-header sorting_handler='sort' sorted_column='first_name' ng-model='params.sorting' >First Name</th>
-
-        <th sortable-header sorting_handler='sort' sorted_column='last_name' ng-model='params.sorting' >Last Name</th>
-
         <th sortable-header sorting_handler='sort' sorted_column='country' ng-model='params.sorting' >Country</th>
 
-        <th sortable-header sorting_handler='sort' sorted_column='zipcode' ng-model='params.sorting' >Zipcode</th>
+        <th sortable-header sorting_handler='sort' sorted_column='email_base_name' ng-model='params.sorting' >E-name</th>
 
-        <th sortable-header sorting_handler='sort' sorted_column='birthday' ng-model='params.sorting' >Birthday</th>
+        <th sortable-header sorting_handler='sort' sorted_column='email_domain' ng-model='params.sorting' >E-domain</th>
 
-        <th sortable-header sorting_handler='sort' sorted_column='gender' ng-model='params.sorting' >Gender</th>
+        <th sortable-header sorting_handler='sort' sorted_column='email_exist' ng-model='params.sorting' >E-exist?</th>
 
-        <th sortable-header sorting_handler='sort' sorted_column='alternate_email' ng-model='params.sorting' >Alternate Email</th>
+        <th sortable-header sorting_handler='sort' sorted_column='facebook_account_exist' ng-model='params.sorting' >F-exist?</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='email_password' ng-model='params.sorting' >E-pass</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='facebook_password' ng-model='params.sorting' >F-pass</th>
         
         <th>
 
@@ -79,6 +81,15 @@
       <tr class='editable-row' ng-show='edited_account_id!=null' running-row ng-model='edited_account_id' tr-identity='identity' >
   
         <td>
+        
+          <select ng-model='active_account.country'  error-message='account_errors.country' >
+  <option value='' ng-selected='!active_account.country'> -- Country -- </option>
+  <option ng-repeat='(key, value) in countries' value='{{key}}' ng-selected='key==active_account.country' >{{value}}</option>
+</select>
+    
+        </td>
+  
+        <td>
     
           <input ng-model='active_account.email_base_name' error-message='account_errors.email_base_name' />
   
@@ -91,6 +102,18 @@
         </td>
   
         <td>
+        
+          <input type='checkbox' ng-model='active_account.email_exist'  ng-checked='active_account.email_exist' />          
+    
+        </td>
+  
+        <td>
+        
+          <input type='checkbox' ng-model='active_account.facebook_account_exist'  ng-checked='active_account.facebook_account_exist' />          
+    
+        </td>
+  
+        <td>
     
           <input ng-model='active_account.email_password' error-message='account_errors.email_password' />
   
@@ -98,61 +121,7 @@
   
         <td>
     
-          <input ng-model='active_account.email_exist' error-message='account_errors.email_exist' />
-  
-        </td>
-  
-        <td>
-    
           <input ng-model='active_account.facebook_password' error-message='account_errors.facebook_password' />
-  
-        </td>
-  
-        <td>
-    
-          <input ng-model='active_account.facebook_account_exist' error-message='account_errors.facebook_account_exist' />
-  
-        </td>
-  
-        <td>
-    
-          <input ng-model='active_account.first_name' error-message='account_errors.first_name' />
-  
-        </td>
-  
-        <td>
-    
-          <input ng-model='active_account.last_name' error-message='account_errors.last_name' />
-  
-        </td>
-  
-        <td>
-    
-          <input ng-model='active_account.country' error-message='account_errors.country' />
-  
-        </td>
-  
-        <td>
-    
-          <input ng-model='active_account.zipcode' error-message='account_errors.zipcode' />
-  
-        </td>
-  
-        <td>
-    
-          <input ng-model='active_account.birthday' error-message='account_errors.birthday' />
-  
-        </td>
-  
-        <td>
-    
-          <input ng-model='active_account.gender' error-message='account_errors.gender' />
-  
-        </td>
-  
-        <td>
-    
-          <input ng-model='active_account.alternate_email' error-message='account_errors.alternate_email' />
   
         </td>
       
@@ -168,6 +137,12 @@
 
         <td>
   
+            {{countries[account.country]}}
+  
+        </td>
+
+        <td>
+  
           {{account.email_base_name}}
   
         </td>
@@ -180,67 +155,25 @@
 
         <td>
   
+          <input type='checkbox' disabled='disabled' ng-checked='account.email_exist'/>
+  
+        </td>
+
+        <td>
+  
+          <input type='checkbox' disabled='disabled' ng-checked='account.facebook_account_exist'/>
+  
+        </td>
+
+        <td>
+  
           {{account.email_password}}
   
         </td>
 
         <td>
   
-          {{account.email_exist}}
-  
-        </td>
-
-        <td>
-  
           {{account.facebook_password}}
-  
-        </td>
-
-        <td>
-  
-          {{account.facebook_account_exist}}
-  
-        </td>
-
-        <td>
-  
-          {{account.first_name}}
-  
-        </td>
-
-        <td>
-  
-          {{account.last_name}}
-  
-        </td>
-
-        <td>
-  
-          {{account.country}}
-  
-        </td>
-
-        <td>
-  
-          {{account.zipcode}}
-  
-        </td>
-
-        <td>
-  
-          {{account.birthday}}
-  
-        </td>
-
-        <td>
-  
-          {{account.gender}}
-  
-        </td>
-
-        <td>
-  
-          {{account.alternate_email}}
   
         </td>
                           

@@ -72,7 +72,7 @@ group :test, :development do
   #gem "method_source" # to view method source code, example: ActiveRecord::Base.instance_method(:destroy).source.display  
   #gem "db_context", :git => 'git@github.com:vidaica/db_context.git'
   #gem "db_context", :path => '../db_context'
-  gem "admin_scaffold", :path => '../admin_scaffold'
+  #gem "admin_scaffold", :path => '../admin_scaffold'
   #gem 'better_errors'
   #gem 'binding_of_caller'
   gem 'bullet'

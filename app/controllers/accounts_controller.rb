@@ -57,7 +57,7 @@ class AccountsController < ApplicationController
   private
   
   def account_params
-    params.require(:account).permit(:email_base_name,:email_domain,:email_password,:email_exist,:facebook_password,:facebook_account_exist,:first_name,:last_name,:country,:zipcode,:birthday,:gender,:alternate_email)
+    params.require(:account).permit(:country,:email_base_name,:email_domain,:email_exist,:facebook_account_exist,:email_password,:facebook_password)
   end
     
 end
