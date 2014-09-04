@@ -8,6 +8,7 @@ set :ssh_options, { user: 'vidaica' }
 #after "deploy:setup", "deploy_custom:after_setup"
 #before "deploy:assets:precompile", "deploy_custom:before_precompile"
 #before "bundler:install", "deploy_custom:link_folders_to_public"
+#before :updating, 'db:backup'
 after "deploy:restart", "deploy:cleanup"
 
 # Default branch is :master
