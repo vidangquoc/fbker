@@ -11,8 +11,6 @@
 // GO AFTER THE REQUIRES BELOW.
 //
 //= require jquery
-//= require ckeditor/basepath
-//= require ckeditor/ckeditor
 //= require bootstrap/alert
 //= require bootstrap/tooltip
 //= require angular/angular
