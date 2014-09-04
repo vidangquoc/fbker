@@ -175,7 +175,7 @@ class Account < ActiveRecord::Base
     i=1
     
     while ! Account.find_by(email_base_name: base_name, email_domain: self.email_domain).nil?
-      base_name = original_name + i.to_s.rjus(3, '0')
+      base_name = original_name + i.to_s.rjust(3, '0')
       i += 1
     end
     

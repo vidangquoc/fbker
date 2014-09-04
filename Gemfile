@@ -47,7 +47,7 @@ end
 #gem "espinita"
 gem "cancan"
 gem 'devise'
-gem 'ckeditor_rails'
+#gem 'ckeditor_rails'
 gem 'angular-ui-bootstrap-rails', '0.10.0'
 gem 'bootstrap-sass', '~> 3.1.1'
 gem 'bootstrap-sass-extras'
