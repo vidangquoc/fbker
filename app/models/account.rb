@@ -124,10 +124,43 @@ class Account < ActiveRecord::Base
     File.exists? registering_email_file_path
   end
   
+  def start_registering_facebook
+    File.write registering_facebook_file_path, 'w'
+  end
+  
+  def stop_registering_facebook
+    File.delete registering_facebook_file_path if File.exists? registering_facebook_file_path
+  end
+  
+  def is_facebook_being_registered?
+    File.exists? registering_facebook_file_path
+  end
+  
+  
+  def start_login_facebook
+    File.write login_facebook_file_path, 'w'
+  end
+  
+  def stop_login_facebook
+    File.delete login_facebook_file_path if File.exists? login_facebook_file_path
+  end
+  
+  def is_facebook_being_logged?
+    File.exists? login_facebook_file_path
+  end
+  
   private
   
   def registering_email_file_path
     Rails.root.join 'tmp', "registering_email_for_account_#{id}"
+  end
+  
+  def registering_facebook_file_path
+    Rails.root.join 'tmp', "registering_facebook_for_account_#{id}"
+  end
+  
+  def login_facebook_file_path
+    Rails.root.join 'tmp', "logging_in_facebook_for_account_#{id}"
   end
   
   def random_a_password
@@ -136,7 +169,7 @@ class Account < ActiveRecord::Base
     
   def create_email_base_name
     
-    original_name = (first_name + '.' + last_name).downcase
+    original_name = (first_name + ['.', '_'].sample + last_name).downcase
     base_name = original_name
     
     i=1

@@ -51,10 +51,10 @@ class AccountsController < ApplicationController
   def destroy
     respond_with Account.destroy(params[:id])   
   end
-  
+    
   def register_email
        
-    system "bundle exec cucumber -r features features/register_hotmail.feature"
+    system "bundle exec cucumber ACCOUNT_ID=#{params[:id]} -r features features/register_hotmail.feature"
        
     render json: Account.find(params[:id])
         
@@ -72,8 +72,56 @@ class AccountsController < ApplicationController
     
     @account.stop_registering_email
     
-    render json: 'ok'
+    render json: {status: 'ok'}
         
+  end
+  
+  def register_facebook
+       
+    system "bundle exec cucumber ACCOUNT_ID=#{params[:id]} -r features features/register_facebook.feature"
+       
+    render json: Account.find(params[:id])
+        
+  end
+  
+  def stop_registering_facebook
+    
+    @account = Account.find(params[:id])
+    
+    success = params[:success]
+    
+    if success == 'true'
+      @account.update_attribute :facebook_account_exist, true
+    end
+    
+    @account.stop_registering_facebook
+    
+    render json: {status: 'ok'}
+        
+  end
+  
+  def add_facebook_friends
+       
+    system "bundle exec cucumber ACCOUNT_ID=#{params[:id]} -r features features/add_friends.feature"
+       
+    render json: {status: 'ok'}
+        
+  end
+  
+  def login_facebook
+    
+    system "bundle exec cucumber ACCOUNT_ID=#{params[:id]} -r features features/login_facebook.feature"
+       
+    render json: {status: 'ok'}
+    
+  end
+  
+  def stop_login_facebook
+    
+    Account.find(params[:id]).stop_login_facebook
+    
+    render json: {status: 'ok'}
+    
   end
   
   private

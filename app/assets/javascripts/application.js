@@ -17,7 +17,7 @@
 //= require bootstrap/tooltip
 //= require angular/angular
 //= require angular/angular-resource
-//= require angular-ui-bootstrap
+//= require angular-ui-bootstrap-tpls
 //= require angular/angular-cookies
 //= require angular/angular-local-storage
 //= require app/main

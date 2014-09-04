@@ -5,5 +5,6 @@ Feature: Add friends
   I want to 
     
   Scenario: Add friends
-    Given I have an account
-    Then Then program can login with the count and add 1 friends
+    #Given I have an account
+    When Id of an account, facebook account of which has been registered, is passed to the program
+    Then Then program can login with the count and add 5 friends

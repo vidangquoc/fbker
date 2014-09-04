@@ -134,11 +134,11 @@ app.controller "AccountIndexController", ["$scope", "$window", "$http", "storage
       
       $scope.account_errors=response.data.errors
 
-  $scope.registering_accounts = {}
+  $scope.registering_email_for_accounts = {}
   
   $scope.register_email = (account_id)->
     
-    $scope.registering_accounts[account_id] = true
+    $scope.registering_email_for_accounts[account_id] = true
     
     jQuery.ajax
     
@@ -154,14 +154,90 @@ app.controller "AccountIndexController", ["$scope", "$window", "$http", "storage
   
   $scope.stop_registering_email = (account_id, success) ->
     
-    $scope.registering_accounts[account_id] = false
+    $scope.registering_email_for_accounts[account_id] = false
     
     jQuery.ajax
       beforeSend: (request) ->      
           request.setRequestHeader("X-CSRF-TOKEN", jQuery("meta[name=\"csrf-token\"]").attr("content"))  
       method: 'post'
       url: '/accounts/' + account_id + '/stop_registering_email'
-      data: $.param({success:success})
+      data: $.param success:success
+      
     
+  $scope.registering_facebook_for_accounts = {}
+  
+  $scope.register_facebook = (account_id)->
+    
+    $scope.registering_facebook_for_accounts[account_id] = true
+    
+    jQuery.ajax
+    
+      url: '/accounts/' + account_id + '/register_facebook'
+      
+    .success (response)->          
+           
+      for account, index in $scope.accounts when account.id == account_id
+               
+        $scope.accounts[index] = response            
+      
+      $scope.$digest()
+  
+  $scope.stop_registering_facebook = (account_id, success) ->
+    
+    $scope.registering_facebook_for_accounts[account_id] = false
+    
+    jQuery.ajax
+      beforeSend: (request) ->      
+          request.setRequestHeader("X-CSRF-TOKEN", jQuery("meta[name=\"csrf-token\"]").attr("content"))  
+      method: 'post'
+      url: '/accounts/' + account_id + '/stop_registering_facebook'
+      data: $.param success:success
+      
+  
+  $scope.adding_facebook_friends_for_accounts = {}
+  
+  $scope.add_facebook_friends = (account_id) ->
+    
+    $scope.adding_facebook_friends_for_accounts[account_id] = true
+    
+    jQuery.ajax
+    
+      url: '/accounts/' + account_id + '/add_facebook_friends'
+      
+    .success (response)->          
 
+      $scope.adding_facebook_friends_for_accounts[account_id] = false
+      
+      $scope.$digest()
+  
+    
+  $scope.logging_in_facebook_accounts = {}
+  
+  $scope.login_facebook = (account_id) ->
+    
+    $scope.logging_in_facebook_accounts[account_id] = true
+    
+    jQuery.ajax
+    
+      url: '/accounts/' + account_id + '/login_facebook'
+      
+    .success (response)->          
+
+      $scope.logging_in_facebook_accounts[account_id] = false
+      
+      $scope.$digest()
+      
+  $scope.stop_login_facebook = (account_id) ->
+    
+    #$scope.logging_in_facebook_accounts[account_id] = true
+    
+    jQuery.ajax
+    
+      url: '/accounts/' + account_id + '/stop_login_facebook'
+      
+    #.success (response)->          
+
+      #$scope.logging_in_facebook_accounts[account_id] = false
+      
+      #$scope.$digest()            
 ]
