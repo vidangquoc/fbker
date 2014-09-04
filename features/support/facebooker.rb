@@ -127,12 +127,6 @@ module FacebookerFunctions
     
 end
 
-module EmailSpec::Helpers
-  alias_method :links_in_email_old, :links_in_email
-  def links_in_email(email)
-    links_in_email_old(email).collect{|link| link.sub(/\'$/,'') }
-  end  
-end
 
 World(FacebookerActions)
 World(FacebookerHelpers)
