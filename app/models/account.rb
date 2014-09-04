@@ -30,13 +30,16 @@ class Account < ActiveRecord::Base
     'Cuc',
     'Cam',
     'Chi',
+    'Chau',
     'Duyen',
     'Dao',
     'Hong',
     'Ha',
+    'Han',
     'Hanh',
     'Huong',
     'Hue',
+    'Hoa',
     'Kim',
     'Khanh',
     'Kieu',
@@ -48,8 +51,11 @@ class Account < ActiveRecord::Base
     'Na',
     'Ngoc',
     'Nga',
+    'Ngan',
+    'Giang',
     'Oanh',
     'Phuong',
+    'Suong',
     'Tu',
     'Tam',
     'Tien',
@@ -59,7 +65,8 @@ class Account < ActiveRecord::Base
     'Thuong',
     'Vien',
     'Van',
-    'Vi'
+    'Vi',
+    'Yen'
   ]
   
   VN_MALE_NAMES = [
@@ -69,16 +76,55 @@ class Account < ActiveRecord::Base
     'Bang',
     'Ban',
     'Bao',
-    'Buu'
+    'Buu',
+    'Bon',
+    'Chanh',
+    'Chinh',
+    'Cong',
+    'Chau',
+    'Chuyen',
+    'Chan',
+    'Dat',
+    'Danh',
+    'Duan',
+    'Duc',
+    'Dan',
+    'Dinh',
+    'Giang',
+    'Hoang',
+    'Hung',
+    'Ha',
+    'Hieu',
+    'Khanh',
+    'Khuong',
+    'Kham',
+    'Lam',
+    'Luu',
+    'Linh',
+    'Lanh',
+    'Manh',
+    'Man',
+    'Mao',
+    'Mung',
+    'Nam',
+    'Phuong',
+    'Phi',
+    'Phong',
+    'Phung',    
+    'Sang',
+    'Sung',
+    'Sam',
+    'Tan',
+    'Tai',
+    'Tuong',
+    'Tam',
+    'Viet',
+    'Vinh',
+    'Vi',
+    'Vien'
   ]
   
   EMAIL_DOMAINS = ['outlook.com', 'hotmail.com']
-  
-  ALTERNATE_EMAILS = [
-                      'laogiangongan@yahoo.com.vn',
-                      'dangquocvi@hotmail.com',
-                      'dangquocvi@outlook.com'
-                      ]
   
   COUNTRIES = {
     'VN' => 'Vietnam'
@@ -107,7 +153,7 @@ class Account < ActiveRecord::Base
     self.country = 'VN'
     self.zipcode = 70999
     self.birthday = random_a_birthday
-    self.alternate_email = ALTERNATE_EMAILS.sample  
+    self.alternate_email = random_an_alternate_email
     self.facebook_password = random_a_password
     
   end
@@ -185,6 +231,16 @@ class Account < ActiveRecord::Base
   
   def random_a_birthday
     Date.today - rand(31).days - (18 + rand(10)).years
+  end
+  
+  def random_an_alternate_email
+    if Account.count == 0
+      'dangquocvi@gmail.com'
+    else
+      random_account = Account.find(Account.pluck('id').sample)
+      random_account.email_base_name + '@' + random_account.email_domain
+    end
+    
   end
   
 end
