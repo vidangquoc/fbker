@@ -80,5 +80,5 @@ group :test, :development do
   gem 'capistrano-rails', '~> 1.1.0'
   gem 'capistrano-bundler', '~> 1.1.2'
   gem 'capistrano-rvm'
-  gem 'capistrano3-puma'
+  #gem 'capistrano3-puma'
 end
