@@ -61,7 +61,8 @@ gem "capybara-webkit" # for runing javasript test without opening a browser
 gem 'launchy'
 gem 'spork-rails'
 gem 'database_cleaner'
-gem "unicorn-rails"
+#gem "unicorn-rails"
+gem 'puma'
 
 group :test, :development do
   gem 'bullet'
