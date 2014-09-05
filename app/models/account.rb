@@ -152,10 +152,13 @@ class Account < ActiveRecord::Base
     self.email_password = random_a_password
     self.country = 'VN'
     self.zipcode = 70999
-    self.birthday = random_a_birthday
-    self.alternate_email = random_an_alternate_email
+    self.birthday = random_a_birthday    
     self.facebook_password = random_a_password
     
+  end
+  
+  def choose_an_alternate_email_randomly
+    choose_an_alternate_email
   end
   
   def start_registering_email
@@ -233,12 +236,17 @@ class Account < ActiveRecord::Base
     Date.today - rand(31).days - (18 + rand(10)).years
   end
   
-  def random_an_alternate_email
-    if Account.count == 0
-      'dangquocvi@gmail.com'
-    else
-      random_account = Account.find(Account.pluck('id').sample)
-      random_account.email_base_name + '@' + random_account.email_domain
+  def choose_an_alternate_email
+    
+    if !email_exist?
+      
+      alternate_email = 'dangquocvi@gmail.com'
+      if Account.where(email_exist: true).count > 0    
+        random_account = Account.find(Account.where(email_exist: true).pluck('id').sample)
+        alternate_email = random_account.email_base_name + '@' + random_account.email_domain
+      end
+      update_attribute :alternate_email, alternate_email
+      
     end
     
   end

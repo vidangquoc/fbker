@@ -8,6 +8,7 @@ Then(/^The program registers a hotmail for the account$/) do
   if ! @account.email_exist?
     
     @account.start_registering_email
+    @account.choose_an_alternate_email_randomly
     
     visit 'http://hotmail.com'
          
