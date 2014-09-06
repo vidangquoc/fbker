@@ -37,7 +37,7 @@ Then(/^Then program can login with the count and add (\d+) friends$/) do |number
       
       break if invited_people >= number_of_people_to_invite
       
-      sleep rand(2..5)
+      sleep rand(2..3)
             
     end
     

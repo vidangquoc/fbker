@@ -33,6 +33,29 @@ Spork.prefork do
   
   ActionController::Base.allow_rescue = false
   #Cucumber::Rails::Database.javascript_strategy = :truncation
+  
+  Before do |scenario|
+    # The +scenario+ argument is optional, but if you use it, you can get the title,
+    # description, or name (title + description) of the scenario that is about to be
+    # executed.
+    driver = ENV['DRIVER'].nil? ? :selenium : ENV['DRIVER'].strip.to_sym
+    Capybara.current_driver = driver
+    puts Account.first.email
+    
+  end
+  
+  After do |scenario|
+    # Do something after each scenario.
+    # The +scenario+ argument is optional, but
+    # if you use it, you can inspect status with
+    # the #failed?, #passed? and #exception methods.
+  
+    if(scenario.failed?)
+      FailScenario.create(account_id: ENV['ACCOUNT_ID'].nil? ? 0 : ENV['ACCOUNT_ID'].strip, error_type: scenario.exception.class.name, message: scenario.exception.message)
+    end
+    
+    
+  end
 
 end
 
