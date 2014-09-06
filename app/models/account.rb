@@ -198,6 +198,18 @@ class Account < ActiveRecord::Base
     File.exists? login_facebook_file_path
   end
   
+  def start_login_hotmail
+    File.write login_hotmail_file_path, 'w'
+  end
+  
+  def stop_login_hotmail
+    File.delete login_hotmail_file_path if File.exists? login_hotmail_file_path
+  end
+  
+  def is_hotmail_being_logged?
+    File.exists? login_hotmail_file_path
+  end
+  
   private
   
   def registering_email_file_path
@@ -210,6 +222,10 @@ class Account < ActiveRecord::Base
   
   def login_facebook_file_path
     Rails.root.join 'tmp', "logging_in_facebook_for_account_#{id}"
+  end
+  
+  def login_hotmail_file_path
+    Rails.root.join 'tmp', "logging_in_hotmail_for_account_#{id}"
   end
   
   def random_a_password

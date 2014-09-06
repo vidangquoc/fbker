@@ -124,6 +124,22 @@ class AccountsController < ApplicationController
     
   end
   
+  def login_hotmail
+    
+    system "bundle exec cucumber ACCOUNT_ID=#{params[:id]} -r features features/login_hotmail.feature"
+       
+    render json: {status: 'ok'}
+    
+  end
+  
+  def stop_login_hotmail
+    
+    Account.find(params[:id]).stop_login_hotmail
+    
+    render json: {status: 'ok'}
+    
+  end
+  
   private
   
   def account_params

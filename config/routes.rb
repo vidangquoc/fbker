@@ -9,6 +9,8 @@ Facebooker::Application.routes.draw do
       get :add_facebook_friends
       get :login_facebook
       get :stop_login_facebook
+      get :login_hotmail
+      get :stop_login_hotmail
     end
   end
   

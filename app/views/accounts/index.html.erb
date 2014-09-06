@@ -163,6 +163,16 @@
                 </span>
               </a>
               
+              <a ng-show='! logging_in_hotmail_accounts[account.id]' ng-click="login_hotmail(account.id)" class="list-group-item" href="#">
+                Log In Hotmail
+              </a>
+              <a ng-show='logging_in_hotmail_accounts[account.id]' ng-click="stop_login_hotmail(account.id)" class="list-group-item" href="#">
+                Stop Logging In Hotmail
+                <span class='badge'>
+                  <img src='<%= image_path('loader.gif') %>' />
+                </span>
+              </a>
+              
             </div>
           </div>
           
@@ -174,15 +184,3 @@
     <pagination boundary-links="true" class="pagination-small" items-per-page="params.perPage" max-size="10" num-pages="numPages" on-select-page="changePage(page)" page="selectedPage" rotate="false" total-items="totalItems"></pagination>
   </div>
 </div>
-
-<!--
-$('.a_button').unbind('click').click(function(){
-  var $button = $(this) 
-  var $div = $(this).next();
-  $('div:first-child', $div).unbind('click').click(function(){
-    $div.hide();
-    $button.show();
-  })
-  $div.show();
-  $button.hide();
-})-->

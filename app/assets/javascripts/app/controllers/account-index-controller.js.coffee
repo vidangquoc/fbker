@@ -229,15 +229,31 @@ app.controller "AccountIndexController", ["$scope", "$window", "$http", "storage
       
   $scope.stop_login_facebook = (account_id) ->
     
-    #$scope.logging_in_facebook_accounts[account_id] = true
-    
     jQuery.ajax
     
       url: '/accounts/' + account_id + '/stop_login_facebook'
       
-    #.success (response)->          
-
-      #$scope.logging_in_facebook_accounts[account_id] = false
+  
+  $scope.logging_in_hotmail_accounts = {}
+  
+  $scope.login_hotmail = (account_id) ->
+    
+    $scope.logging_in_hotmail_accounts[account_id] = true
+    
+    jQuery.ajax
+    
+      url: '/accounts/' + account_id + '/login_hotmail'
       
-      #$scope.$digest()            
+    .success (response)->          
+
+      $scope.logging_in_hotmail_accounts[account_id] = false
+      
+      $scope.$digest()
+      
+  $scope.stop_login_hotmail = (account_id) ->
+    
+    jQuery.ajax
+    
+      url: '/accounts/' + account_id + '/stop_login_hotmail'
+      
 ]

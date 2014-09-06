@@ -1,3 +1,3 @@
-#threads 4,16
-#workers 1
+threads 1,1
+workers 8
 #preload_app!

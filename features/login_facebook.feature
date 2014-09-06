@@ -1,9 +1,9 @@
 @no-database-cleaner @javascript
-Feature: Register facebook
+Feature: Login facebook
   In order to 
   As an 
   I want to 
     
-  Scenario: Register facebook    
+  Scenario: Login facebook    
     When Id of an account is passed to the program
     Then The program logs in facebook for the account
