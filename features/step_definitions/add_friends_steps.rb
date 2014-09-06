@@ -5,14 +5,8 @@ end
 Then(/^Then program can login with the count and add (\d+) friends$/) do |number_of_people|
   
   number_of_people_to_invite = ENV['NUMBER_OF_PEOPLE'] ? ENV['NUMBER_OF_PEOPLE'].to_i : number_of_people.to_i
-  
-  puts number_of_people_to_invite
-  
-  visit 'https://facebook.com'
-  
-  fillin 'email', @account.email
-  fillin 'pass', @account.facebook_password
-  click 'u_0_l'
+    
+  login_facebook(@account)
   
   within('ul[role=navigation]') do
     page.all('a._1ayn')[1].click

@@ -127,7 +127,26 @@ module FacebookerFunctions
     
 end
 
+module FacebookerGroupActions
+  
+  def login_facebook(account)
+    
+    visit 'https://facebook.com'
+  
+    fillin 'email', account.email
+    fillin 'pass', account.facebook_password
+    
+    within('#loginbutton') do
+      find('input[type=submit]').click
+    end    
+    
+  end
+  
+end
+
+
 
 World(FacebookerActions)
 World(FacebookerHelpers)
 World(FacebookerFunctions)
+World(FacebookerGroupActions)

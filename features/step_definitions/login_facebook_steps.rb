@@ -6,12 +6,7 @@ Then(/^The program logs in facebook for the account$/) do
   
   @account.start_login_facebook
   
-  visit 'https://facebook.com'
-  
-  fillin 'email', @account.email
-  fillin 'pass', @account.facebook_password
-  
-  click 'u_0_l'
+  login_facebook(@account)
   
   while @account.is_facebook_being_logged?
     sleep 1
