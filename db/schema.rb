@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20140906145222) do
+ActiveRecord::Schema.define(version: 20140906152029) do
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"
@@ -37,6 +37,7 @@ ActiveRecord::Schema.define(version: 20140906145222) do
     t.string   "error_type"
     t.string   "message"
     t.datetime "created_at"
+    t.string   "scenario"
   end
 
   create_table "invited_facebook_accounts", force: true do |t|
