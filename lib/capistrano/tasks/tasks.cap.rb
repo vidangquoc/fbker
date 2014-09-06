@@ -82,3 +82,39 @@ namespace :db do
   end
   
 end
+ 
+namespace :puma do
+  
+  desc "Start the application"  
+  task :start do
+    on roles(:app) do
+      within "#{fetch(:deploy_to)}/current/" do
+        with RAILS_ENV: fetch(:stage) do
+          execute :bundle , 'exec', 'puma'          
+        end
+      end
+    end
+  end
+  
+  desc "Stop the application"
+  task :stop do
+    on roles(:app) do
+      within "#{fetch(:deploy_to)}/current/" do
+        with RAILS_ENV: fetch(:stage) do
+          execute :bundle , 'exec', "pumactl -S #{shared_path}/tmp/pids/puma.state stop"
+        end
+      end
+    end
+  end
+  
+  #desc "Restart the application"
+  #  task :restart, :roles => :app, :except => { :no_release => true } do
+  #  run "cd #{current_path} && RAILS_ENV=#{stage} bundle exec pumactl -S #{shared_path}/sockets/puma.state restart"
+  #end
+  # 
+  #desc "Status of the application"
+  #  task :status, :roles => :app, :except => { :no_release => true } do
+  #  run "cd #{current_path} && RAILS_ENV=#{stage} bundle exec pumactl -S #{shared_path}/sockets/puma.state stats"
+  #end
+
+end

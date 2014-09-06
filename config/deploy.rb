@@ -1,6 +1,10 @@
 # config valid only for Capistrano 3.1
 lock '3.1.0'
 
+set :bundle_gemfile, -> { release_path.join('Gemfile') }
+set :bundle_dir, -> { shared_path.join('bundle') }
+set :bundle_binstubs, -> { shared_path.join('bin') }
+
 set :application, 'facebooker'
 set :rails_env, 'production'
 set :ssh_options, { user: 'vidaica' }
@@ -27,7 +31,7 @@ after "deploy:restart", "deploy:cleanup"
 # set :log_level, :debug
 
 # Default value for :pty is false
-# set :pty, true
+#set :pty, true
 
 # Default value for :linked_files is []
 set :linked_files, %w{config/database.yml config/puma.rb}
