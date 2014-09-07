@@ -2,9 +2,10 @@ When(/^Id of an account, facebook account of which has been registered, is passe
   @account = Account.find(ENV['ACCOUNT_ID'])
 end
 
-Then(/^Then program can login with the count and add (\d+) friends$/) do |number_of_people|
+Then(/^The program login with the account and invites friends/) do
 
-  number_of_people_to_invite = ENV['NUMBER_OF_PEOPLE'] ? ENV['NUMBER_OF_PEOPLE'].to_i : number_of_people.to_i
+  #number_of_people_to_invite = ENV['NUMBER_OF_PEOPLE'] ? ENV['NUMBER_OF_PEOPLE'].to_i : number_of_people.to_i
+  number_of_people_to_invite = rand(3..7)
   
   invited_people = 0
 
