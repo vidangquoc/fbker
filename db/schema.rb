@@ -38,7 +38,7 @@ ActiveRecord::Schema.define(version: 20140907073608) do
     t.string   "message"
     t.datetime "created_at"
     t.string   "scenario"
-    t.string   "error_trace"
+    t.text     "error_trace"
   end
 
   create_table "invitation_batches", force: true do |t|
