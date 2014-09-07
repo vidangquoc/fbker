@@ -12,4 +12,6 @@ Then(/^The program logs in facebook for the account$/) do
     sleep 1
   end
   
+  logout_facebook
+  
 end

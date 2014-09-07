@@ -142,6 +142,38 @@ module FacebookerGroupActions
     
   end
   
+  def logout_facebook
+    
+    within('ul[role=navigation]') do
+      page.all('a._1ayn').last.click
+    end
+    
+    within('#userNavigationMenu') do
+      within('#logout_form') do
+        page.all('input[type=submit]').first.click
+      end
+    end
+    
+  end
+  
+  def to_facebook_home
+    
+    click_facebook_navigation_item(1)
+    
+  end
+  
+  def to_facebook_profile
+    
+    click_facebook_navigation_item(0)
+    
+  end
+  
+  def click_facebook_navigation_item(index)
+    within('ul[role=navigation]') do
+      page.all('a._1ayn')[index].click
+    end
+  end
+  
 end
 
 

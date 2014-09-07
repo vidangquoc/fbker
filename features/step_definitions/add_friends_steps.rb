@@ -5,45 +5,51 @@ end
 Then(/^Then program can login with the count and add (\d+) friends$/) do |number_of_people|
   
   number_of_people_to_invite = ENV['NUMBER_OF_PEOPLE'] ? ENV['NUMBER_OF_PEOPLE'].to_i : number_of_people.to_i
+
     
   login_facebook(@account)
+
   
-  within('ul[role=navigation]') do
-    page.all('a._1ayn')[1].click
-  end
+  to_facebook_home
+
      
   within('.ego_section') do
   
     find('.uiHeaderActions').click
   
   end
+
   
+  invited_people = 0
+  people = []
+
   within '#fbSearchResultsBox' do
-          
-    invited_people = 0
-    
+            
     people = parse_people_list(find('.friendBrowserCheckboxContentGrid')['innerHTML'])  
     
-    people.each do |person|
+  end
+  
+  people.each do |person|
             
-      if person.has_mutual_friends && ! InvitedFacebookAccount.find_by(facebook_account_id: person.facebook_account_id)
-        
-        find("##{person.add_button_container_id} .FriendRequestAdd").click       
-        InvitedFacebookAccount.create(account_id: @account.id, facebook_account_id: person.facebook_account_id)
-       
-        invited_people += 1
-        
-        sleep rand(2..3)
+    if person.has_mutual_friends && ! InvitedFacebookAccount.find_by(facebook_account_id: person.facebook_account_id)
+      
+      find("##{person.add_button_container_id} .FriendRequestAdd").click       
+      InvitedFacebookAccount.create(account_id: @account.id, facebook_account_id: person.facebook_account_id)
+     
+      invited_people += 1
+      
+      sleep rand(2..3)
 
-      end          
-      
-      break if invited_people >= number_of_people_to_invite
-      
-    end
+    end          
     
-    InvitationBatch.create(account_id: @account.id, invited_people: invited_people)
+    break if invited_people >= number_of_people_to_invite
     
   end
+  
+  InvitationBatch.create(account_id: @account.id, invited_people: invited_people)
+
+  
+  logout_facebook
    
 end
 
