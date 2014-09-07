@@ -50,7 +50,12 @@ Spork.prefork do
     # the #failed?, #passed? and #exception methods.
   
     if(scenario.failed?)
-      FailScenario.create(account_id: ENV['ACCOUNT_ID'].nil? ? 0 : ENV['ACCOUNT_ID'].strip, error_type: scenario.exception.class.name, message: scenario.exception.message, scenario: scenario.name)
+      FailScenario.create({
+                            account_id: ENV['ACCOUNT_ID'].nil? ? 0 : ENV['ACCOUNT_ID'].strip,
+                            error_type: scenario.exception.class.name,
+                            message: scenario.exception.message, scenario: scenario.name,
+                            error_trace: scenario.exception.backtrace
+                          })
     end
     
     

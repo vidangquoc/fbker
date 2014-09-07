@@ -46,6 +46,13 @@ module FacebookerActions
     
   end
   
+  def scroll_page_down(scroll_times = 3, wait_time = 1)
+    scroll_times.times do
+      page.execute_script "window.scrollBy(0,10000)"
+      sleep wait_time
+    end
+  end
+  
   private
   
   def show_element(target)
@@ -172,6 +179,16 @@ module FacebookerGroupActions
     within('ul[role=navigation]') do
       page.all('a._1ayn')[index].click
     end
+  end
+  
+  def from_facebook_home_to_friends_page
+    
+    within('.ego_section') do
+  
+      find('.uiHeaderActions').click
+    
+    end
+  
   end
   
 end

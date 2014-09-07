@@ -3,34 +3,77 @@ When(/^Id of an account, facebook account of which has been registered, is passe
 end
 
 Then(/^Then program can login with the count and add (\d+) friends$/) do |number_of_people|
-  
+
   number_of_people_to_invite = ENV['NUMBER_OF_PEOPLE'] ? ENV['NUMBER_OF_PEOPLE'].to_i : number_of_people.to_i
-
-    
-  login_facebook(@account)
-
-  
-  to_facebook_home
-
-     
-  within('.ego_section') do
-  
-    find('.uiHeaderActions').click
-  
-  end
-
   
   invited_people = 0
-  people = []
 
-  within '#fbSearchResultsBox' do
-            
-    people = parse_people_list(find('.friendBrowserCheckboxContentGrid')['innerHTML'])  
+  login_facebook(@account)
+    
+  if facebook_welcome_page?
+    
+    invited_people = invite_people_on_facebook_welcome_page(number_of_people_to_invite)
+    
+  else
+    
+    from_facebook_home_to_friends_page
+  
+    invited_people = invite_people_on_facebook_friends_page(number_of_people_to_invite)
     
   end
   
-  people.each do |person|
-            
+  InvitationBatch.create(account_id: @account.id, invited_people: invited_people)
+  
+  logout_facebook
+   
+end
+
+def facebook_welcome_page?
+  current_url.include?('welcome')
+end
+
+def invite_people_on_facebook_friends_page(max_number_of_people_to_invite)
+  
+  invited_people = 0
+  
+  5.times do
+    
+    invited_people += invite_facebook_people(parse_facebook_people_list_on_facebook_friends_page, max_number_of_people_to_invite - invited_people)
+    
+    break if invited_people >= max_number_of_people_to_invite
+    
+    scroll_page_down
+    
+  end
+  
+  invited_people
+  
+end
+
+def invite_people_on_facebook_welcome_page(max_number_of_people_to_invite)
+  
+  invited_people = 0
+  
+  5.times do
+    
+    invited_people += invite_facebook_people(parse_facebook_people_list_on_facebook_welcome_page, max_number_of_people_to_invite - invited_people)
+    
+    break if invited_people >= max_number_of_people_to_invite
+    
+    scroll_page_down
+    
+  end
+  
+  invited_people
+  
+end
+
+def invite_facebook_people(people_list, max_number_of_people_to_invite)
+    
+  invited_people = 0
+  
+  people_list.each do |person|
+    
     if person.has_mutual_friends && ! InvitedFacebookAccount.find_by(facebook_account_id: person.facebook_account_id)
       
       find("##{person.add_button_container_id} .FriendRequestAdd").click       
@@ -39,18 +82,48 @@ Then(/^Then program can login with the count and add (\d+) friends$/) do |number
       invited_people += 1
       
       sleep rand(2..3)
+      
+      confirm_facebook_friend_inviting_warning_if_shown
 
     end          
     
-    break if invited_people >= number_of_people_to_invite
+    break if invited_people >= max_number_of_people_to_invite
     
   end
   
-  InvitationBatch.create(account_id: @account.id, invited_people: invited_people)
+  invited_people
+    
+end
 
+def parse_facebook_people_list_on_facebook_welcome_page
   
-  logout_facebook
-   
+  people = []
+
+  within '#welcome_dashboard' do
+            
+    people = parse_facebook_people_list(find('.friendBrowserCheckboxContentGrid')['innerHTML'], :welcome)  
+    
+  end
+  
+  people
+  
+end
+
+def parse_facebook_people_list_on_facebook_friends_page
+  
+  people = []
+
+  within '#fbSearchResultsBox' do
+            
+    people = parse_facebook_people_list(find('.friendBrowserCheckboxContentGrid')['innerHTML'])  
+    
+  end
+  
+  people
+  
+end
+
+def confirm_facebook_friend_inviting_warning_if_shown()
 end
 
 
@@ -62,7 +135,7 @@ Person = Struct.new(:name, :add_button_container_id, :has_mutual_friends, :faceb
   
 end
 
-def parse_people_list(html)
+def parse_facebook_people_list(html, source = :friends_page)
   
   doc = Nokogiri::HTML.parse(html)
   
@@ -75,7 +148,9 @@ def parse_people_list(html)
     person.name                       = ( li.css('.friendBrowserNameTitle a').first.content rescue '' ).gsub(/(\s)+/,' ').strip    
     person.add_button_container_id    = ( li.css('.friendBrowserAddAsFriend').first['id'] rescue '' ).strip
     person.facebook_account_id        = person.add_button_container_id.scan(/\d+$/)[0]
-    person.has_mutual_friends         = ( li.css('.friendBrowserMarginTopTiny').first.content.strip rescue '' ) != ''    
+    
+    mutual_friends_css                = source == :friends_page ? '.friendBrowserMarginTopTiny' : '.friendBrowserContentAlignMiddle div.fsm.fwn.fcg'
+    person.has_mutual_friends         = ( li.css(mutual_friends_css).first.content.strip rescue '' ) != ''    
     
     people << person if person.name != '' and person.add_button_container_id != ''
     
