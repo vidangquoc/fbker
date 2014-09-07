@@ -4,7 +4,7 @@ end
 
 
 Then(/^The program registers a hotmail for the account$/) do
-   raise 'AAAAAAAAAAAA'
+   
   if ! @account.email_exist?
     
     @account.start_registering_email
