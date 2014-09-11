@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20140907073608) do
+ActiveRecord::Schema.define(version: 20140910151156) do
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"
@@ -51,13 +51,14 @@ ActiveRecord::Schema.define(version: 20140907073608) do
     t.string   "facebook_account_id"
     t.integer  "account_id"
     t.datetime "created_at"
+    t.string   "status",              default: "pending"
   end
 
   add_index "invited_facebook_accounts", ["facebook_account_id"], name: "index_invited_facebook_accounts_on_facebook_account_id", using: :btree
 
   create_table "system_messages", force: true do |t|
     t.string   "message_type"
-    t.string   "message"
+    t.text     "message"
     t.datetime "created_at"
   end
 

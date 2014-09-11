@@ -1,5 +1,7 @@
 class Account < ActiveRecord::Base
   
+  has_many :invited_facebook_accounts
+  
   VN_FAMILY_NAMES = [
     'Nguyen',
     'Pham',
@@ -130,6 +132,10 @@ class Account < ActiveRecord::Base
     'VN' => 'Vietnam'
   }
   
+  def pending_invited_facebook_accounts
+    invited_facebook_accounts.pending
+  end
+  
   def email
     email_base_name + '@' + email_domain
   end
@@ -155,7 +161,7 @@ class Account < ActiveRecord::Base
     self.birthday = random_a_birthday    
     self.facebook_password = random_a_password
     
-  end
+  end  
   
   def choose_an_alternate_email_randomly
     choose_an_alternate_email

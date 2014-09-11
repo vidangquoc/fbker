@@ -138,7 +138,7 @@ class AccountsController < ApplicationController
     
     render json: {status: 'ok'}
     
-  end
+  end    
   
   private
   

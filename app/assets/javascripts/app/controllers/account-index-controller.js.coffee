@@ -256,4 +256,35 @@ app.controller "AccountIndexController", ["$scope", "$window", "$http", "storage
     
       url: '/accounts/' + account_id + '/stop_login_hotmail'
       
+  
+  $scope.clean_facebook_pending_requests = (account) ->
+    
+    account.cleaning_facebook_pending_requests = true
+    
+    jQuery.ajax
+    
+      url: '/accounts/' + account.id + '/invited_facebook_accounts/clean_pending_requests'
+      
+    .success (response)->
+
+      account.cleaning_facebook_pending_requests = false
+      
+      account.facebook_pending_requests_page_ready_for_parsing = false
+      
+      $scope.$digest()
+  
+  #$scope.mark_facebook_pending_requests_page_as_ready_for_parsing = (account)->
+  #  
+  #  account.facebook_pending_requests_page_ready_for_parsing = true
+  #  
+  #  jQuery.ajax
+  #  
+  #    url: '/accounts/' + account.id + '/invited_facebook_accounts/mark_facebook_pending_requests_page_as_ready_for_parsing'
+      
+  $scope.stop_cleaning_facebook_pending_requests = (account) ->
+    
+    jQuery.ajax
+    
+      url: '/accounts/' + account.id + '/invited_facebook_accounts/stop_cleaning_pending_requests'
+      
 ]

@@ -53,6 +53,11 @@ module FacebookerActions
     end
   end
   
+  def inject_jquery_on_page
+    page.execute_script File.read( Rails.root.join 'features','support','jquery.js' )
+    page.execute_script "jQuery.noConflict();"
+  end
+  
   private
   
   def show_element(target)
@@ -131,6 +136,11 @@ module FacebookerFunctions
   def get_texts(class_name)
     page.all(".#{class_name}").map { |item| item.text() }
   end
+  
+  def facebook_welcome_page?
+    current_url.include?('welcome')
+  end
+
     
 end
 
@@ -163,6 +173,14 @@ module FacebookerGroupActions
     
   end
   
+  def open_facebook_friends_dropdown
+    
+    within('#fbRequestsJewel') do
+      find('a.jewelButton').click
+    end
+    
+  end
+  
   def to_facebook_home
     
     click_facebook_navigation_item(1)
@@ -174,6 +192,26 @@ module FacebookerGroupActions
     click_facebook_navigation_item(0)
     
   end
+    
+  def from_facebook_home_to_friends_page
+    
+    page.all('.ego_section .uiHeaderActions').first.click
+    #within('.ego_section') do
+    #
+    #  find('.uiHeaderActions').click
+    #
+    #end
+  
+  end
+
+  def to_facebook_outgoing_friend_request_page
+
+    visit 'https://www.facebook.com/friends/requests/?fcref=jwl&outgoing=1'
+
+  end
+
+  
+  private
   
   def click_facebook_navigation_item(index)
     within('ul[role=navigation]') do
@@ -181,15 +219,6 @@ module FacebookerGroupActions
     end
   end
   
-  def from_facebook_home_to_friends_page
-    
-    within('.ego_section') do
-  
-      find('.uiHeaderActions').click
-    
-    end
-  
-  end
   
 end
 

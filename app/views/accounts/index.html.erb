@@ -145,14 +145,7 @@
               <a ng-click="destroy(account.id)" class="list-group-item" href="#">     
                 Destroy     
               </a>
-              
-              <a ng-click="add_facebook_friends(account.id)" class="list-group-item" href="#">     
-                Add Facebook Friends
-                <span class='badge' ng-show='adding_facebook_friends_for_accounts[account.id]'>
-                  <img src='<%= image_path('loader.gif') %>' />
-                </span>
-              </a>
-                            
+                                   
               <a ng-show='! logging_in_facebook_accounts[account.id]' ng-click="login_facebook(account.id)" class="list-group-item" href="#">
                 Log In Facebook
               </a>
@@ -163,6 +156,26 @@
                 </span>
               </a>
               
+              <a ng-show='! account.cleaning_facebook_pending_requests' ng-click="clean_facebook_pending_requests(account)" class="list-group-item" href="#">
+                Clean Facebook P.Requests
+              </a>
+              <!--<a ng-show='account.cleaning_facebook_pending_requests' ng-click="mark_facebook_pending_requests_page_as_ready_for_parsing(account)" class="list-group-item" href="#">
+                Mark Facebook Pending Requests Page As Ready
+              </a>-->
+              <a ng-show='account.cleaning_facebook_pending_requests' ng-click="stop_cleaning_facebook_pending_requests(account)" class="list-group-item" href="#">
+                Stop Clean Facebook P.Requests
+                <span class='badge'>
+                  <img src='<%= image_path('loader.gif') %>' />
+                </span>
+              </a>
+              
+              <a ng-click="add_facebook_friends(account.id)" class="list-group-item" href="#">     
+                Add Facebook Friends
+                <span class='badge' ng-show='adding_facebook_friends_for_accounts[account.id]'>
+                  <img src='<%= image_path('loader.gif') %>' />
+                </span>
+              </a>
+                                  
               <a ng-show='! logging_in_hotmail_accounts[account.id]' ng-click="login_hotmail(account.id)" class="list-group-item" href="#">
                 Log In Hotmail
               </a>

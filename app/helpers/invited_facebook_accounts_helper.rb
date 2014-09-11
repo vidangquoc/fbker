@@ -1,0 +1,2 @@
+module InvitedFacebookAccountsHelper
+end
