@@ -10,7 +10,7 @@ Then(/^The program logs in facebook and add friends on welcome page$/) do
       
       invited_people = 0
      
-      invited_people = invite_people_on_facebook_welcome_page(number_of_people_to_invite)
+      invited_people = add_facebook_friends_on_welcome_page(number_of_people_to_invite)
           
       InvitationBatch.create(account_id: @account.id, invited_people: invited_people)
       
@@ -24,7 +24,7 @@ Then(/^The program logs in facebook and add friends on welcome page$/) do
   
 end
 
-def invite_people_on_facebook_welcome_page(max_number_of_people_to_invite)
+def add_facebook_friends_on_welcome_page(max_number_of_people_to_invite)
     
   invited_people = 0
   

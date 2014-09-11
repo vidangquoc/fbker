@@ -2,14 +2,8 @@ Then(/^The program handles facebook incoming friend requests on drop down$/) do
   
   login_facebook(@account)
   
-  begin
-  
-    handle_facebook_incoming_friend_requests_on_dropdown
+  handle_facebook_incoming_friend_requests_on_dropdown
     
-  rescue Capybara::ElementNotFound => e
-    SystemMessage.create(message_type: 'error', message: e.backtrace)
-  end
-  
   logout_facebook
   
 end
@@ -24,8 +18,9 @@ def handle_facebook_incoming_friend_requests_on_dropdown
   requests.each do |request|
     
     #TODO: check vietnamease
-    within("div[id='#{request.facebook_account_id}_1_req_aux") do
-      page.all('div.actions button').first.click
+    within("#fbRequestsFlyout .fbRequestList") do
+      buttons = page.all("div[id='#{request.facebook_account_id}_1_req_aux'] div.actions button")
+      buttons.first.click if buttons.any?
     end
     
     InvitedFacebookAccount.create(account_id: @account.id, facebook_account_id: request.facebook_account_id, status: 'confirmed')
@@ -57,4 +52,4 @@ def parse_facebook_incoming_friend_requests_on_dropdown(html)
   
 end
 
- FriendRequest = Struct.new(:name, :facebook_account_id)
+FriendRequest = Struct.new(:name, :facebook_account_id)

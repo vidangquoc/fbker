@@ -22,13 +22,13 @@ Then(/^The program login with the account and invites friends/) do
    
     if facebook_welcome_page?
       
-      invited_people = invite_people_on_facebook_welcome_page(number_of_people_to_invite)
+      invited_people = add_facebook_friends_on_welcome_page(number_of_people_to_invite)
       
     else
       
       from_facebook_home_to_friends_page
     
-      invited_people = invite_people_on_facebook_friend_requests_page(number_of_people_to_invite)
+      invited_people = add_facebook_friends_on_friend_requests_page(number_of_people_to_invite)
       
     end
     
