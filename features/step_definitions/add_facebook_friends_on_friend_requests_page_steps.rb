@@ -85,14 +85,14 @@ def invite_facebook_people(people_list, max_number_of_people_to_invite)
   
   people_list.each do |person|
     
-    if person.has_mutual_friends && ! InvitedFacebookAccount.find_by(facebook_account_id: person.facebook_account_id)
+    if person.has_mutual_friends && ! FacebookFriendRequest.find_by(facebook_account_id: person.facebook_account_id)
       
       find("##{person.add_button_container_id} .FriendRequestAdd").click       
-      InvitedFacebookAccount.create(account_id: @account.id, facebook_account_id: person.facebook_account_id)
+      FacebookFriendRequest.create(account_id: @account.id, facebook_account_id: person.facebook_account_id, request_type: 'outgoing')
      
       invited_people += 1
       
-      sleep rand(2..3)
+      sleep rand(20..30)/10.0
       
       confirm_facebook_friend_inviting_warning_if_shown
 

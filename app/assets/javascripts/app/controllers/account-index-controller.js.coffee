@@ -263,7 +263,7 @@ app.controller "AccountIndexController", ["$scope", "$window", "$http", "storage
     
     jQuery.ajax
     
-      url: '/accounts/' + account.id + '/invited_facebook_accounts/clean_pending_requests'
+      url: '/accounts/' + account.id + '/facebook_friend_requests/clean_pending_requests'
       
     .success (response)->
 
@@ -279,12 +279,12 @@ app.controller "AccountIndexController", ["$scope", "$window", "$http", "storage
   #  
   #  jQuery.ajax
   #  
-  #    url: '/accounts/' + account.id + '/invited_facebook_accounts/mark_facebook_pending_requests_page_as_ready_for_parsing'
+  #    url: '/accounts/' + account.id + '/facebook_friend_requests/mark_facebook_pending_requests_page_as_ready_for_parsing'
       
   $scope.stop_cleaning_facebook_pending_requests = (account) ->
     
     jQuery.ajax
     
-      url: '/accounts/' + account.id + '/invited_facebook_accounts/stop_cleaning_pending_requests'
+      url: '/accounts/' + account.id + '/facebook_friend_requests/stop_cleaning_pending_requests'
       
 ]

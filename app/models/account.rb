@@ -1,6 +1,6 @@
 class Account < ActiveRecord::Base
   
-  has_many :invited_facebook_accounts
+  has_many :facebook_friend_requests
   
   MAX_PENDING_FB_FRIEND_REQUESTS = 80  
   
@@ -134,17 +134,17 @@ class Account < ActiveRecord::Base
     'VN' => 'Vietnam'
   }
   
-  def pending_invited_facebook_accounts
-    invited_facebook_accounts.pending
+  def pending_facebook_friend_requests
+    facebook_friend_requests.pending
   end
   
-  def number_of_available_friend_requests_left
-    MAX_PENDING_FB_FRIEND_REQUESTS - pending_invited_facebook_accounts.count
+  def number_of_allowable_facebook_friend_requests
+    MAX_PENDING_FB_FRIEND_REQUESTS - pending_facebook_friend_requests.count
   end
   
   def number_of_friend_requests_to_send_each_session
-    avaiable_number = number_of_available_friend_requests_left
-    random_number = rand(1..2)
+    avaiable_number = number_of_allowable_facebook_friend_requests
+    random_number = rand(3..7)
     if avaiable_number <= random_number
       avaiable_number
     else
@@ -154,7 +154,7 @@ class Account < ActiveRecord::Base
   end
   
   def check_if_max_pending_fb_friend_requests_reached
-    if number_of_available_friend_requests_left == 0
+    if number_of_allowable_facebook_friend_requests == 0
       update_attribute :reach_max_pending_fb_friend_requests, true
       #TODO: send notification email
     else

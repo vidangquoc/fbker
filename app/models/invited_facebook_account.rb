@@ -1,4 +1,4 @@
-class InvitedFacebookAccount < ActiveRecord::Base
+class FacebookFriendRequest < ActiveRecord::Base
   
   REQUEST_MAX_HOURS = 18
   

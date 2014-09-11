@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20140911025206) do
+ActiveRecord::Schema.define(version: 20140911094437) do
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"
@@ -32,6 +32,16 @@ ActiveRecord::Schema.define(version: 20140911025206) do
     t.datetime "updated_at"
     t.boolean  "reach_max_pending_fb_friend_requests", default: false
   end
+
+  create_table "facebook_friend_requests", force: true do |t|
+    t.integer  "account_id"
+    t.string   "facebook_account_id"
+    t.string   "status",              default: "pending"
+    t.string   "request_type"
+    t.datetime "created_at"
+  end
+
+  add_index "facebook_friend_requests", ["facebook_account_id"], name: "index_facebook_friend_requests_on_facebook_account_id", using: :btree
 
   create_table "fail_scenarios", force: true do |t|
     t.integer  "account_id"

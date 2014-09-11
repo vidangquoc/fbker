@@ -1,0 +1,15 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  account_id: 1
+  facebook_account_id: MyString
+  status: MyString
+  request_type: MyString
+  created_at: 2014-09-11 16:44:37
+
+two:
+  account_id: 1
+  facebook_account_id: MyString
+  status: MyString
+  request_type: MyString
+  created_at: 2014-09-11 16:44:37

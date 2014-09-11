@@ -14,7 +14,7 @@ Facebooker::Application.routes.draw do
       get :stop_login_hotmail      
     end
     
-    resources :invited_facebook_accounts do
+    resources :facebook_friend_requests do
       collection do
         get :clean_pending_requests
         get :stop_cleaning_pending_requests

@@ -1,4 +1,4 @@
 require 'test_helper'
 
-class InvitedFacebookAccountsHelperTest < ActionView::TestCase
+class FacebookFriendRequestsHelperTest < ActionView::TestCase
 end

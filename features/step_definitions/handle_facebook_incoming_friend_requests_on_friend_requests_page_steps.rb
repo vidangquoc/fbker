@@ -23,7 +23,7 @@ def handle_facebook_incoming_friend_requests_on_friend_requests_page
     #  buttons.first.click if buttons.any?
     #end
     #
-    #InvitedFacebookAccount.create(account_id: @account.id, facebook_account_id: request.facebook_account_id, status: 'confirmed')
+    #FacebookFriendRequest.create(account_id: @account.id, facebook_account_id: request.facebook_account_id, status: 'confirmed', request_type: 'incomming')
     #
     #sleep [0.5, 0.6, 0.7, 0.8, 0.9, 1].sample
     

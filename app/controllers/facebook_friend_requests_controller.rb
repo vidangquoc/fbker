@@ -1,4 +1,4 @@
-class InvitedFacebookAccountsController < ApplicationController
+class FacebookFriendRequestsController < ApplicationController
   
   def clean_pending_requests
     
@@ -10,7 +10,7 @@ class InvitedFacebookAccountsController < ApplicationController
   
   def stop_cleaning_pending_requests
     
-    InvitedFacebookAccount.stop_cleaning_pending_requests(params[:account_id])
+    FacebookFriendRequest.stop_cleaning_pending_requests(params[:account_id])
     
     render json: {status: 'ok'}
     
@@ -18,7 +18,7 @@ class InvitedFacebookAccountsController < ApplicationController
   
   #def mark_facebook_pending_requests_page_as_ready_for_parsing
   #  
-  #  InvitedFacebookAccount.mark_pending_requests_page_as_ready_for_parsing(params[:account_id])
+  #  FacebookFriendRequest.mark_pending_requests_page_as_ready_for_parsing(params[:account_id])
   #  
   #  render json: {status: 'ok'}
   #  

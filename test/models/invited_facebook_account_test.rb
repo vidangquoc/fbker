@@ -1,6 +1,6 @@
 require 'test_helper'
 
-class InvitedFacebookAccountTest < ActiveSupport::TestCase
+class FacebookFriendRequestTest < ActiveSupport::TestCase
   # test "the truth" do
   #   assert true
   # end

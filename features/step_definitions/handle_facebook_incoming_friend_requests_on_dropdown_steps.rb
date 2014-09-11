@@ -13,7 +13,7 @@ def handle_facebook_incoming_friend_requests_on_dropdown
 
   open_facebook_friends_dropdown
 
-  requests = parse_facebook_incoming_friend_requests_on_dropdown(find('#fbRequestsFlyout .fbRequestList')['innerHTML'])
+  requests = parse_facebook_incoming_friend_requests_on_dropdown
   
   requests.each do |request|
     
@@ -23,7 +23,7 @@ def handle_facebook_incoming_friend_requests_on_dropdown
       buttons.first.click if buttons.any?
     end
     
-    InvitedFacebookAccount.create(account_id: @account.id, facebook_account_id: request.facebook_account_id, status: 'confirmed')
+    FacebookFriendRequest.create(account_id: @account.id, facebook_account_id: request.facebook_account_id, status: 'confirmed', request_type: 'incomming')
 
     sleep [0.5, 0.6, 0.7, 0.8, 0.9, 1].sample
     
@@ -31,9 +31,9 @@ def handle_facebook_incoming_friend_requests_on_dropdown
   
 end
 
-def parse_facebook_incoming_friend_requests_on_dropdown(html)
+def parse_facebook_incoming_friend_requests_on_dropdown
   
-  doc = Nokogiri::HTML.parse(html)
+  doc = Nokogiri::HTML.parse( find('#fbRequestsFlyout .fbRequestList')['innerHTML'] )
   
   requests = []
   
@@ -52,4 +52,4 @@ def parse_facebook_incoming_friend_requests_on_dropdown(html)
   
 end
 
-FriendRequest = Struct.new(:name, :facebook_account_id)
+ FriendRequest = Struct.new(:name, :facebook_account_id)
