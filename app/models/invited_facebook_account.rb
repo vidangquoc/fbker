@@ -24,19 +24,7 @@ class InvitedFacebookAccount < ActiveRecord::Base
   
   def self.is_pending_requests_being_cleaned?(account_id)
     File.exists? cleaning_pending_requests_file_path(account_id)
-  end
-   
-  #def self.mark_pending_requests_page_as_ready_for_parsing(account_id)
-  #  File.write pending_requests_page_ready_for_parsing_file_path(account_id), 'w'
-  #end
-  #
-  #def self.mark_pending_requests_page_as_not_ready_for_parsing(account_id)
-  #  File.delete pending_requests_page_ready_for_parsing_file_path(account_id) if File.exists? pending_requests_page_ready_for_parsing_file_path(account_id)
-  #end
-  #
-  #def self.is_pending_requests_page_ready_for_parsing?(account_id)
-  #  File.exists? pending_requests_page_ready_for_parsing_file_path(account_id)
-  #end
+  end  
   
   private
   
@@ -45,11 +33,7 @@ class InvitedFacebookAccount < ActiveRecord::Base
     def cleaning_pending_requests_file_path(account_id)
       Rails.root.join 'tmp', "cleaning_facebook_pending_requests_for_account_#{account_id}"
     end
-    
-    #def pending_requests_page_ready_for_parsing_file_path(account_id)
-    #  Rails.root.join 'tmp', "pending_requests_page_ready_for_parsing_file_path_#{account_id}"
-    #end
-    
+      
   end
   
 end

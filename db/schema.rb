@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20140910151156) do
+ActiveRecord::Schema.define(version: 20140911025206) do
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"
@@ -25,11 +25,12 @@ ActiveRecord::Schema.define(version: 20140910151156) do
     t.string   "gender"
     t.string   "country_code"
     t.string   "alternate_email"
-    t.boolean  "email_exist",            default: false
-    t.boolean  "facebook_account_exist", default: false
+    t.boolean  "email_exist",                          default: false
+    t.boolean  "facebook_account_exist",               default: false
     t.string   "facebook_password"
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.boolean  "reach_max_pending_fb_friend_requests", default: false
   end
 
   create_table "fail_scenarios", force: true do |t|
@@ -38,7 +39,7 @@ ActiveRecord::Schema.define(version: 20140910151156) do
     t.string   "message"
     t.datetime "created_at"
     t.string   "scenario"
-    t.text     "error_trace"
+    t.binary   "error_trace", limit: 16777215
   end
 
   create_table "invitation_batches", force: true do |t|
@@ -58,7 +59,7 @@ ActiveRecord::Schema.define(version: 20140910151156) do
 
   create_table "system_messages", force: true do |t|
     t.string   "message_type"
-    t.text     "message"
+    t.binary   "message",      limit: 16777215
     t.datetime "created_at"
   end
 

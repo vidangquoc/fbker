@@ -2,6 +2,8 @@ class Account < ActiveRecord::Base
   
   has_many :invited_facebook_accounts
   
+  MAX_PENDING_FB_FRIEND_REQUESTS = 80  
+  
   VN_FAMILY_NAMES = [
     'Nguyen',
     'Pham',
@@ -134,6 +136,30 @@ class Account < ActiveRecord::Base
   
   def pending_invited_facebook_accounts
     invited_facebook_accounts.pending
+  end
+  
+  def number_of_available_friend_requests_left
+    MAX_PENDING_FB_FRIEND_REQUESTS - pending_invited_facebook_accounts.count
+  end
+  
+  def number_of_friend_requests_to_send_each_session
+    avaiable_number = number_of_available_friend_requests_left
+    random_number = rand(1..2)
+    if avaiable_number <= random_number
+      avaiable_number
+    else
+      random_number
+    end    
+   
+  end
+  
+  def check_if_max_pending_fb_friend_requests_reached
+    if number_of_available_friend_requests_left == 0
+      update_attribute :reach_max_pending_fb_friend_requests, true
+      #TODO: send notification email
+    else
+      update_attribute :reach_max_pending_fb_friend_requests, false
+    end
   end
   
   def email

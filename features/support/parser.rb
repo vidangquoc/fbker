@@ -1,25 +1,25 @@
 module Parser
   
-  def parse_facebook_received_friend_request_list(html)
-  
-    doc = Nokogiri::HTML.parse(html)
-    
-    requests = []
-    
-    doc.css('ul li').each do |li|
-      
-      request = FriendRequest.new
-      
-      request.name                       = ( li.css('div.requestStatusBlock span.title a').first.content rescue '' ).gsub(/(\s)+/,' ').strip    
-      request.facebook_account_id        = li.css('.requestStatus').first['id'].scan(/^\d+/)[0] rescue ''
-      
-      requests << request if request.name != '' and request.facebook_account_id != ''
-      
-    end
-    
-    requests
-    
-  end
+  #def parse_facebook_received_friend_request_list(html)
+  #
+  #  doc = Nokogiri::HTML.parse(html)
+  #  
+  #  requests = []
+  #  
+  #  doc.css('ul li').each do |li|
+  #    
+  #    request = FriendRequest.new
+  #    
+  #    request.name                       = ( li.css('div.requestStatusBlock span.title a').first.content rescue '' ).gsub(/(\s)+/,' ').strip    
+  #    request.facebook_account_id        = li.css('.requestStatus').first['id'].scan(/^\d+/)[0] rescue ''
+  #    
+  #    requests << request if request.name != '' and request.facebook_account_id != ''
+  #    
+  #  end
+  #  
+  #  requests
+  #  
+  #end
   
   def parse_facebook_people_list_on_facebook_welcome_page
   
@@ -100,9 +100,7 @@ module Parser
       ( self.has_mutual_friends ? 1 : 0 ) <=> ( other.has_mutual_friends ? 1 : 0 )
     end  
     
-  end
-  
-  FriendRequest = Struct.new(:name, :facebook_account_id)
+  end  
 
 end
 
