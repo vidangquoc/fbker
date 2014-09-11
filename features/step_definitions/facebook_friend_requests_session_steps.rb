@@ -28,7 +28,7 @@ Then(/^The program login with the account and invites friends/) do
       
       from_facebook_home_to_friends_page
     
-      invited_people = invite_people_on_facebook_friends_page(number_of_people_to_invite)
+      invited_people = invite_people_on_facebook_friend_requests_page(number_of_people_to_invite)
       
     end
     
@@ -41,25 +41,3 @@ Then(/^The program login with the account and invites friends/) do
   logout_facebook
    
 end
-
-
-#def handle_received_facebook_friend_requests
-#
-#  open_facebook_friends_dropdown
-#
-#  requests = parse_facebook_received_friend_request_list(find('#fbRequestsFlyout .fbRequestList')['innerHTML'])
-#  
-#  requests.each do |request|
-#    
-#    #TODO: check vietnamease
-#    within("div[id='#{request.facebook_account_id}_1_req_aux") do
-#      page.all('div.actions button').first.click
-#    end
-#    
-#    InvitedFacebookAccount.create(account_id: @account.id, facebook_account_id: request.facebook_account_id, status: 'confirmed')
-#
-#    sleep [0.5, 0.6, 0.7, 0.8, 0.9, 1].sample
-#    
-#  end
-#  
-#end

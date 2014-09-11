@@ -48,7 +48,7 @@ module FacebookerActions
   
   def scroll_page_down(scroll_times = 3, wait_time = 1)
     scroll_times.times do
-      page.execute_script "window.scrollBy(0,10000)"
+      page.execute_script "window.scrollBy(0,1000)"
       sleep wait_time
     end
   end
@@ -195,12 +195,7 @@ module FacebookerGroupActions
     
   def from_facebook_home_to_friends_page
     
-    page.all('.ego_section .uiHeaderActions').first.click
-    #within('.ego_section') do
-    #
-    #  find('.uiHeaderActions').click
-    #
-    #end
+    page.all('.ego_section .uiHeaderActions').first.click   
   
   end
 
@@ -209,8 +204,11 @@ module FacebookerGroupActions
     visit 'https://www.facebook.com/friends/requests/?fcref=jwl&outgoing=1'
 
   end
-
   
+  def to_facebook_friend_requests_page
+    visit 'https://www.facebook.com/friends/requests/?fcref=ffb'
+  end
+
   private
   
   def click_facebook_navigation_item(index)

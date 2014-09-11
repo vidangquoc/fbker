@@ -43,6 +43,26 @@ def erase_facebook_pending_friend_requests
 
 end
 
+def parse_facebook_outgoing_requests
+    
+  doc = Nokogiri::HTML.parse(find('#content')['innerHTML'])
+
+  requests_container = doc.at_css('.ruUserBox').parent rescue nil
+
+  facebook_account_ids = []
+
+  requests_container.css('.ruUserBox').each do |div|
+
+    facebook_account_id        = div.css('.FriendRequestOutgoing input[type=button]').first['data-profileid'].strip rescue ''
+
+    facebook_account_ids << facebook_account_id if facebook_account_id != ''
+
+  end if ! requests_container.nil?
+
+  facebook_account_ids
+
+end
+
 def click_more_link_on_facebook_pending_request_page_until_it_disappear
   
   link_text_regx = /(See More Requests)|(Xem thêm yêu cầu)/
@@ -68,3 +88,5 @@ def click_more_link_on_facebook_pending_request_page_until_it_disappear
   end
   
 end
+
+
