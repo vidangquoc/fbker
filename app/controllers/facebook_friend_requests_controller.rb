@@ -14,14 +14,6 @@ class FacebookFriendRequestsController < ApplicationController
     
     render json: {status: 'ok'}
     
-  end
-  
-  #def mark_facebook_pending_requests_page_as_ready_for_parsing
-  #  
-  #  FacebookFriendRequest.mark_pending_requests_page_as_ready_for_parsing(params[:account_id])
-  #  
-  #  render json: {status: 'ok'}
-  #  
-  #end
+  end  
   
 end
