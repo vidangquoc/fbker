@@ -62,7 +62,7 @@ Spork.prefork do
                         status:'failed',
                         stopped_at: DateTime.now,
                         error_type: scenario.exception.class.name,
-                        message: scenario.exception.message, scenario: scenario.name,
+                        message: scenario.exception.message,
                         error_trace: scenario.exception.backtrace
       }) if ! @session.nil?
       
@@ -79,19 +79,15 @@ Spork.prefork do
       end
         
     end
-    
-    if ! @session.nil?
       
-      case @session.session_type
-        
-      when /^facebook/
-        logout_facebook
-      when /^hotmail/
-        #logout_hotmail
-      end
+    case @session.session_type
       
-    end
-    
+    when /^facebook/
+      logout_facebook if @session.session_type != 'facebook_register'
+    when /^hotmail/
+      #logout_hotmail
+    end if ! @session.nil?
+      
   end
 
 end
