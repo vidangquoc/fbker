@@ -2,6 +2,8 @@ class Account < ActiveRecord::Base
   
   has_many :facebook_friend_requests
   
+  has_many :web_sessions
+  
   MAX_PENDING_FB_FRIEND_REQUESTS = 80  
   
   VN_FAMILY_NAMES = [
@@ -192,73 +194,8 @@ class Account < ActiveRecord::Base
   def choose_an_alternate_email_randomly
     choose_an_alternate_email
   end
-  
-  def start_registering_email
-    File.write registering_email_file_path, 'w'
-  end
-  
-  def stop_registering_email
-    File.delete registering_email_file_path if File.exists? registering_email_file_path
-  end
-  
-  def is_email_being_registered?
-    File.exists? registering_email_file_path
-  end
-  
-  def start_registering_facebook
-    File.write registering_facebook_file_path, 'w'
-  end
-  
-  def stop_registering_facebook
-    File.delete registering_facebook_file_path if File.exists? registering_facebook_file_path
-  end
-  
-  def is_facebook_being_registered?
-    File.exists? registering_facebook_file_path
-  end
-  
-  
-  def start_login_facebook
-    File.write login_facebook_file_path, 'w'
-  end
-  
-  def stop_login_facebook
-    File.delete login_facebook_file_path if File.exists? login_facebook_file_path
-  end
-  
-  def is_facebook_being_logged?
-    File.exists? login_facebook_file_path
-  end
-  
-  def start_login_hotmail
-    File.write login_hotmail_file_path, 'w'
-  end
-  
-  def stop_login_hotmail
-    File.delete login_hotmail_file_path if File.exists? login_hotmail_file_path
-  end
-  
-  def is_hotmail_being_logged?
-    File.exists? login_hotmail_file_path
-  end
-  
+    
   private
-  
-  def registering_email_file_path
-    Rails.root.join 'tmp', "registering_email_for_account_#{id}"
-  end
-  
-  def registering_facebook_file_path
-    Rails.root.join 'tmp', "registering_facebook_for_account_#{id}"
-  end
-  
-  def login_facebook_file_path
-    Rails.root.join 'tmp', "logging_in_facebook_for_account_#{id}"
-  end
-  
-  def login_hotmail_file_path
-    Rails.root.join 'tmp', "logging_in_hotmail_for_account_#{id}"
-  end
   
   def random_a_password
     ( ('A'..'Z').to_a.sample(3) + ('a'..'z').to_a.sample(3) + (0..9).to_a.sample(2) + ';.,[];.,[]'.scan(/./).sample(2)  ).shuffle.join()

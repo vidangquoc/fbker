@@ -4,14 +4,10 @@ Then(/^The program helps to tidy up facebook pending outgoing requests$/) do
     
   tidy_up_facebook_pending_friend_requests
      
-  logout_facebook
-  
 end
 
 def tidy_up_facebook_pending_friend_requests
   
-  FacebookFriendRequest.start_cleaning_pending_requests(@account.id)
-
   to_facebook_outgoing_friend_request_page
   
   click_more_link_on_facebook_pending_request_page_until_it_disappear
@@ -32,9 +28,9 @@ def tidy_up_facebook_pending_friend_requests
     
   end
   
-  while FacebookFriendRequest.is_pending_requests_being_cleaned?(@account.id)
+  while @session.reload.running?
     sleep 1
-  end
+  end if !@session.nil?
   
   ActiveRecord::Base.transaction do
     @account.facebook_friend_requests.with_facebook_account_id_in(facebook_account_id_of_pending_requests).overdue.update_all(status: 'canceled')

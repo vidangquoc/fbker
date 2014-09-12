@@ -4,8 +4,6 @@ Then(/^The program handles facebook incoming friend requests on drop down$/) do
   
   handle_facebook_incoming_friend_requests_on_dropdown
     
-  logout_facebook
-  
 end
 
 

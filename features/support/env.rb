@@ -41,6 +41,12 @@ Spork.prefork do
     driver = ENV['DRIVER'].nil? ? :selenium : ENV['DRIVER'].strip.to_sym
     Capybara.current_driver = driver
     
+    if ! ENV['SESSION_ID'].nil?
+      @session = WebSession.find(ENV['SESSION_ID'])
+    elsif ! ENV['SESSION_TYPE'].nil?
+      @session = WebSession.create!(account_id: ENV['ACCOUNT_ID'], session_type: ENV['SESSION_TYPE'] )
+    end
+    
   end
   
   After do |scenario|
@@ -48,16 +54,43 @@ Spork.prefork do
     # The +scenario+ argument is optional, but
     # if you use it, you can inspect status with
     # the #failed?, #passed? and #exception methods.
-  
+          
     if(scenario.failed?)
-      FailScenario.create({
-                            account_id: ENV['ACCOUNT_ID'].nil? ? 0 : ENV['ACCOUNT_ID'].strip,
-                            error_type: scenario.exception.class.name,
-                            message: scenario.exception.message, scenario: scenario.name,
-                            error_trace: scenario.exception.backtrace
-                          })
+      
+      @session.update({
+                        stopped: true,
+                        status:'failed',
+                        stopped_at: DateTime.now,
+                        error_type: scenario.exception.class.name,
+                        message: scenario.exception.message, scenario: scenario.name,
+                        error_trace: scenario.exception.backtrace
+      }) if ! @session.nil?
+      
+    else
+      
+      if ! @session.nil?
+      
+        while @session.reload.running?
+          sleep 1
+        end
+        
+        @session.update status:'passed', stopped_at: DateTime.now
+      
+      end
+        
     end
     
+    if ! @session.nil?
+      
+      case @session.session_type
+        
+      when /^facebook/
+        logout_facebook
+      when /^hotmail/
+        #logout_hotmail
+      end
+      
+    end
     
   end
 

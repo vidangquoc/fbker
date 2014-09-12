@@ -104,19 +104,20 @@
         <td>
           
           <div ng-show="account.email_exist">
-              <a ng-show='! account.logging_in_hotmail' ng-click="login_hotmail(account)" href="">
+              <a ng-show="! account['hotmail_login']" ng-click="start_session(account, 'hotmail_login')" href="">
                 Log In
               </a>
-              <a ng-show='account.logging_in_hotmail' ng-click="stop_login_hotmail(account)" href="">
+              <a ng-show="account['hotmail_login']" ng-click="stop_session(account, 'hotmail_login')" href="">
                 Log Out &nbsp;
                 <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>
-              </a>              
-          </div>                  
+              </a>
+          </div>
+          
           <div ng-show="!account.email_exist">
-            <a href="" ng-click="register_email(account)" ng-show="!account.registering_email">Register</a>
-            <div ng-show="account.registering_email">
+            <a ng-show="!account['hotmail_register']" ng-click="start_session(account,'hotmail_register')" href="" >Register</a>
+            <div ng-show="account['hotmail_register']">
               <img src='<%= image_path('loader.gif') %>' /> &nbsp;
               <a href="" ng-click="stop_registering_email(account, true)">OK</a>
               &nbsp;&nbsp;
@@ -138,29 +139,32 @@
             </a>
             <div class='body'>
                             
-              <a ng-show='! account.logging_in_facebook' ng-click="login_facebook(account)" class="list-group-item" href="">
+              <a ng-show="! account['facebook_login']" ng-click="start_session(account, 'facebook_login')" class="list-group-item" href="">
                 Log In
               </a>
-              <a ng-show='account.logging_in_facebook' ng-click="stop_login_facebook(account)" class="list-group-item" href="">
+              <a ng-show="account['facebook_login']" ng-click="stop_session(account, 'facebook_login')" class="list-group-item" href="">
                 Log Out
                 <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>
               </a>
               
-              <a ng-show='! account.cleaning_facebook_pending_requests' ng-click="clean_facebook_pending_requests(account)" class="list-group-item" href="">
+              <a ng-show="! account['facebook_cleaning_pending_requests']" ng-click="start_session(account, 'facebook_cleaning_pending_requests')" class="list-group-item" href="">
                 Clean P.Requests
               </a>              
-              <a ng-show='account.cleaning_facebook_pending_requests' ng-click="stop_cleaning_facebook_pending_requests(account)" class="list-group-item" href="">
+              <a ng-show="account['facebook_cleaning_pending_requests']" ng-click="stop_session(account, 'facebook_cleaning_pending_requests')" class="list-group-item" href="">
                 Stop Clean P.Requests
                 <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>
               </a>
               
-              <a ng-click="add_facebook_friends(account)" class="list-group-item" href="">     
+              <a ng-show = "!account['facebook_adding_friends']" ng-click="start_session(account, 'facebook_adding_friends')" class="list-group-item" href="">     
                 Add Friends
-                <span class='badge' ng-show='account.adding_facebook_friends'>
+              </a>
+              <a ng-show="account['facebook_adding_friends']" ng-click="stop_session(account, 'facebook_adding_friends')" class="list-group-item" href="">
+                Stop Adding Friends
+                <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>
               </a>
@@ -169,8 +173,8 @@
           </div>
           
           <div ng-show="!account.facebook_account_exist">
-            <a href="" ng-click="register_facebook(account)" ng-show="!account.registering_facebook">Register</a>
-            <div ng-show="account.registering_facebook">
+            <a ng-show="!account['facebook_register']" ng-click="start_session(account, 'facebook_register')" href="">Register</a>
+            <div ng-show="account['facebook_register']">
               <img src='<%= image_path('loader.gif') %>' /> &nbsp;
               <a href="" ng-click="stop_registering_facebook(account, true)">OK</a>
               &nbsp;&nbsp;

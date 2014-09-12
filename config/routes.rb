@@ -2,27 +2,20 @@ Facebooker::Application.routes.draw do
 
   resources :accounts do
     
-    member do
-      get :register_email
-      post :stop_registering_email
-      get :register_facebook
-      post :stop_registering_facebook
-      get :add_facebook_friends
-      get :login_facebook
-      get :stop_login_facebook
-      get :login_hotmail
-      get :stop_login_hotmail      
-    end
-    
-    resources :facebook_friend_requests do
+    resources :web_sessions, only: [] do
       collection do
-        get :clean_pending_requests
-        get :stop_cleaning_pending_requests
-        #get :mark_facebook_pending_requests_page_as_ready_for_parsing
+        get :start
       end
     end
     
-    
+  end
+  
+  resources :web_sessions, only: [] do
+    member do
+      get :stop
+      get :stop_registering_facebook
+      get :stop_registering_email
+    end
   end
   
   root :to => 'accounts#index'

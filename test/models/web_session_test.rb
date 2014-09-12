@@ -1,6 +1,6 @@
 require 'test_helper'
 
-class FacebookFriendRequestTest < ActiveSupport::TestCase
+class WebSessionTest < ActiveSupport::TestCase
   # test "the truth" do
   #   assert true
   # end

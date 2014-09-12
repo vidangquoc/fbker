@@ -8,8 +8,6 @@ Then(/^The program registers a facebook account for the account$/) do
     
     if ! @account.facebook_account_exist?
     
-      @account.start_registering_facebook
-      
       visit 'http://facebook.com'
       
       fillin 'u_0_1', @account.first_name
@@ -22,10 +20,6 @@ Then(/^The program registers a facebook account for the account$/) do
       select_by_value 'year', @account.birthday.year     
       choose( @account.gender == 'f' ? 'u_0_d' : 'u_0_e' )     
       
-      while @account.is_facebook_being_registered?
-        sleep 1
-      end
-    
     else
     
       SystemMessage.save_message('warning', "Registering facebook account for an account that already has a facebook account, account_id: #{@account.id}")

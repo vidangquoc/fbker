@@ -20,8 +20,6 @@ Then(/^The program logs in facebook and add friends on welcome page$/) do
     
   end
   
-  logout_facebook
-  
 end
 
 def add_facebook_friends_on_welcome_page(max_number_of_people_to_invite)

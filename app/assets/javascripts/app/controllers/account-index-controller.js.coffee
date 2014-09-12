@@ -135,119 +135,55 @@ app.controller "AccountIndexController", ["$scope", "$window", "$http", "storage
       $scope.account_errors=response.data.errors
       
 
-  $scope.register_email = (account)->
+  $scope.start_session = (account, session_type) ->
     
-    account.registering_email = true
-    
-    jQuery.get '/accounts/' + account.id + '/register_email'
+    jQuery.get '/accounts/' + account.id + '/web_sessions/start?session_type=' + session_type
       
     .success (response)->
-      
-      account.registering_email = false
-           
-      for account, index in $scope.accounts when account.id == account.id
-               
-        $scope.accounts[index] = response            
+
+      account[session_type] = response.session_id
       
       $scope.$digest()
+
   
-  $scope.stop_registering_email = (account, success) -> 
+  $scope.stop_session  = (account, session_type) ->
     
-    jQuery.ajax
-      beforeSend: (request) ->      
-          request.setRequestHeader("X-CSRF-TOKEN", jQuery("meta[name=\"csrf-token\"]").attr("content"))
-      method: 'post'
-      url: '/accounts/' + account.id + '/stop_registering_email'
-      data: $.param success:success
-      
+    jQuery.get '/web_sessions/' + account[session_type] + '/stop'
     
-  $scope.register_facebook = (account)->
-    
-    account.registering_facebook = true
-    
-    jQuery.get '/accounts/' + account.id + '/register_facebook'
-      
     .success (response)->
       
-      account.registering_facebook = false
-           
-      for account, index in $scope.accounts when account.id == account.id
-               
+      account[session_type] = null
+      
+      $scope.$digest()
+
+  
+  $scope.stop_registering_email = (account, success) ->
+    
+    jQuery.get '/web_sessions/' + account['hotmail_register'] + '/stop_registering_email?success=' + success
+    
+    .success (response)->
+      
+      account['hotmail_register'] = null
+      
+      for acc, index in $scope.accounts when acc.id == account.id
+        
         $scope.accounts[index] = response
       
       $scope.$digest()
-  
+      
+    
   $scope.stop_registering_facebook = (account, success) ->
     
-    jQuery.ajax
-      beforeSend: (request) ->      
-        request.setRequestHeader("X-CSRF-TOKEN", jQuery("meta[name=\"csrf-token\"]").attr("content"))  
-      method: 'post'
-      url: '/accounts/' + account.id + '/stop_registering_facebook'
-      data: $.param success:success
-      
-  
-  $scope.add_facebook_friends = (account) ->
+    jQuery.get '/web_sessions/' + account['facebook_register'] + '/stop_registering_facebook?success=' + success
     
-    account.adding_facebook_friends = true
-    
-    jQuery.get '/accounts/' + account.id + '/add_facebook_friends'
-      
     .success (response)->
-
-      account.adding_facebook_friends = false
+      
+      account['facebook_register'] = null
+      
+      for acc, index in $scope.accounts when acc.id == account.id
+        
+        $scope.accounts[index] = response
       
       $scope.$digest()
-      
-  
-  $scope.login_facebook = (account) ->
-    
-    account.logging_in_facebook = true
-    
-    jQuery.get '/accounts/' + account.id + '/login_facebook'
-      
-    .success (response)->          
-
-      account.logging_in_facebook = false
-      
-      $scope.$digest()
-      
-  $scope.stop_login_facebook = (account) ->
-    
-    jQuery.get '/accounts/' + account.id + '/stop_login_facebook'
-      
-      
-  $scope.login_hotmail = (account) ->
-    
-    account.logging_in_hotmail = true
-    
-    jQuery.get '/accounts/' + account.id + '/login_hotmail'
-      
-    .success (response)->
-
-      account.logging_in_hotmail = false
-      
-      $scope.$digest()
-      
-  $scope.stop_login_hotmail = (account) ->
-    
-    jQuery.get '/accounts/' + account.id + '/stop_login_hotmail'
-      
-  
-  $scope.clean_facebook_pending_requests = (account) ->
-    
-    account.cleaning_facebook_pending_requests = true
-    
-    jQuery.get '/accounts/' + account.id + '/facebook_friend_requests/clean_pending_requests'
-      
-    .success (response)->
-
-      account.cleaning_facebook_pending_requests = false
-      
-      $scope.$digest()
-      
-  $scope.stop_cleaning_facebook_pending_requests = (account) ->
-    
-    jQuery.get '/accounts/' + account.id + '/facebook_friend_requests/stop_cleaning_pending_requests'
       
 ]

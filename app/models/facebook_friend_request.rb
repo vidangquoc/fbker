@@ -12,28 +12,4 @@ class FacebookFriendRequest < ActiveRecord::Base
   
   scope :pending, ->{ where ['status = "pending"'] }
   
-  
-  
-  def self.start_cleaning_pending_requests(account_id)
-    File.write cleaning_pending_requests_file_path(account_id), 'w'
-  end
-  
-  def self.stop_cleaning_pending_requests(account_id)
-    File.delete cleaning_pending_requests_file_path(account_id) if File.exists? cleaning_pending_requests_file_path(account_id)
-  end
-  
-  def self.is_pending_requests_being_cleaned?(account_id)
-    File.exists? cleaning_pending_requests_file_path(account_id)
-  end  
-  
-  private
-  
-  class << self
-    
-    def cleaning_pending_requests_file_path(account_id)
-      Rails.root.join 'tmp', "cleaning_facebook_pending_requests_for_account_#{account_id}"
-    end
-      
-  end
-  
 end

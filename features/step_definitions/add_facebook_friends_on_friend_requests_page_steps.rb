@@ -18,8 +18,6 @@ Then(/^The program visits facebook friend requests page and add friends$/) do
       
   end
   
-  logout_facebook
-  
 end
 
 def add_facebook_friends_on_friend_requests_page(max_number_of_people_to_invite)

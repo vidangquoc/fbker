@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20140911094437) do
+ActiveRecord::Schema.define(version: 20140912145106) do
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"
@@ -43,15 +43,6 @@ ActiveRecord::Schema.define(version: 20140911094437) do
 
   add_index "facebook_friend_requests", ["facebook_account_id"], name: "index_facebook_friend_requests_on_facebook_account_id", using: :btree
 
-  create_table "fail_scenarios", force: true do |t|
-    t.integer  "account_id"
-    t.string   "error_type"
-    t.string   "message"
-    t.datetime "created_at"
-    t.string   "scenario"
-    t.binary   "error_trace", limit: 16777215
-  end
-
   create_table "invitation_batches", force: true do |t|
     t.integer  "account_id"
     t.integer  "invited_people"
@@ -71,6 +62,19 @@ ActiveRecord::Schema.define(version: 20140911094437) do
     t.string   "message_type"
     t.binary   "message",      limit: 16777215
     t.datetime "created_at"
+  end
+
+  create_table "web_sessions", force: true do |t|
+    t.integer  "account_id"
+    t.string   "session_type"
+    t.boolean  "stopped",                       default: false
+    t.string   "status",                        default: "running"
+    t.datetime "created_at"
+    t.datetime "stopped_at"
+    t.integer  "pid"
+    t.string   "error_type"
+    t.string   "message"
+    t.binary   "error_trace",  limit: 16777215
   end
 
 end

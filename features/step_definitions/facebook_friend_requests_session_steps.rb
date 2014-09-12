@@ -38,6 +38,4 @@ Then(/^The program login with the account and invites friends/) do
       
   end
   
-  logout_facebook
-   
 end

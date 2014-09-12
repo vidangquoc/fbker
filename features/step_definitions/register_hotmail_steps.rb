@@ -7,7 +7,6 @@ Then(/^The program registers a hotmail for the account$/) do
    
   if ! @account.email_exist?
     
-    @account.start_registering_email
     @account.choose_an_alternate_email_randomly
     
     visit 'http://hotmail.com'
@@ -29,10 +28,6 @@ Then(/^The program registers a hotmail for the account$/) do
     select_by_value 'iSMSCountry', @account.country
     fillin 'iAltEmail', @account.alternate_email
     
-    while @account.is_email_being_registered?
-      sleep 1
-    end
-
   else
     
     SystemMessage.save_message('warning', "Registering hotmail account for an account that already has a hotmail account, account_id: #{@account_id}")

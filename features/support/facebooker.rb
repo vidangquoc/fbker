@@ -161,9 +161,7 @@ module FacebookerGroupActions
   
   def logout_facebook
     
-    within('ul[role=navigation]') do
-      page.all('a._1ayn').last.click
-    end
+    page.all('ul[role=navigation]').first.all('a._1ayn').last.click
     
     within('#userNavigationMenu') do
       within('#logout_form') do

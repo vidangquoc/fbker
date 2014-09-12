@@ -4,14 +4,6 @@ end
 
 Then(/^The program logs in facebook for the account$/) do
   
-  @account.start_login_facebook
-  
   login_facebook(@account)
-  
-  while @account.is_facebook_being_logged?
-    sleep 1
-  end
-  
-  logout_facebook
   
 end
