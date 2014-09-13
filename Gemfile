@@ -51,6 +51,7 @@ gem 'devise'
 gem 'angular-ui-bootstrap-rails', '0.10.0'
 gem 'bootstrap-sass', '~> 3.1.1'
 gem 'bootstrap-sass-extras'
+gem 'language_detector', path: '/home/vidaica/personal/projects/things/language_detector'
 
 
 gem 'cucumber', '1.2.5'

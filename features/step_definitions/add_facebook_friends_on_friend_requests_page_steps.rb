@@ -66,6 +66,7 @@ def parse_facebook_people_list(html, source = :friends_page)
     person.name                       = ( li.css('.friendBrowserNameTitle a').first.content rescue '' ).gsub(/(\s)+/,' ').strip    
     person.add_button_container_id    = ( li.css('.friendBrowserAddAsFriend').first['id'] rescue '' ).strip
     person.facebook_account_id        = person.add_button_container_id.scan(/\d+$/)[0]
+    person.works_at                    = (li.css('.friendBrowserMarginTopMini table tbody tr td:last-child').first.content rescue '' ).strip.sub(/^(Làm việc tại)|(Works at)/,'').strip
     
     mutual_friends_css                = source == :friends_page ? '.friendBrowserMarginTopTiny' : '.friendBrowserContentAlignMiddle div.fsm.fwn.fcg'
     person.extract_number_of_mutual_friends( ( li.css(mutual_friends_css).first.content.strip rescue '' ) )
@@ -83,8 +84,8 @@ def invite_facebook_people(people_list, max_number_of_people_to_invite)
   invited_people = 0
   
   people_list.each do |person|
-    
-    if person.has_mutual_friends && ! FacebookFriendRequest.find_by(facebook_account_id: person.facebook_account_id)
+
+    if person.is_vietnamese? &&  person.has_mutual_friends && ! FacebookFriendRequest.find_by(facebook_account_id: person.facebook_account_id)
 
       scroll_to_and_click( find("##{person.add_button_container_id} .FriendRequestAdd") )
       FacebookFriendRequest.create(account_id: @account.id, facebook_account_id: person.facebook_account_id, request_type: 'outgoing')
@@ -109,7 +110,7 @@ def confirm_facebook_friend_inviting_warning_if_shown
   #TODO: add logic  
 end
 
-Person = Struct.new(:name, :add_button_container_id, :facebook_account_id, :number_of_mutual_friends) do
+Person = Struct.new(:name, :add_button_container_id, :facebook_account_id, :number_of_mutual_friends, :works_at) do
 
   def <=>(other)
     self.number_of_mutual_friends <=> other.number_of_mutual_friends
@@ -129,6 +130,14 @@ Person = Struct.new(:name, :add_button_container_id, :facebook_account_id, :numb
 
   def has_mutual_friends
     self.number_of_mutual_friends > 0
+  end
+
+  def is_vietnamese?
+
+    Person::Language_detector ||= LanguageDetector.new
+
+    Person::Language_detector.detect(self.name) == 'vi' || (self.works_at != '' && Person::Language_detector.detect(self.works_at) == 'vi' )
+
   end
 
 end

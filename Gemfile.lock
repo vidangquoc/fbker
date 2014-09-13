@@ -1,3 +1,8 @@
+PATH
+  remote: /home/vidaica/personal/projects/things/language_detector
+  specs:
+    language_detector (0.1.2)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -247,6 +252,7 @@ DEPENDENCIES
   email_spec
   jbuilder (~> 1.2)
   jquery-rails
+  language_detector!
   launchy
   mysql2
   puma
