@@ -17,38 +17,10 @@ module FacebookerActions
   def click(target)
     click_on target
   end  
-   
-  def check_bootstrap_button(target)
-   
-    page.execute_script(%{
-                                                  
-      var target_elm = $('##{target}, [name=#{target}]');
-      
-      if( target_elm.length != 1 ) throw ('None or multi elements exist with id or name "#{target}"');
-            
-      if ( !target_elm.is(':checked') )  target_elm.closest('label.btn').click();
-        
-    })
-    
-  end
-  
-  def uncheck_bootstrap_button(target)
-    
-    page.execute_script(%{
-                                                  
-      var target_elm = $('##{target}, [name=#{target}]');
-      
-      if( target_elm.length != 1 ) throw ('None or multi elements exist with id or name "#{target}"');
-           
-      if (target_elm.is(':checked'))  target_elm.closest('label.btn').click();
-                          
-    })
-    
-  end
-  
+
   def scroll_page_down(scroll_times = 3, wait_time = 1)
     scroll_times.times do
-      page.execute_script "window.scrollBy(0,1000)"
+      page.execute_script "window.scrollBy(0,10000)"
       sleep wait_time
     end
   end
@@ -57,17 +29,17 @@ module FacebookerActions
     page.execute_script File.read( Rails.root.join 'features','support','jquery.js' )
     page.execute_script "jQuery.noConflict();"
   end
-  
+
+  def scroll_to_and_click(element)
+    page.execute_script("window.scrollTo(0, #{element.native.location.y})")
+    element.click
+  end
+
   private
   
   def show_element(target)
     page.execute_script(" $('##{target}, [name=#{target}]').show() ")
   end
-  
-  #def signin(user)
-  #  post '/foo', data: "here"
-  #  last_response.body.should contain("Hello World")
-  #end
   
 end
 

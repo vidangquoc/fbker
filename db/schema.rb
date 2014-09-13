@@ -49,15 +49,6 @@ ActiveRecord::Schema.define(version: 20140912145106) do
     t.datetime "created_at"
   end
 
-  create_table "invited_facebook_accounts", force: true do |t|
-    t.string   "facebook_account_id"
-    t.integer  "account_id"
-    t.datetime "created_at"
-    t.string   "status",              default: "pending"
-  end
-
-  add_index "invited_facebook_accounts", ["facebook_account_id"], name: "index_invited_facebook_accounts_on_facebook_account_id", using: :btree
-
   create_table "system_messages", force: true do |t|
     t.string   "message_type"
     t.binary   "message",      limit: 16777215
@@ -73,7 +64,7 @@ ActiveRecord::Schema.define(version: 20140912145106) do
     t.datetime "stopped_at"
     t.integer  "pid"
     t.string   "error_type"
-    t.string   "message"
+    t.binary   "message",      limit: 16777215
     t.binary   "error_trace",  limit: 16777215
   end
 
