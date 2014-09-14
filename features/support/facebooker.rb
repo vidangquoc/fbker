@@ -18,11 +18,9 @@ module FacebookerActions
     click_on target
   end  
 
-  def scroll_page_down(scroll_times = 3, wait_time = 1)
-    scroll_times.times do
-      page.execute_script "window.scrollBy(0,10000)"
-      sleep wait_time
-    end
+  def scroll_page_down(wait_time = 1)
+    page.execute_script "window.scrollBy(0,10000)"
+    sleep wait_time
   end
   
   def inject_jquery_on_page
@@ -31,7 +29,7 @@ module FacebookerActions
   end
 
   def scroll_to_and_click(element)
-    page.execute_script("window.scrollTo(0, #{element.native.location.y})")
+    page.execute_script("window.scrollTo(#{element.native.location.x}, #{element.native.location.y - 200})")
     element.click
   end
 

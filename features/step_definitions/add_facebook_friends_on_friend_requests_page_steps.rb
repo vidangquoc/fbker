@@ -24,15 +24,16 @@ def add_facebook_friends_on_friend_requests_page(max_number_of_people_to_invite)
   
   invited_people = 0
   
-  5.times do
-
-    scroll_page_down
+  sleep(10)
+  
+  3.times do |i|
+    
+    30.times{ scroll_page_down(2) }
 
     invited_people += invite_facebook_people(parse_facebook_people_list_on_facebook_friends_page, max_number_of_people_to_invite - invited_people)
     
     break if invited_people >= max_number_of_people_to_invite
-
-
+    
   end
   
   invited_people
@@ -64,14 +65,15 @@ def parse_facebook_people_list(html, source = :friends_page)
     person = Person.new
     
     person.name                       = ( li.css('.friendBrowserNameTitle a').first.content rescue '' ).gsub(/(\s)+/,' ').strip    
-    person.add_button_container_id    = ( li.css('.friendBrowserAddAsFriend').first['id'] rescue '' ).strip
-    person.facebook_account_id        = person.add_button_container_id.scan(/\d+$/)[0]
-    person.works_at                    = (li.css('.friendBrowserMarginTopMini table tbody tr td:last-child').first.content rescue '' ).strip.sub(/^(Làm việc tại)|(Works at)/,'').strip
+    person.facebook_account_id        = ( li.css('.friendBrowserAddAsFriend').first['id'] rescue '' ).strip.scan(/\d+$/)[0] || ''
+    
+    works_at_css                      = source == :friends_page ? '.friendBrowserMarginTopMini table tbody tr td:last-child' : '.friendBrowserMarginTopMini table tbody tr td:last-child span span'
+    person.works_at                   = (li.css(works_at_css).first.content rescue '' ).strip.sub(/^(Làm việc tại)|(Works at)/,'').strip
     
     mutual_friends_css                = source == :friends_page ? '.friendBrowserMarginTopTiny' : '.friendBrowserContentAlignMiddle div.fsm.fwn.fcg'
     person.extract_number_of_mutual_friends( ( li.css(mutual_friends_css).first.content.strip rescue '' ) )
     
-    people << person if person.name != '' and person.add_button_container_id != ''
+    people << person if person.name != '' and person.facebook_account_id != ''
     
   end
   
@@ -84,10 +86,10 @@ def invite_facebook_people(people_list, max_number_of_people_to_invite)
   invited_people = 0
   
   people_list.each do |person|
-
+      
     if person.is_vietnamese? &&  person.has_mutual_friends && ! FacebookFriendRequest.find_by(facebook_account_id: person.facebook_account_id)
-
-      scroll_to_and_click( find("##{person.add_button_container_id} .FriendRequestAdd") )
+      
+      scroll_to_and_click( find("#friendBrowserActionId_#{person.facebook_account_id} .FriendRequestAdd") )
       FacebookFriendRequest.create(account_id: @account.id, facebook_account_id: person.facebook_account_id, request_type: 'outgoing')
 
       invited_people += 1
@@ -110,7 +112,7 @@ def confirm_facebook_friend_inviting_warning_if_shown
   #TODO: add logic  
 end
 
-Person = Struct.new(:name, :add_button_container_id, :facebook_account_id, :number_of_mutual_friends, :works_at) do
+Person = Struct.new(:name, :facebook_account_id, :number_of_mutual_friends, :works_at) do
 
   def <=>(other)
     self.number_of_mutual_friends <=> other.number_of_mutual_friends
