@@ -1,0 +1,6 @@
+8. Integrating session
+2. Confirming when friend request warning appears
+4. Add auto running sessions
+4. Add interface for facebook_friend_requests, system_messages, fail_scenario
+5. Liking posts
+7. Posting

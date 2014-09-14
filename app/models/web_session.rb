@@ -7,6 +7,7 @@ class WebSession < ActiveRecord::Base
     'facebook_login' => 'login_facebook',
     'facebook_adding_friends' => 'add_facebook_friends_on_friend_requests_page',
     'facebook_cleaning_pending_requests' => 'tidy_up_facebook_pending_requests',
+    'facebook_handle_incomming_friend_requests' => 'handle_facebook_incoming_friend_requests_on_dropdown',
     'hotmail_register' => 'register_hotmail',
     'hotmail_login' => 'login_hotmail'
   }

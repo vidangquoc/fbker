@@ -11,5 +11,36 @@ class FacebookFriendRequest < ActiveRecord::Base
   scope :not_confirmed, ->{ where ['status <> "confirmed"'] }
   
   scope :pending, ->{ where ['status = "pending"'] }
+
+  def <=>(other)
+    self.number_of_mutual_friends <=> other.number_of_mutual_friends
+  end
+
+  def has_a_vietnamese_name?
+
+    language_detector.detect(self.name) == 'vi' ||
+
+    ( self.name.split(/\s+/).map(&:strip) & ( Constant::VN_ALL_FAMILY_NAMES | Constant::VN_ALL_NAMES ) ).any?
+
+  end
+
+  def works_at_vietname?
+    (self.works_at != '' && language_detector.detect(self.works_at) == 'vi' )
+  end
+
+  def is_vietnamese?
+    has_a_vietnamese_name? || works_at_vietname?
+  end
+
+  def has_mutual_friends?
+    self.number_of_mutual_friends > 0
+  end
+
+  private
+
+  def language_detector
+    FacebookFriendRequest::Language_detector ||= LanguageDetector.new
+    FacebookFriendRequest::Language_detector
+  end
   
 end

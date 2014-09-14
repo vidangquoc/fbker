@@ -40,57 +40,17 @@ def add_facebook_friends_on_friend_requests_page(max_number_of_people_to_invite)
 
 end
 
-def parse_facebook_people_list_on_facebook_friends_page
-    
-  people = []
+def invite_facebook_people(requests, max_number_of_people_to_invite)
 
-  within '#fbSearchResultsBox' do
-            
-    people = parse_facebook_people_list(find('.friendBrowserCheckboxContentGrid')['innerHTML'])  
-    
-  end
-  
-  people
-  
-end
-
-def parse_facebook_people_list(html, source = :friends_page)
-    
-  doc = Nokogiri::HTML.parse(html)
-  
-  people = []
-  
-  doc.css('ul li').each do |li|
-    
-    person = Person.new
-    
-    person.name                       = ( li.css('.friendBrowserNameTitle a').first.content rescue '' ).gsub(/(\s)+/,' ').strip    
-    person.facebook_account_id        = ( li.css('.friendBrowserAddAsFriend').first['id'] rescue '' ).strip.scan(/\d+$/)[0] || ''
-    
-    works_at_css                      = source == :friends_page ? '.friendBrowserMarginTopMini table tbody tr td:last-child' : '.friendBrowserMarginTopMini table tbody tr td:last-child span span'
-    person.works_at                   = (li.css(works_at_css).first.content rescue '' ).strip.sub(/^(.*tại)|(.*at)/,'').strip
-    
-    mutual_friends_css                = source == :friends_page ? '.friendBrowserMarginTopTiny' : '.friendBrowserContentAlignMiddle div.fsm.fwn.fcg'
-    person.extract_number_of_mutual_friends( ( li.css(mutual_friends_css).first.content.strip rescue '' ) )
-    
-    people << person if person.name != '' and person.facebook_account_id != ''
-    
-  end
-  
-  people.sort.reverse
-  
-end
-
-def invite_facebook_people(people_list, max_number_of_people_to_invite)
-      
   invited_people = 0
-  
-  people_list.each do |person|
-      
-    if person.is_vietnamese? &&  person.has_mutual_friends && ! FacebookFriendRequest.find_by(facebook_account_id: person.facebook_account_id)
-      
-      scroll_to_and_click( find("#friendBrowserActionId_#{person.facebook_account_id} .FriendRequestAdd") )
-      FacebookFriendRequest.create(account_id: @account.id, facebook_account_id: person.facebook_account_id, request_type: 'outgoing')
+
+  requests.each do |request|
+
+    if request.is_vietnamese? &&  request.has_mutual_friends? && ! FacebookFriendRequest.find_by(facebook_account_id: request.facebook_account_id)
+
+      scroll_to_and_click( find("#friendBrowserActionId_#{request.facebook_account_id} .FriendRequestAdd") )
+      request.attributes = {account_id: @account.id, request_type: 'outgoing'}
+      request.save
 
       invited_people += 1
 
@@ -101,45 +61,49 @@ def invite_facebook_people(people_list, max_number_of_people_to_invite)
     end
 
     break if invited_people >= max_number_of_people_to_invite
+
+  end
+
+  invited_people
+
+end
+
+
+def parse_facebook_people_list_on_facebook_friends_page()
+    
+  doc = Nokogiri::HTML.parse( find('#fbSearchResultsBox .friendBrowserCheckboxContentGrid')['innerHTML'] )
+  
+  requests = []
+  
+  doc.css('ul li').each do |li|
+    
+    request = FacebookFriendRequest.new
+    
+    request.name                       = ( li.css('.friendBrowserNameTitle a').first.content rescue '' ).gsub(/(\s)+/,' ').strip
+    request.facebook_account_id        = ( li.css('.friendBrowserAddAsFriend').first['id'] rescue '' ).strip.scan(/\d+$/)[0] || ''
+    request.works_at                   = (li.css('.friendBrowserMarginTopMini table tbody tr td:last-child').first.content rescue '' ).strip.sub(/^(.*tại)|(.*at)/,'').strip
+    request.number_of_mutual_friends    = extract_number_of_mutual_friends( ( li.css('.friendBrowserMarginTopTiny').first.content.strip rescue '' ) )
+
+    requests << request if request.name != '' and request.facebook_account_id != ''
     
   end
-  
-  invited_people
-    
+
+  requests.sort.reverse
+
+end
+
+def extract_number_of_mutual_friends(friends_string)
+
+  if friends_string =~ /\d+/
+    friends_string.scan(/\d+/)[0].to_i + 1
+  elsif friends_string =~ /(and)|(và)/
+    2
+  else
+    0
+  end
+
 end
 
 def confirm_facebook_friend_inviting_warning_if_shown
   #TODO: add logic  
-end
-
-Person = Struct.new(:name, :facebook_account_id, :number_of_mutual_friends, :works_at) do
-
-  def <=>(other)
-    self.number_of_mutual_friends <=> other.number_of_mutual_friends
-  end
-
-  def extract_number_of_mutual_friends(friends_string)
-
-    self.number_of_mutual_friends = 0
-
-    if friends_string =~ /\d+/
-      self.number_of_mutual_friends = friends_string.scan(/\d+/)[0].to_i + 1
-    elsif friends_string =~ /(and)|(và)/
-      self.number_of_mutual_friends = 2
-    end
-
-  end
-
-  def has_mutual_friends
-    self.number_of_mutual_friends > 0
-  end
-
-  def is_vietnamese?
-
-    Person::Language_detector ||= LanguageDetector.new
-
-    Person::Language_detector.detect(self.name) == 'vi' || (self.works_at != '' && Person::Language_detector.detect(self.works_at) == 'vi' )
-
-  end
-
 end

@@ -12,18 +12,32 @@ def handle_facebook_incoming_friend_requests_on_dropdown
   open_facebook_friends_dropdown
 
   requests = parse_facebook_incoming_friend_requests_on_dropdown
-  
-  requests.each do |request|
-    
-    #TODO: check vietnamease
-    within("#fbRequestsFlyout .fbRequestList") do
-      buttons = page.all("div[id='#{request.facebook_account_id}_1_req_aux'] div.actions button")
-      buttons.first.click if buttons.any?
-    end
-    
-    FacebookFriendRequest.create(account_id: @account.id, facebook_account_id: request.facebook_account_id, status: 'confirmed', request_type: 'incomming')
 
-    sleep [0.5, 0.6, 0.7, 0.8, 0.9, 1].sample
+  #TODO: remove .first(2)
+  requests.first(2).each do |request|
+
+      within("#fbRequestsFlyout .fbRequestList") do
+
+        buttons = page.all("div[id='#{request.facebook_account_id}_1_req_aux'] div.actions button")
+
+        if buttons.any?
+
+          if request.has_a_vietnamese_name? then
+            buttons.first.click #accept
+          else
+            buttons.last.click #reject
+          end
+
+          request.account_id = @account.id
+          request.request_type = 'incomming'
+          request.status = request.has_a_vietnamese_name? ? 'accepted' : 'rejected'
+          request.save
+
+        end
+
+      end
+
+    sleep rand(10..20)/10.0
     
   end
   
@@ -37,7 +51,7 @@ def parse_facebook_incoming_friend_requests_on_dropdown
   
   doc.css('ul li').each do |li|
     
-    request = FriendRequest.new
+    request = FacebookFriendRequest.new
     
     request.name                       = ( li.css('div.requestStatusBlock span.title a').first.content rescue '' ).gsub(/(\s)+/,' ').strip    
     request.facebook_account_id        = li.css('.requestStatus').first['id'].scan(/^\d+/)[0] rescue ''
@@ -49,5 +63,3 @@ def parse_facebook_incoming_friend_requests_on_dropdown
   requests
   
 end
-
- FriendRequest = Struct.new(:name, :facebook_account_id)

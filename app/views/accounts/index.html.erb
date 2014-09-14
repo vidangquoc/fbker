@@ -1,5 +1,5 @@
 <div ng-controller="AccountIndexController">
-  <input ng-init="countries=<%= Account::COUNTRIES.to_json %>" type="hidden" />
+  <input ng-init="countries=<%= Account::Constant::COUNTRIES.to_json %>" type="hidden" />
   <input ng-init="new_account=<%= Account.new.to_json %>" type="hidden" />
   <form class="well form-inline" id="search_form">
     <div class="form-group">
@@ -154,6 +154,16 @@
               </a>              
               <a ng-show="account['facebook_cleaning_pending_requests']" ng-click="stop_session(account, 'facebook_cleaning_pending_requests')" class="list-group-item" href="">
                 Stop Clean P.Requests
+                <span class='badge'>
+                  <img src='<%= image_path('loader.gif') %>' />
+                </span>
+              </a>
+
+              <a ng-show = "!account['facebook_handle_incomming_friend_requests']" ng-click="start_session(account, 'facebook_handle_incomming_friend_requests')" class="list-group-item" href="">
+                Handle Friend Requests
+              </a>
+              <a ng-show="account['facebook_handle_incomming_friend_requests']" ng-click="stop_session(account, 'facebook_handle_incomming_friend_requests')" class="list-group-item" href="">
+                Stop Handling Friend Requests
                 <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>

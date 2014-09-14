@@ -6,7 +6,7 @@ account:
       customize:
         country:
           value_type: group
-          value_group_expression: Account::COUNTRIES
+          value_group_expression: Account::Constant::COUNTRIES
         email_base_name:
           header: E-name
         email_domain:
@@ -38,7 +38,7 @@ account:
         customize:
           country:
             field_type: value_group
-            value_group_expression: Account::COUNTRIES
+            value_group_expression: Account::Constant::COUNTRIES
           email_exist:
             field_type: boolean
             title: E-exist?

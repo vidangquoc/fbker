@@ -5,137 +5,7 @@ class Account < ActiveRecord::Base
   has_many :web_sessions
   
   MAX_PENDING_FB_FRIEND_REQUESTS = 80  
-  
-  VN_FAMILY_NAMES = [
-    'Nguyen',
-    'Pham',
-    'Le',    
-    'Tran',
-    'Hoang',
-    'Phan',
-    'Vu',
-    'Vo',
-    'Dang',
-    'Bui',    
-    'Do',
-    'Ho',
-    'Ngo',
-    'Trinh',
-    'Duong',
-    'Ly',
-    'Cao',
-    'Luong',
-    'Doan',
-    'Truong'
-  ]
-  
-  VN_FEMALE_NAMES = [
-    'An',
-    'Anh',
-    'Binh',
-    'Cuc',
-    'Cam',
-    'Chi',
-    'Chau',
-    'Duyen',
-    'Dao',
-    'Hong',
-    'Ha',
-    'Han',
-    'Hanh',
-    'Huong',
-    'Hue',
-    'Hoa',
-    'Kim',
-    'Khanh',
-    'Kieu',
-    'Lan',
-    'Loan',
-    'Luu',    
-    'Mai',
-    'Nuong',
-    'Na',
-    'Ngoc',
-    'Nga',
-    'Ngan',
-    'Giang',
-    'Oanh',
-    'Phuong',
-    'Suong',
-    'Tu',
-    'Tam',
-    'Tien',
-    'Tuyen',
-    'Thu',    
-    'Thanh',
-    'Thuong',
-    'Vien',
-    'Van',
-    'Vi',
-    'Yen'
-  ]
-  
-  VN_MALE_NAMES = [
-    'An',
-    'Anh',
-    'Binh',
-    'Bang',
-    'Ban',
-    'Bao',
-    'Buu',
-    'Bon',
-    'Chanh',
-    'Chinh',
-    'Cong',
-    'Chau',
-    'Chuyen',
-    'Chan',
-    'Dat',
-    'Danh',
-    'Duan',
-    'Duc',
-    'Dan',
-    'Dinh',
-    'Giang',
-    'Hoang',
-    'Hung',
-    'Ha',
-    'Hieu',
-    'Khanh',
-    'Khuong',
-    'Kham',
-    'Lam',
-    'Luu',
-    'Linh',
-    'Lanh',
-    'Manh',
-    'Man',
-    'Mao',
-    'Mung',
-    'Nam',
-    'Phuong',
-    'Phi',
-    'Phong',
-    'Phung',    
-    'Sang',
-    'Sung',
-    'Sam',
-    'Tan',
-    'Tai',
-    'Tuong',
-    'Tam',
-    'Viet',
-    'Vinh',
-    'Vi',
-    'Vien'
-  ]
-  
-  EMAIL_DOMAINS = ['outlook.com', 'hotmail.com']
-  
-  COUNTRIES = {
-    'VN' => 'Vietnam'
-  }
-  
+
   def pending_facebook_friend_requests
     facebook_friend_requests.pending
   end
@@ -179,9 +49,9 @@ class Account < ActiveRecord::Base
   def populate_with_sample_data
     
     self.gender = ['m','f'].sample
-    self.first_name = self.gender == 'm' ?  VN_MALE_NAMES.sample : VN_FEMALE_NAMES.sample
-    self.last_name = VN_FAMILY_NAMES.sample
-    self.email_domain = EMAIL_DOMAINS.sample
+    self.first_name = self.gender == 'm' ?  Constant::VN_MALE_NAMES.sample : Constant::VN_FEMALE_NAMES.sample
+    self.last_name = Constant::VN_FAMILY_NAMES.sample
+    self.email_domain = Constant::EMAIL_DOMAINS.sample
     self.email_base_name = create_email_base_name
     self.email_password = random_a_password
     self.country = 'VN'
