@@ -13,8 +13,7 @@ def handle_facebook_incoming_friend_requests_on_dropdown
 
   requests = parse_facebook_incoming_friend_requests_on_dropdown
 
-  #TODO: remove .first(2)
-  requests.first(2).each do |request|
+  requests.each do |request|
 
       within("#fbRequestsFlyout .fbRequestList") do
 
