@@ -65,7 +65,7 @@ def click_more_link_on_facebook_pending_request_page_until_it_disappear
   
   link_exist = true
 
-  find('a.uiMorePagerPrimary', text: link_text_regx, wait:5) rescue link_exist = false
+  find('a.uiMorePagerPrimary', text: link_text_regx, wait:20) rescue link_exist = false
   
   while link_exist
     

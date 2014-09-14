@@ -68,7 +68,7 @@ def parse_facebook_people_list(html, source = :friends_page)
     person.facebook_account_id        = ( li.css('.friendBrowserAddAsFriend').first['id'] rescue '' ).strip.scan(/\d+$/)[0] || ''
     
     works_at_css                      = source == :friends_page ? '.friendBrowserMarginTopMini table tbody tr td:last-child' : '.friendBrowserMarginTopMini table tbody tr td:last-child span span'
-    person.works_at                   = (li.css(works_at_css).first.content rescue '' ).strip.sub(/^(Làm việc tại)|(Works at)/,'').strip
+    person.works_at                   = (li.css(works_at_css).first.content rescue '' ).strip.sub(/^(.*tại)|(.*at)/,'').strip
     
     mutual_friends_css                = source == :friends_page ? '.friendBrowserMarginTopTiny' : '.friendBrowserContentAlignMiddle div.fsm.fwn.fcg'
     person.extract_number_of_mutual_friends( ( li.css(mutual_friends_css).first.content.strip rescue '' ) )
