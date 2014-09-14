@@ -24,11 +24,11 @@ def add_facebook_friends_on_friend_requests_page(max_number_of_people_to_invite)
   
   invited_people = 0
   
-  sleep(10)
+  sleep(5)
   
   3.times do |i|
     
-    30.times{ scroll_page_down(2) }
+    5.times{ scroll_page_down(2) }
 
     invited_people += invite_facebook_people(parse_facebook_people_list_on_facebook_friends_page, max_number_of_people_to_invite - invited_people)
     
