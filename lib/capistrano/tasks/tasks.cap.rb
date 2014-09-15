@@ -16,11 +16,10 @@ namespace :deploy_custom do
   desc "Upload configuration files"
   task :upload_configuration_files do
     on roles(:web) do
-      config_files = ['database.yml']
+      config_files = ['database.yml', 'puma.rb']
       config_files.each do |file| 
         upload!(File.expand_path("config/#{file}"), "#{ deploy_to }/shared/config/#{file}") if File.exist?(File.expand_path("config/#{file}"))
       end
-      upload!(File.expand_path("config/puma.rb"), "#{ deploy_to }/shared/puma.rb") if File.exist?(File.expand_path("config/puma.rb"))
     end    
   end  
     
@@ -49,7 +48,7 @@ namespace :db do
       bk_git_path = '/home/vidaica/personal/projects/things/bks'
       execute <<-BASHSCRIPT
         if [ -d #{bk_git_path} ]
-          then cp #{backup_path}/#{filename} #{bk_git_path}/facebooker.sql.bz2
+          then cp #{backup_path}/#{filename} #{bk_git_path}/#{fetch(:stage)}_facebooker.sql.bz2
           cd #{bk_git_path}/../
           git add -u
           git add .

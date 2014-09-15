@@ -15,28 +15,24 @@ def handle_facebook_incoming_friend_requests_on_dropdown
 
   requests.each do |request|
 
-      within("#fbRequestsFlyout .fbRequestList") do
+    buttons = page.all("div[id='#{request.facebook_account_id}_1_req_aux'] div.actions button")
 
-        buttons = page.all("div[id='#{request.facebook_account_id}_1_req_aux'] div.actions button")
+    if buttons.any?
 
-        if buttons.any?
-
-          if request.has_a_vietnamese_name? then
-            buttons.first.click #accept
-          else
-            buttons.last.click #reject
-          end
-
-          request.account_id = @account.id
-          request.request_type = 'incomming'
-          request.status = request.has_a_vietnamese_name? ? 'accepted' : 'rejected'
-          request.save
-
-        end
-
+      if request.has_a_vietnamese_name? then
+        buttons.first.click #accept
+      else
+        buttons.last.click #reject
       end
 
-    sleep rand(10..20)/10.0
+      request.account_id = @account.id
+      request.request_type = 'incomming'
+      request.status = request.has_a_vietnamese_name? ? 'accepted' : 'rejected'
+      request.save
+
+    end
+
+    sleep rand(20..30)/10.0
     
   end
   
@@ -44,7 +40,7 @@ end
 
 def parse_facebook_incoming_friend_requests_on_dropdown
   
-  doc = Nokogiri::HTML.parse( find('#fbRequestsFlyout .fbRequestList')['innerHTML'] )
+  doc = Nokogiri::HTML.parse( find('#fbRequestsFlyout .fbRequestList', wait: 30)['innerHTML'] )
   
   requests = []
   

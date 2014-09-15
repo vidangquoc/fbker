@@ -41,7 +41,7 @@
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_password" sorting_handler="sort">E-pass</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_password" sorting_handler="sort">F-pass</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_exist" sorting_handler="sort">Email</th>
-        <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_account_exist" sorting_handler="sort" style='width:18%'>Facebook</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_account_exist" sorting_handler="sort" style='width:20%'>Facebook</th>
         <th>
           <a href="" ng-click="add()">Add new</a>
         </th>
@@ -149,31 +149,41 @@
                 </span>
               </a>
               
-              <a ng-show="! account['facebook_cleaning_pending_requests']" ng-click="start_session(account, 'facebook_cleaning_pending_requests')" class="list-group-item" href="">
-                Clean P.Requests
+              <a ng-show="! account['facebook_clean_outgoing_friend_requests']" ng-click="start_session(account, 'facebook_clean_outgoing_friend_requests')" class="list-group-item" href="">
+                Clean Requests
               </a>              
-              <a ng-show="account['facebook_cleaning_pending_requests']" ng-click="stop_session(account, 'facebook_cleaning_pending_requests')" class="list-group-item" href="">
-                Stop Clean P.Requests
+              <a ng-show="account['facebook_clean_outgoing_friend_requests']" ng-click="stop_session(account, 'facebook_clean_outgoing_friend_requests')" class="list-group-item" href="">
+                Stop Cleaning Requests
                 <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>
               </a>
 
               <a ng-show = "!account['facebook_handle_incomming_friend_requests']" ng-click="start_session(account, 'facebook_handle_incomming_friend_requests')" class="list-group-item" href="">
-                Handle Friend Requests
+                Accept Requests
               </a>
               <a ng-show="account['facebook_handle_incomming_friend_requests']" ng-click="stop_session(account, 'facebook_handle_incomming_friend_requests')" class="list-group-item" href="">
-                Stop Handling Friend Requests
+                Stop Accepting Requests
                 <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>
               </a>
               
-              <a ng-show = "!account['facebook_adding_friends']" ng-click="start_session(account, 'facebook_adding_friends')" class="list-group-item" href="">     
-                Add Friends
+              <a ng-show = "!account['facebook_add_friends']" ng-click="start_session(account, 'facebook_add_friends')" class="list-group-item" href="">
+                Send Requests
               </a>
-              <a ng-show="account['facebook_adding_friends']" ng-click="stop_session(account, 'facebook_adding_friends')" class="list-group-item" href="">
-                Stop Adding Friends
+              <a ng-show="account['facebook_add_friends']" ng-click="stop_session(account, 'facebook_add_friends')" class="list-group-item" href="">
+                Stop Sending Requests
+                <span class='badge'>
+                  <img src='<%= image_path('loader.gif') %>' />
+                </span>
+              </a>
+
+              <a ng-show = "!account['facebook_browse']" ng-click="start_session(account, 'facebook_browse')" class="list-group-item" href="">
+                Browse
+              </a>
+              <a ng-show="account['facebook_browse']" ng-click="stop_session(account, 'facebook_browse')" class="list-group-item" href="">
+                Stop Browsing
                 <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>
