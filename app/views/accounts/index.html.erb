@@ -40,10 +40,10 @@
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_domain" sorting_handler="sort">E-domain</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_password" sorting_handler="sort">E-pass</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_password" sorting_handler="sort">F-pass</th>
-        <th>F ready</th>
-        <th>F max requests</th>
+        <th>F max requests?</th>
+        <th>F ready?</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_exist" sorting_handler="sort">Email</th>
-        <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_account_exist" sorting_handler="sort" style='width:20%'>Facebook</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_account_exist" sorting_handler="sort" style='width:15%'>Facebook</th>
         <th>
           <a href="" ng-click="add()">Add new</a>
         </th>
@@ -110,10 +110,10 @@
           {{account.facebook_password}}
         </td>
         <td>
-          <input type='checkbox' disabled='disabled' ng-checked='account.reach_max_pending_fb_friend_requests' />
+          <input type='checkbox' disabled='disabled' ng-model='account.reach_max_pending_fb_friend_requests' />
         </td>
         <td>
-          <input type='checkbox' disabled='disabled' ng-checked='account.facebook_ready_for_polling' />
+          <input type='checkbox' disabled='disabled' ng-model='account.facebook_ready_for_polling' />
         </td>
         <td>
           

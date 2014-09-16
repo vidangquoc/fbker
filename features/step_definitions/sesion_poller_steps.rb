@@ -3,7 +3,7 @@ When(/^Id of a master account is passed to the program$/) do
 end
 
 Then(/^The program polls for web sessions$/) do
-
+    
   while @session.reload.running?
 
     number_of_running_sessions = WebSession.status('running').where(['session_type <> ?', 'session_poller']).count

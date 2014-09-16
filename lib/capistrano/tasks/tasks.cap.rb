@@ -21,7 +21,14 @@ namespace :deploy_custom do
         upload!(File.expand_path("config/#{file}"), "#{ deploy_to }/shared/config/#{file}") if File.exist?(File.expand_path("config/#{file}"))
       end
     end    
-  end  
+  end
+  
+  desc 'Create cucumber log folder'
+  task :create_cucumber_log_folder do
+    on roles(:web) do
+      execute :mkdir, "#{ deploy_to }/shared/log/cucumber"
+    end    
+  end
     
 end
 

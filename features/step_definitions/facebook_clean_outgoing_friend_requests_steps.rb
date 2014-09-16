@@ -71,7 +71,7 @@ def click_more_link_on_facebook_pending_request_page_until_it_disappear
     
     begin
       
-      find('a.uiMorePagerPrimary', text: link_text_regx, wait:2).click
+      scroll_to_and_click(find('a.uiMorePagerPrimary', text: link_text_regx, wait:20))
       
       sleep 1
       
