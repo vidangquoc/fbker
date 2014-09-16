@@ -4,7 +4,9 @@ class Account < ActiveRecord::Base
   
   has_many :web_sessions
   
-  MAX_PENDING_FB_FRIEND_REQUESTS = 80  
+  MAX_PENDING_FB_FRIEND_REQUESTS = 80
+
+  MAX_IDLE_MINUTES = 30
 
   def pending_facebook_friend_requests
     facebook_friend_requests.pending
@@ -63,6 +65,41 @@ class Account < ActiveRecord::Base
   
   def choose_an_alternate_email_randomly
     choose_an_alternate_email
+  end
+
+  def self.most_idle(number_of_accounts = -1)
+
+    find_by_sql <<-SQL
+
+      SELECT accounts.*, IFNULL( web_sessions.account_id, DATE_SUB(NOW(), INTERVAL CEIL(RAND() * 100) YEAR ) ) as stopped_at
+
+      FROM accounts
+
+      LEFT JOIN
+
+      (
+        SELECT
+          account_id,
+          MAX(stopped_at) as stopped_at
+        FROM web_sessions
+        GROUP BY account_id
+      )
+      AS web_sessions
+
+      ON accounts.id = web_sessions.account_id
+
+      WHERE accounts.facebook_ready_for_polling = '1'
+
+            AND DATE_ADD(stopped_at, INTERVAL #{MAX_IDLE_MINUTES} MINUTE ) < '#{DateTime.now.getutc.to_formatted_s(:db)}'
+
+            AND accounts.id NOT IN ( SELECT account_id FROM web_sessions WHERE status='running' )
+
+      ORDER BY stopped_at
+
+      #{number_of_accounts == -1 ? '' : "LIMIT #{number_of_accounts}"}
+
+    SQL
+
   end
     
   private

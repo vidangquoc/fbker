@@ -1,6 +1,12 @@
 class WebSession < ActiveRecord::Base
+
+  scope :status, ->(status){where status: status}
+
+  scope :running, ->{where status: 'running'}
   
   belongs_to :account
+
+  MAX_CONCURRENT_SESSIONS = 2
 
   def stop
     update_attribute :stopped, true
@@ -25,12 +31,8 @@ class WebSession < ActiveRecord::Base
                               'SESSION_ID'=> session.id.to_s
                             },
                             
-                            "bundle exec cucumber -r features features/#{session_type}.feature",
+                            "bundle exec cucumber -r features features/#{session_type}.feature | tee -a log/cucumber.log"
                             
-                            {
-                              :out => Rails.env.development? ? STDOUT : 'log/cucumber.log',
-                              :err => Rails.env.development? ? STDOUT : 'log/cucumber.error.log'
-                            }
                          )
 
       Process.detach pid
