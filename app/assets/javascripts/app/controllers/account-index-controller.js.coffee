@@ -185,5 +185,7 @@ app.controller "AccountIndexController", ["$scope", "$window", "$http", "storage
         $scope.accounts[index] = response
       
       $scope.$digest()
+  
+  $scope.poller = {account_id: -1}
       
 ]

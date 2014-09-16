@@ -43,9 +43,25 @@
         <th>F max requests?</th>
         <th>F ready?</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_exist" sorting_handler="sort">Email</th>
-        <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_account_exist" sorting_handler="sort" style='width:15%'>Facebook</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_account_exist" sorting_handler="sort" style='width:15%'>
+          Facebook
+          
+        </th>
         <th>
-          <a href="" ng-click="add()">Add new</a>
+          
+          <a href="" ng-click="add()">
+            Add new
+          </a>
+          |
+          <a ng-show="! poller['session_poller']" ng-click="start_session(poller, 'session_poller')" href="">
+            Poller
+          </a>
+          <a ng-show="poller['session_poller']" ng-click="stop_session(poller, 'session_poller')" href="">
+            <span class='badge'>
+              <img src='<%= image_path('loader.gif') %>' />
+            </span>
+          </a>
+          
         </th>
       </tr>
     </thead>
