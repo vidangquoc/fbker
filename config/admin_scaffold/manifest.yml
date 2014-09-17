@@ -73,7 +73,7 @@ web_session:
 
   list:
     columns:
-      order: account_id,session_type, status, stopped,pid,error_type,created_at,stopped_at
+      order: id, account_id,session_type, status, stopped,pid,error_type,created_at,stopped_at
       
     search:
       columns:

@@ -95,7 +95,7 @@ class WebSessionsController < ApplicationController
     render json: session.account
     
   end
-  
+
   private
   
   def web_session_params

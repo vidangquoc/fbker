@@ -52,6 +52,8 @@
     <thead>
       <tr>
 
+        <th sortable-header sorting_handler='sort' sorted_column='id' ng-model='params.sorting' >Id</th>
+
         <th  >Account</th>
 
         <th sortable-header sorting_handler='sort' sorted_column='session_type' ng-model='params.sorting' >Session Type</th>
@@ -79,6 +81,12 @@
       
       
       <tr class='editable-row' ng-show='edited_web_session_id!=null' running-row ng-model='edited_web_session_id' tr-identity='identity' >
+  
+        <td>
+    
+          {{active_web_session.id}}
+  
+        </td>
   
         <td>
     
@@ -143,6 +151,12 @@
 
       
       <tr ng-repeat="web_session in web_sessions" identity='{{web_session.id}}' ng-show='web_session.id!=edited_web_session_id' >        
+
+        <td>
+  
+          {{web_session.id}}
+  
+        </td>
 
         <td>
   
