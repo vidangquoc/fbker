@@ -1,0 +1,222 @@
+<div ng-controller='WebSessionIndexController' >
+<input type='hidden' ng-init='accounts=<%= Account.all.to_json(:only => [:id, :id]) %>' />
+
+
+  <input type='hidden' ng-init='new_web_session=<%= WebSession.new.to_json %>' />
+
+  
+  <form class="well form-inline" id='search_form'>
+
+      
+    
+      <div class='form-group'>
+        <select ng-model='search_params.account_id' class='form-control'>
+  <option value='' ng-selected='!params.search.account_id'> -- Account -- </option>
+  <option ng-repeat='account in accounts | orderBy:"id"'
+          value='{{account.id}}'
+          ng-selected='account.id==params.search.account_id' >{{account.id}}
+  </option>
+</select>
+      </div>
+    
+      
+    
+      <div class='form-group'>
+        <input type='text' ng-model='search_params.session_type' placeholder='Session Type' class='form-control' />
+      </div>
+    
+      
+    
+      <div class='form-group'>
+        <input type='text' ng-model='search_params.status' placeholder='Status' class='form-control' />
+      </div>
+    
+      
+    
+      <div class='form-group'>
+        <input type='text' ng-model='search_params.stopped' placeholder='Stopped' class='form-control' />
+      </div>
+    
+  
+    <fbutton class="btn btn-primary" ready-text='Search' busy-text='Loading...' ng-model='busy' ng-click='search()'></fbutton>
+
+    <div class='form-group pull-right' >
+      <select ng-model='params.perPage' ng-change='list()' class='per_page form-control'>
+        <option ng-repeat='num in [5, 10, 15, 20, 30, 40, 50, 60, 80, 100]' value='{{num}}' ng-selected='num==params.perPage'>{{num}}</option>        
+      </select>
+      <span class='help-inline'>items / page</span>
+    </div>    
+  </form>
+  
+  <table class='table table-bordered table-striped table-hover table-responsive'>
+    <thead>
+      <tr>
+
+        <th  >Account</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='session_type' ng-model='params.sorting' >Session Type</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='status' ng-model='params.sorting' >Status</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='stopped' ng-model='params.sorting' >Stopped</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='pid' ng-model='params.sorting' >Pid</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='error_type' ng-model='params.sorting' >Error Type</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='created_at' ng-model='params.sorting' >Created At</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='stopped_at' ng-model='params.sorting' >Stopped At</th>
+        
+        <th>
+
+          <a href="" ng-click='add()'>Add new</a>
+
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      
+      <tr class='editable-row' ng-show='edited_web_session_id!=null' running-row ng-model='edited_web_session_id' tr-identity='identity' >
+  
+        <td>
+    
+          <select  ng-model='active_web_session.account_id' disabled='disabled' error-message='web_session_errors.account_id' >
+  <option value='' ng-selected='!active_account.account_id'> -- Account -- </option>
+  <option ng-repeat='account in accounts |orderBy:"id"'
+          value='{{account.id}}'
+          ng-selected='account.id==active_web_session.account_id' >{{account.id}}
+  </option>
+</select>
+    
+        </td>
+  
+        <td>
+    
+          {{active_web_session.session_type}}
+  
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_web_session.status' error-message='web_session_errors.status' />
+  
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_web_session.stopped' error-message='web_session_errors.stopped' />
+  
+        </td>
+  
+        <td>
+    
+          {{active_web_session.pid}}
+  
+        </td>
+  
+        <td>
+    
+          {{active_web_session.error_type}}
+  
+        </td>
+  
+        <td>
+    
+          {{active_web_session.created_at}}
+  
+        </td>
+  
+        <td>
+    
+          {{active_web_session.stopped_at}}
+  
+        </td>
+      
+        <td>
+          <span ng-show='edited_web_session_id==-1' ><a href="" ng-click='create()'>Create</a> |</span>
+          <span ng-show='edited_web_session_id!=-1' ><a href="" ng-click='update()'>Update</a> |</span>
+          <a href="" ng-click='edited_web_session_id=null; web_session_errors=null'>Cancel</a>
+        </td>
+      </tr>
+
+      
+      <tr ng-repeat="web_session in web_sessions" identity='{{web_session.id}}' ng-show='web_session.id!=edited_web_session_id' >        
+
+        <td>
+  
+          {{web_session.account_id}}
+  
+        </td>
+
+        <td>
+  
+          {{web_session.session_type}}
+  
+        </td>
+
+        <td>
+  
+          {{web_session.status}}
+  
+        </td>
+
+        <td>
+  
+          {{web_session.stopped}}
+  
+        </td>
+
+        <td>
+  
+          {{web_session.pid}}
+  
+        </td>
+
+        <td>
+  
+          {{web_session.error_type}}
+  
+        </td>
+
+        <td>
+  
+          {{web_session.created_at}}
+  
+        </td>
+
+        <td>
+  
+          {{web_session.stopped_at}}
+  
+        </td>
+                          
+        <td>
+          
+  
+          <a href="" ng-click='edit(web_session.id)'>Edit</a> |          
+          <a href="" ng-click="destroy(web_session.id)">Destroy</a>  
+
+
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <div style='display: inline-block'>
+    <pagination
+      items-per-page = 'params.perPage'
+      total-items="totalItems"
+      page="selectedPage"
+      max-size="10"
+      class="pagination-small"
+      boundary-links="true"
+      rotate="false"
+      num-pages="numPages"
+      on-select-page="changePage(page)"
+    >      
+    </pagination>
+  </div>
+
+</div>

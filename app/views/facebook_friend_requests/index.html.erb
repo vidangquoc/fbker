@@ -1,0 +1,148 @@
+<div ng-controller='FacebookFriendRequestIndexController' >
+
+
+
+  
+  <form class="well form-inline" id='search_form'>
+
+      
+    
+      <div class='form-group'>
+        <input type='text' ng-model='search_params.account_id' placeholder='Account' class='form-control' />
+      </div>
+    
+      
+    
+      <div class='form-group'>
+        <input type='text' ng-model='search_params.status' placeholder='Status' class='form-control' />
+      </div>
+    
+      
+    
+      <div class='form-group'>
+        <input type='text' ng-model='search_params.request_type' placeholder='Request Type' class='form-control' />
+      </div>
+    
+  
+    <fbutton class="btn btn-primary" ready-text='Search' busy-text='Loading...' ng-model='busy' ng-click='search()'></fbutton>
+
+    <div class='form-group pull-right' >
+      <select ng-model='params.perPage' ng-change='list()' class='per_page form-control'>
+        <option ng-repeat='num in [5, 10, 15, 20, 30, 40, 50, 60, 80, 100]' value='{{num}}' ng-selected='num==params.perPage'>{{num}}</option>        
+      </select>
+      <span class='help-inline'>items / page</span>
+    </div>    
+  </form>
+  
+  <table class='table table-bordered table-striped table-hover table-responsive'>
+    <thead>
+      <tr>
+
+        <th sortable-header sorting_handler='sort' sorted_column='account_id' ng-model='params.sorting' >Account</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='facebook_account_id' ng-model='params.sorting' >Facebook Account</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='name' ng-model='params.sorting' >Name</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='status' ng-model='params.sorting' >Status</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='request_type' ng-model='params.sorting' >Request Type</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='number_of_mutual_friends' ng-model='params.sorting' >Number Of Mutual Friends</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='works_at' ng-model='params.sorting' >Works At</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='created_at' ng-model='params.sorting' >Created At</th>
+        
+        <th>
+
+  
+  
+  
+
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      
+
+      
+      <tr ng-repeat="facebook_friend_request in facebook_friend_requests" identity='{{facebook_friend_request.id}}' ng-show='facebook_friend_request.id!=edited_facebook_friend_request_id' >        
+
+        <td>
+  
+          {{facebook_friend_request.account_id}}
+  
+        </td>
+
+        <td>
+  
+          {{facebook_friend_request.facebook_account_id}}
+  
+        </td>
+
+        <td>
+  
+          {{facebook_friend_request.name}}
+  
+        </td>
+
+        <td>
+  
+          {{facebook_friend_request.status}}
+  
+        </td>
+
+        <td>
+  
+          {{facebook_friend_request.request_type}}
+  
+        </td>
+
+        <td>
+  
+          {{facebook_friend_request.number_of_mutual_friends}}
+  
+        </td>
+
+        <td>
+  
+          {{facebook_friend_request.works_at}}
+  
+        </td>
+
+        <td>
+  
+          {{facebook_friend_request.created_at}}
+  
+        </td>
+                          
+        <td>
+          
+
+  
+            
+          <a href="" ng-click="destroy(facebook_friend_request.id)">Destroy</a>
+
+
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <div style='display: inline-block'>
+    <pagination
+      items-per-page = 'params.perPage'
+      total-items="totalItems"
+      page="selectedPage"
+      max-size="10"
+      class="pagination-small"
+      boundary-links="true"
+      rotate="false"
+      num-pages="numPages"
+      on-select-page="changePage(page)"
+    >      
+    </pagination>
+  </div>
+
+</div>

@@ -4,7 +4,7 @@ account:
 
   list:
     columns:
-      order: first_name,last_name,email,email_password,country,zipcode,birthday,gender,country_code,alternate_email,email_exist,facebook_account_exist,facebook_password,created_at,updated_at
+      order: first_name,last_name,email_base_name,email_domain,email_password,country,zipcode,birthday,gender,country_code,alternate_email,email_exist,facebook_account_exist,facebook_password,created_at,updated_at,reach_max_pending_fb_friend_requests,facebook_ready_for_polling
       
   
 
@@ -32,11 +32,31 @@ account:
     
     
   
+        reach_max_pending_fb_friend_requests:
+        
+      
+    
+          value_type: boolean
+          
+      
+    
+    
+  
+        facebook_ready_for_polling:
+        
+      
+    
+          value_type: boolean
+          
+      
+    
+    
+  
   
   
   form:
     columns:
-      order: first_name,last_name,email,email_password,country,zipcode,birthday,gender,country_code,alternate_email,email_exist,facebook_account_exist,facebook_password
+      order: first_name,last_name,email_base_name,email_domain,email_password,country,zipcode,birthday,gender,country_code,alternate_email,email_exist,facebook_account_exist,facebook_password,reach_max_pending_fb_friend_requests,facebook_ready_for_polling
       
   
 
@@ -65,6 +85,122 @@ account:
     
   
         facebook_account_exist:
+        
+      
+    
+          field_type: checkbox
+          
+      
+    
+    
+  
+        reach_max_pending_fb_friend_requests:
+        
+      
+    
+          field_type: checkbox
+          
+      
+    
+    
+  
+        facebook_ready_for_polling:
+        
+      
+    
+          field_type: checkbox
+          
+      
+    
+    
+  
+      
+      
+
+
+system_message:
+
+  list:
+    columns:
+      order: message_type,message,created_at
+      
+  
+  
+  form:
+    columns:
+      order: message_type,message
+      
+      
+      
+
+
+invitation_batch:
+
+  list:
+    columns:
+      order: account_id,invited_people,created_at
+      
+  
+  
+  form:
+    columns:
+      order: account_id,invited_people
+      
+      
+      
+
+
+facebook_friend_request:
+
+  list:
+    columns:
+      order: account_id,facebook_account_id,status,request_type,created_at,name,number_of_mutual_friends,works_at
+      
+  
+  
+  form:
+    columns:
+      order: account_id,facebook_account_id,request_type,name,number_of_mutual_friends,works_at
+      
+      
+      
+
+
+web_session:
+
+  list:
+    columns:
+      order: account_id,session_type,stopped,status,created_at,stopped_at,pid,error_type,message,error_trace
+      
+  
+
+      customize:
+      
+    
+  
+        stopped:
+        
+      
+    
+          value_type: boolean
+          
+      
+    
+    
+  
+  
+  
+  form:
+    columns:
+      order: account_id,session_type,stopped,stopped_at,pid,error_type,message,error_trace
+      
+  
+
+      customize:
+      
+    
+  
+        stopped:
         
       
     

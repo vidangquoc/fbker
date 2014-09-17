@@ -1,5 +1,11 @@
 Facebooker::Application.routes.draw do
 
+  resources :web_sessions
+
+  resources :facebook_friend_requests
+
+  resources :system_messages
+
   resources :accounts do
     
     resources :web_sessions, only: [] do

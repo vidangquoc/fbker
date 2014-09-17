@@ -1,4 +1,3 @@
-4. Add auto running sessions
 4. Add interface for facebook_friend_requests, system_messages, web_sessions
 2. Confirming when friend request warning appears
 5. Liking posts

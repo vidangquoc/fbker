@@ -7,7 +7,7 @@ Then(/^The program logins with the account and browses facebook/) do
     handle_facebook_incoming_friend_requests_on_dropdown
     
   rescue Capybara::ElementNotFound => e
-    SystemMessage.create(message_type: 'error', message: e.backtrace)
+    SystemMessage.save_message('error', e.message)
   end
   
   number_of_people_to_invite = @account.number_of_friend_requests_to_send_each_session

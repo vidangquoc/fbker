@@ -6,7 +6,7 @@ account:
       customize:
         country:
           value_type: group
-          value_group_expression: Account::Constant::COUNTRIES
+          value_group_expression: Constant::COUNTRIES
         email_base_name:
           header: E-name
         email_domain:
@@ -38,11 +38,47 @@ account:
         customize:
           country:
             field_type: value_group
-            value_group_expression: Account::Constant::COUNTRIES
+            value_group_expression: Constant::COUNTRIES
           email_exist:
             field_type: boolean
             title: E-exist?
           facebook_account_exist:
             field_type: boolean
             title: F-exist?
- 
+
+
+system_message:
+  list:
+    columns:
+      order: id, message_type,message,created_at
+      
+    search:
+      columns:
+        order: message_type
+        
+
+facebook_friend_request:
+
+  list:
+    columns:
+      order: account_id,facebook_account_id,name,status,request_type,number_of_mutual_friends,works_at,created_at
+      
+    
+    search:
+      columns:
+        order: account_id, status, request_type    
+
+
+web_session:
+
+  list:
+    columns:
+      order: account_id,session_type, status, stopped,pid,error_type,created_at,stopped_at
+      
+    search:
+      columns:
+        order: account_id, session_type, status, stopped
+        
+    form:
+      columns:
+        active: status, stopped

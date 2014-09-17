@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20140916035407) do
+ActiveRecord::Schema.define(version: 20140917033155) do
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"
@@ -55,21 +55,19 @@ ActiveRecord::Schema.define(version: 20140916035407) do
 
   create_table "system_messages", force: true do |t|
     t.string   "message_type"
-    t.binary   "message",      limit: 16777215
+    t.string   "message"
     t.datetime "created_at"
   end
 
   create_table "web_sessions", force: true do |t|
     t.integer  "account_id"
     t.string   "session_type"
-    t.boolean  "stopped",                       default: false
-    t.string   "status",                        default: "running"
+    t.boolean  "stopped",      default: false
+    t.string   "status",       default: "running"
     t.datetime "created_at"
     t.datetime "stopped_at"
     t.integer  "pid"
     t.string   "error_type"
-    t.binary   "message",      limit: 16777215
-    t.binary   "error_trace",  limit: 16777215
   end
 
 end
