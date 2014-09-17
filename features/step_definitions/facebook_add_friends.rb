@@ -105,5 +105,12 @@ def extract_number_of_mutual_friends(friends_string)
 end
 
 def confirm_facebook_friend_inviting_warning_if_shown
-  #TODO: add logic  
+  css = '.confirm_dialog .dialog_buttons .uiButtonConfirm input[name=confirm]'
+  buttons = page.all(css)
+  if buttons.length > 0
+    SystemMessage.save_message('good', 'I saw friend inviting warning')
+    buttons.first.click
+    SystemMessage.save_message('good', 'I clicked friend inviting warning')
+    sleep 3
+  end
 end

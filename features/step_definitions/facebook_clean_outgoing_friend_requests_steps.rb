@@ -36,6 +36,8 @@ def tidy_up_facebook_pending_friend_requests
     @account.facebook_friend_requests.with_facebook_account_id_in(facebook_account_id_of_pending_requests).overdue.update_all(status: 'canceled')
     @account.facebook_friend_requests.with_facebook_account_id_not_in(facebook_account_id_of_pending_requests).not_confirmed.update_all(status: 'confirmed')
   end
+  
+  @account.check_if_max_pending_fb_friend_requests_reached
 
 end
 

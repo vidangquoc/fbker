@@ -36,6 +36,8 @@ def handle_facebook_incoming_friend_requests_on_dropdown
     
   end
   
+  sleep 3
+  
 end
 
 def parse_facebook_incoming_friend_requests_on_dropdown
