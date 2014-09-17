@@ -18,7 +18,7 @@ class Account < ActiveRecord::Base
   
   def number_of_friend_requests_to_send_each_session
     avaiable_number = number_of_allowable_facebook_friend_requests
-    random_number = rand(6..8)
+    random_number = rand(20..25)
     if avaiable_number <= random_number
       avaiable_number
     else

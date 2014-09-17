@@ -34,6 +34,7 @@ def tidy_up_facebook_pending_friend_requests
   
   ActiveRecord::Base.transaction do
     @account.facebook_friend_requests.with_facebook_account_id_in(facebook_account_id_of_pending_requests).overdue.update_all(status: 'canceled')
+    @account.facebook_friend_requests.with_facebook_account_id_in(facebook_account_id_of_pending_requests).not_overdue.update_all(status: 'pending')
     @account.facebook_friend_requests.with_facebook_account_id_not_in(facebook_account_id_of_pending_requests).not_confirmed.update_all(status: 'confirmed')
   end
   
@@ -67,7 +68,7 @@ def click_more_link_on_facebook_pending_request_page_until_it_disappear
   
   link_exist = true
 
-  find('a.uiMorePagerPrimary', text: link_text_regx, wait:20) rescue link_exist = false
+  find('a.uiMorePagerPrimary', text: link_text_regx) rescue link_exist = false
   
   while link_exist
     
@@ -75,7 +76,7 @@ def click_more_link_on_facebook_pending_request_page_until_it_disappear
       
       scroll_to_and_click(find('a.uiMorePagerPrimary', text: link_text_regx, wait:5))
       
-      sleep 1
+      sleep 2
       
     rescue Capybara::ElementNotFound
       

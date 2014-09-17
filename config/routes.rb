@@ -1,5 +1,6 @@
 Facebooker::Application.routes.draw do
 
+  get "drivers/test"
   resources :web_sessions
 
   resources :facebook_friend_requests

@@ -14,6 +14,7 @@ Spork.prefork do
   # files.
   
   require 'cucumber/rails'
+  require 'capybara/poltergeist'
   
   # Capybara defaults to XPath selectors rather than Webrat's default of CSS3. In
   # order to ease the transition to Capybara we set the default here. If you'd
@@ -22,10 +23,24 @@ Spork.prefork do
   Capybara.default_selector = :css
   Capybara.run_server = false #Whether start server when testing
   Capybara.server_port = Rails.application.routes.default_url_options[:port]
-  Capybara.default_wait_time = 120 #When we testing AJAX, we can set a default wait time
+  Capybara.default_wait_time = 300 #When we testing AJAX, we can set a default wait time
   Capybara.ignore_hidden_elements = true #Ignore hidden elements when testing, make helpful when you hide or show elements using javascript
   Capybara.javascript_driver = :selenium #default driver when you using @javascript tag
   Capybara.current_driver = :selenium
+  
+  #Capybara.javascript_driver = :poltergeist
+  #Capybara.current_driver = :poltergeist  
+  #Capybara.register_driver :poltergeist do |app|
+  #  options = {
+  #      :js_errors => true,
+  #      :timeout => 120,
+  #      :debug => false,
+  #      :phantomjs_options => ['--load-images=no', '--disk-cache=false'],
+  #      :inspector => true,
+  #  }
+  #  Capybara::Poltergeist::Driver.new(app, options)
+  #end
+  
   
   Capybara.register_driver :selenium do |app|
     Capybara::Selenium::Driver.new(app, :browser => :chrome)
@@ -40,6 +55,10 @@ Spork.prefork do
     # executed.
     driver = ENV['DRIVER'].nil? ? :selenium : ENV['DRIVER'].strip.to_sym
     Capybara.current_driver = driver
+    
+    #if driver == :poltergeist
+    #  page.driver.headers = { "USER_AGENT" => "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Ubuntu Chromium/37.0.2062.94 Chrome/37.0.2062.94 Safari/537.36" }
+    #end
     
     if ! ENV['SESSION_ID'].nil?
       @session = WebSession.find(ENV['SESSION_ID'])

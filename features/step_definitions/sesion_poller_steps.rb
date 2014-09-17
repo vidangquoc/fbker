@@ -6,7 +6,7 @@ Then(/^The program polls for web sessions$/) do
     
   while @session.reload.running?
     
-    if ! ( (1..6).to_a + (18..24).to_a ).include?  DateTime.now.hour
+    if !(1..6).include?  DateTime.now.hour
 
       number_of_running_sessions = WebSession.status('running').where(['session_type <> ?', 'session_poller']).count
   

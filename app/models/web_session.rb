@@ -49,14 +49,14 @@ class WebSession < ActiveRecord::Base
   
       turn_running_sessions_to_unknown_status
 
-      start_session account_id: -1, session_type: 'session_poller'
+      start_session account_id: 0, session_type: 'session_poller'
       
     end
     
     private
     
     def stop_running_pollers
-      where(account_id: -1).running.each(&:stop)
+      where(account_id: 0).running.each(&:stop)
     end
     
     def turn_running_sessions_to_unknown_status

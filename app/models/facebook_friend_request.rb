@@ -8,6 +8,8 @@ class FacebookFriendRequest < ActiveRecord::Base
   
   scope :overdue, ->{ where(['created_at <= ?', DateTime.now - REQUEST_MAX_HOURS.hours]) }
   
+  scope :not_overdue, ->{ where(['created_at > ?', DateTime.now - REQUEST_MAX_HOURS.hours]) }
+  
   scope :not_confirmed, ->{ where ['status <> "confirmed"'] }
   
   scope :pending, ->{ where ['status = "pending"'] }
