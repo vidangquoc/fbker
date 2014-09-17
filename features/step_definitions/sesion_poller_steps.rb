@@ -18,7 +18,7 @@ Then(/^The program polls for web sessions$/) do
   
           WebSession.start_session(account_id: account.id, session_type: 'facebook_browse').stop
   
-          sleep 30
+          sleep 120
   
         end
   
