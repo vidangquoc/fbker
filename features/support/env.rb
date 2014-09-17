@@ -22,7 +22,7 @@ Spork.prefork do
   Capybara.default_selector = :css
   Capybara.run_server = false #Whether start server when testing
   Capybara.server_port = Rails.application.routes.default_url_options[:port]
-  Capybara.default_wait_time = 60 #When we testing AJAX, we can set a default wait time
+  Capybara.default_wait_time = 120 #When we testing AJAX, we can set a default wait time
   Capybara.ignore_hidden_elements = true #Ignore hidden elements when testing, make helpful when you hide or show elements using javascript
   Capybara.javascript_driver = :selenium #default driver when you using @javascript tag
   Capybara.current_driver = :selenium
