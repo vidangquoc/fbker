@@ -1,4 +1,3 @@
-2. Confirming when friend request warning appears
 5. Liking posts
 7. Posting
 8. Update number of account's friends

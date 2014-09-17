@@ -26,7 +26,7 @@ Then(/^The program polls for web sessions$/) do
   
     end
     
-    sleep 60
+    sleep 180
 
   end
 
