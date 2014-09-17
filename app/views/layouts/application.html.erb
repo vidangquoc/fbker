@@ -51,7 +51,16 @@
 				<div id="navbar-main" class="navbar-collapse collapse">
 					
 					<ul class="nav navbar-nav">						
-						<%#= nav_item "LEVELS", levels_path, Level %>						
+						<%= nav_item "ACCOUNTS", accounts_path, Account %>						
+					</ul>
+					<ul class="nav navbar-nav">						
+						<%= nav_item "SESSIONS", web_sessions_path, WebSession %>						
+					</ul>
+					<ul class="nav navbar-nav">						
+						<%= nav_item "REQUESTS", facebook_friend_requests_path, FacebookFriendRequest %>						
+					</ul>
+					<ul class="nav navbar-nav">						
+						<%= nav_item "MESSAGES", system_messages_path, SystemMessage %>						
 					</ul>
 					
 					<ul class="nav navbar-nav navbar-right">

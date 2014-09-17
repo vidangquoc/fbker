@@ -14,6 +14,10 @@ class ApplicationController < ActionController::Base
     params[resource] &&= send(method) if respond_to?(method, true)
   end
   
+  def current_user
+    Object.new
+  end
+  
   def search(model_class, params)      
     
     query = model_class
