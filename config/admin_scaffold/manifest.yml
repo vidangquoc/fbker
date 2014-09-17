@@ -51,6 +51,9 @@ system_message:
   list:
     columns:
       order: id, message_type,message,created_at
+      customize:
+        created_at:
+          filter: "|date:'HH:mm dd/MM/yyyy'"
       
     search:
       columns:
@@ -62,6 +65,9 @@ facebook_friend_request:
   list:
     columns:
       order: account_id,facebook_account_id,name,status,request_type,number_of_mutual_friends,works_at,created_at
+      customize:
+        created_at:
+          filter: "|date:'HH:mm dd/MM/yyyy'"
       
     
     search:
@@ -74,6 +80,11 @@ web_session:
   list:
     columns:
       order: id, account_id,session_type, status, stopped,pid,error_type,created_at,stopped_at
+      customize:
+        created_at:
+          filter: "|date:'HH:mm dd/MM/yyyy'"
+        stopped_at:
+          filter: "|date:'HH:mm dd/MM/yyyy'"
       
     search:
       columns:
