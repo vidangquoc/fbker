@@ -1,2 +1,4 @@
-8. Update number of account's friends
 7. Posting
+
+
+profile: https://www.facebook.com/profile.php?id=100005772525843

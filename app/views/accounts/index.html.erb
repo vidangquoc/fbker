@@ -40,6 +40,7 @@
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_domain" sorting_handler="sort">E-domain</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_password" sorting_handler="sort">E-pass</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_password" sorting_handler="sort">F-pass</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="number_of_friends" sorting_handler="sort">Friends No.</th>
         <th>F max requests?</th>
         <th>F ready?</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_exist" sorting_handler="sort">Email</th>
@@ -86,6 +87,9 @@
           <input error-message="account_errors.facebook_password" ng-model="active_account.facebook_password" />
         </td>
         <td>
+          <input error-message="account_errors.number_of_friends" ng-model="active_account.number_of_friends" />
+        </td>
+        <td>
           <input error-message="account_errors.reach_max_pending_fb_friend_requests" ng-model="active_account.reach_max_pending_fb_friend_requests" type="checkbox" />
         </td>
         <td>
@@ -124,6 +128,9 @@
         </td>
         <td>
           {{account.facebook_password}}
+        </td>
+        <td>
+          {{account.number_of_friends}}
         </td>
         <td>
           <input type='checkbox' disabled='disabled' ng-model='account.reach_max_pending_fb_friend_requests' />
@@ -224,6 +231,16 @@
               </a>
               <a ng-show="account['facebook_like_stories']" ng-click="stop_session(account, 'facebook_like_stories')" class="list-group-item" href="">
                 Stop Liking Stories
+                <span class='badge'>
+                  <img src='<%= image_path('loader.gif') %>' />
+                </span>
+              </a>
+              
+              <a ng-show = "!account['facebook_update_number_of_friends']" ng-click="start_session(account, 'facebook_update_number_of_friends')" class="list-group-item" href="">
+                Update Friends No.
+              </a>
+              <a ng-show="account['facebook_update_number_of_friends']" ng-click="stop_session(account, 'facebook_update_number_of_friends')" class="list-group-item" href="">
+                Stop Updating Friends No.
                 <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>
