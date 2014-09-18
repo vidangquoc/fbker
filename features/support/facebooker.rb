@@ -116,7 +116,7 @@ end
 
 module FacebookerGroupActions
   
-  def login_facebook(account)
+  def facebook_login(account)
     
     visit 'https://facebook.com'
   

@@ -1,6 +1,6 @@
 Then(/^The program helps to tidy up facebook pending outgoing requests$/) do
   
-  login_facebook(@account)
+  facebook_login(@account)
     
   tidy_up_facebook_pending_friend_requests
      

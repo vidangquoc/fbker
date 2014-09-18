@@ -1,14 +1,6 @@
 Then(/^The program logins with the account and browses facebook/) do
   
-  login_facebook(@account)
-  
-  begin
-  
-    handle_facebook_incoming_friend_requests_on_dropdown
-    
-  rescue Capybara::ElementNotFound => e
-    SystemMessage.save_message('error', e.message)
-  end
+  facebook_login(@account)
   
   number_of_people_to_invite = @account.number_of_friend_requests_to_send_each_session
     
@@ -22,6 +14,14 @@ Then(/^The program logins with the account and browses facebook/) do
     
     @account.check_if_max_pending_fb_friend_requests_reached
       
+  end
+  
+  begin
+  
+    handle_facebook_incoming_friend_requests_on_dropdown
+    
+  rescue Capybara::ElementNotFound => e
+    SystemMessage.save_message('error', e.message)
   end
   
 end

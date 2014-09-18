@@ -179,6 +179,16 @@
                 </span>
               </a>
               
+              <a ng-show = "!account['facebook_browse']" ng-click="start_session(account, 'facebook_browse')" class="list-group-item" href="">
+                Browse
+              </a>
+              <a ng-show="account['facebook_browse']" ng-click="stop_session(account, 'facebook_browse')" class="list-group-item" href="">
+                Stop Browsing
+                <span class='badge'>
+                  <img src='<%= image_path('loader.gif') %>' />
+                </span>
+              </a>
+              
               <a ng-show="! account['facebook_clean_outgoing_friend_requests']" ng-click="start_session(account, 'facebook_clean_outgoing_friend_requests')" class="list-group-item" href="">
                 Clean Requests
               </a>              
@@ -208,12 +218,12 @@
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>
               </a>
-
-              <a ng-show = "!account['facebook_browse']" ng-click="start_session(account, 'facebook_browse')" class="list-group-item" href="">
-                Browse
+                
+              <a ng-show = "!account['facebook_like_stories']" ng-click="start_session(account, 'facebook_like_stories')" class="list-group-item" href="">
+                Like Stories
               </a>
-              <a ng-show="account['facebook_browse']" ng-click="stop_session(account, 'facebook_browse')" class="list-group-item" href="">
-                Stop Browsing
+              <a ng-show="account['facebook_like_stories']" ng-click="stop_session(account, 'facebook_like_stories')" class="list-group-item" href="">
+                Stop Liking Stories
                 <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>

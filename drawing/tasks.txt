@@ -1,3 +1,2 @@
-5. Liking posts
-7. Posting
 8. Update number of account's friends
+7. Posting

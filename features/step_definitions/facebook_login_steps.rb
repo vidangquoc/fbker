@@ -4,6 +4,6 @@ end
 
 Then(/^The program logs in facebook for the account$/) do
   
-  login_facebook(@account)
+  facebook_login(@account)
   
 end

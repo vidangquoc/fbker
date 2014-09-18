@@ -36,6 +36,14 @@ class Account < ActiveRecord::Base
     end
   end
   
+  def is_facebook_account_invitable?(facebook_account_id)
+    existed = FacebookFriendRequest.find_by(facebook_account_id: facebook_account_id, status: ['pending','confirmed', 'accepted'])
+    if existed.nil?
+      existed = facebook_friend_requests.find_by(facebook_account_id: facebook_account_id)
+    end
+    existed.nil?
+  end
+  
   def email
     email_base_name + '@' + email_domain
   end

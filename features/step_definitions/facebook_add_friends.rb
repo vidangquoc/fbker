@@ -1,6 +1,6 @@
 Then(/^The program visits facebook friend requests page and add friends$/) do
   
-  login_facebook(@account)
+  facebook_login(@account)
     
   number_of_people_to_invite = @account.number_of_friend_requests_to_send_each_session
     
@@ -46,7 +46,7 @@ def invite_facebook_people(requests, max_number_of_people_to_invite)
 
   requests.each do |request|
 
-    if request.is_vietnamese? &&  request.has_mutual_friends? && ! FacebookFriendRequest.find_by(facebook_account_id: request.facebook_account_id)
+    if request.is_vietnamese? && request.has_mutual_friends? && @account.is_facebook_account_invitable?(request.facebook_account_id)
 
       scroll_to_and_click( find("#friendBrowserActionId_#{request.facebook_account_id} .FriendRequestAdd") )
       request.attributes = {account_id: @account.id, request_type: 'outgoing'}
