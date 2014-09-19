@@ -33,9 +33,20 @@ def tidy_up_facebook_pending_friend_requests
   end if !@session.nil?
   
   ActiveRecord::Base.transaction do
+    
     @account.facebook_friend_requests.with_facebook_account_id_in(facebook_account_id_of_pending_requests).overdue.update_all(status: 'canceled')
     @account.facebook_friend_requests.with_facebook_account_id_in(facebook_account_id_of_pending_requests).not_overdue.update_all(status: 'pending')
     @account.facebook_friend_requests.with_facebook_account_id_not_in(facebook_account_id_of_pending_requests).not_confirmed.update_all(status: 'confirmed')
+    
+    facebook_account_id_of_pending_requests.each do |facebook_account_id|
+      request = FacebookFriendRequest.find_or_initialize_by facebook_account_id: facebook_account_id
+      if request.new_record?
+        request.account_id = @account.id
+        request.request_type = 'outgoing'
+        request.save
+      end
+    end
+    
   end
   
   @account.check_if_max_pending_fb_friend_requests_reached
