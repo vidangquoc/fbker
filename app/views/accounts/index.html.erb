@@ -35,6 +35,7 @@
   <table class="table table-bordered table-striped table-hover table-responsive">
     <thead>
       <tr>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="id" sorting_handler="sort">Id</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="country" sorting_handler="sort">Country</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_base_name" sorting_handler="sort">E-name</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_domain" sorting_handler="sort">E-domain</th>
@@ -114,6 +115,9 @@
         </td>
       </tr>
       <tr identity="{{account.id}}" ng-repeat="account in accounts" ng-show="account.id!=edited_account_id">
+        <td>
+          {{account.id}}
+        </td>
         <td>
           {{countries[account.country]}}
         </td>
