@@ -114,11 +114,11 @@ class Account < ActiveRecord::Base
   end
   
   def email_base_name
-    email.sub(/@.*$/,'')
+    email.sub(/@.*$/,'') if !email.nil?
   end
   
   def email_domain
-    email.sub(/^.*@/, '')
+    email.sub(/^.*@/, '') if !email.nil?
   end
     
   private

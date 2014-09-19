@@ -1,5 +1,5 @@
 <div ng-controller="AccountIndexController">
-  <input ng-init="countries=<%= Account::Constant::COUNTRIES.to_json %>" type="hidden" />
+  <input ng-init="countries=<%= Constant::COUNTRIES.to_json %>" type="hidden" />
   <input ng-init="new_account=<%= Account.new.to_json %>" type="hidden" />
   <form class="well form-inline" id="search_form">   
     <div class="form-group">
@@ -28,7 +28,7 @@
     <thead>
       <tr>
         <th ng-model="params.sorting" sortable-header="" sorted_column="id" sorting_handler="sort">Id</th>       
-        <th ng-model="params.sorting" sortable-header="" sorted_column="email_base_name" sorting_handler="sort">Email</th>        
+        <th ng-model="params.sorting" sortable-header="" sorted_column="email" sorting_handler="sort">Email</th>        
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_password" sorting_handler="sort">E-pass</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_password" sorting_handler="sort">F-pass</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="number_of_friends" sorting_handler="sort">Fs</th>
