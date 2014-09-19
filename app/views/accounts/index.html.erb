@@ -134,10 +134,11 @@
           {{account.facebook_password}}
         </td>
         <td>
-          {{account.number_of_friends}}
+          {{account.number_of_friends}} | {{account.ok_requests}}
         </td>
         <td>
           <input type='checkbox' disabled='disabled' ng-model='account.reach_max_pending_fb_friend_requests' />
+          | {{account.pending_requests}}
         </td>
         <td>
           <input type='checkbox' disabled='disabled' ng-model='account.facebook_ready_for_polling' />

@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20140918142913) do
+ActiveRecord::Schema.define(version: 20140919112643) do
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"
@@ -33,6 +33,8 @@ ActiveRecord::Schema.define(version: 20140918142913) do
     t.boolean  "reach_max_pending_fb_friend_requests", default: false
     t.boolean  "facebook_ready_for_polling",           default: false
     t.integer  "number_of_friends"
+    t.integer  "ok_requests",                          default: 0
+    t.integer  "pending_requests",                     default: 0
   end
 
   create_table "facebook_friend_requests", force: true do |t|
@@ -63,12 +65,13 @@ ActiveRecord::Schema.define(version: 20140918142913) do
   create_table "web_sessions", force: true do |t|
     t.integer  "account_id"
     t.string   "session_type"
-    t.boolean  "stopped",      default: false
-    t.string   "status",       default: "running"
+    t.boolean  "stopped",           default: false
+    t.string   "status",            default: "running"
     t.datetime "created_at"
     t.datetime "stopped_at"
     t.integer  "pid"
     t.string   "error_type"
+    t.integer  "parent_session_id"
   end
 
 end

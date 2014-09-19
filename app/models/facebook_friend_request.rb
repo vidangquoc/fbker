@@ -13,6 +13,8 @@ class FacebookFriendRequest < ActiveRecord::Base
   scope :not_confirmed, ->{ where ['status <> "confirmed"'] }
   
   scope :pending, ->{ where ['status = "pending"'] }
+  
+  scope :ok, ->{where status: ['confirmed', 'accepted']}
 
   def <=>(other)
     self.number_of_mutual_friends <=> other.number_of_mutual_friends

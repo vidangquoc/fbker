@@ -8,12 +8,8 @@ class Account < ActiveRecord::Base
 
   MAX_IDLE_MINUTES = 30
 
-  def pending_facebook_friend_requests
-    facebook_friend_requests.pending
-  end
-  
   def number_of_allowable_facebook_friend_requests
-    MAX_PENDING_FB_FRIEND_REQUESTS - pending_facebook_friend_requests.count
+    MAX_PENDING_FB_FRIEND_REQUESTS - facebook_friend_requests.pending.count
   end
   
   def number_of_friend_requests_to_send_each_session
@@ -28,12 +24,20 @@ class Account < ActiveRecord::Base
   end
   
   def check_if_max_pending_fb_friend_requests_reached
+    
+    self.pending_requests = facebook_friend_requests.pending.count
+    
+    self.ok_requests = facebook_friend_requests.ok.count
+    
     if number_of_allowable_facebook_friend_requests == 0
-      update_attribute :reach_max_pending_fb_friend_requests, true
+      self.reach_max_pending_fb_friend_requests = true
       #TODO: send notification email
     else
-      update_attribute :reach_max_pending_fb_friend_requests, false
+      self.reach_max_pending_fb_friend_requests = false
     end
+    
+    save
+    
   end
   
   def is_facebook_account_invitable?(facebook_account_id)
