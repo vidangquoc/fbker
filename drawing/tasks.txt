@@ -1,4 +1,11 @@
+6. Add blacklist words in names ( Nha Dat, Bat Dong San, Thoi Trang, Bds, BDS)
 7. Posting
+8. Click on notification (then close)
+9. Close request list after accepting
+
+
+
+
 
 
 profile: https://www.facebook.com/profile.php?id=100005772525843

@@ -48,6 +48,10 @@ class Account < ActiveRecord::Base
     email_base_name + '@' + email_domain
   end
   
+  def number_of_ok_requests
+    facebook_friend_requests.where(status: ['accepted', 'confirmed']).count
+  end
+  
   def self.new_account_with_sample_data
     
     account = new
