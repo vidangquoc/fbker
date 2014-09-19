@@ -1,6 +1,6 @@
 class FacebookFriendRequest < ActiveRecord::Base
   
-  REQUEST_MAX_HOURS = 18
+  REQUEST_MAX_HOURS = 24
   
   scope :with_facebook_account_id_in, ->(ids){ where(facebook_account_id: ids) }
   
