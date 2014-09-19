@@ -1,15 +1,7 @@
 <div ng-controller="AccountIndexController">
   <input ng-init="countries=<%= Account::Constant::COUNTRIES.to_json %>" type="hidden" />
   <input ng-init="new_account=<%= Account.new.to_json %>" type="hidden" />
-  <form class="well form-inline" id="search_form">
-    <div class="form-group">
-      <select class="form-control" ng-model="search_params.country">
-        <option ng-selected="!params.search.country" value="">-- Country --</option>
-        <option ng-repeat="(key, value) in countries" ng-selected="key==params.search.country" value="{{key}}">
-          {{value}}
-        </option>
-      </select>
-    </div>
+  <form class="well form-inline" id="search_form">   
     <div class="form-group">
       <select class="form-control" ng-model="search_params.email_exist">
         <option ng-selected="!params.search.email_exist" value="">-- E-exist? --</option>
@@ -35,10 +27,8 @@
   <table class="table table-bordered table-striped table-hover table-responsive">
     <thead>
       <tr>
-        <th ng-model="params.sorting" sortable-header="" sorted_column="id" sorting_handler="sort">Id</th>
-        <th ng-model="params.sorting" sortable-header="" sorted_column="country" sorting_handler="sort">Country</th>
-        <th ng-model="params.sorting" sortable-header="" sorted_column="email_base_name" sorting_handler="sort">E-name</th>
-        <th ng-model="params.sorting" sortable-header="" sorted_column="email_domain" sorting_handler="sort">E-domain</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="id" sorting_handler="sort">Id</th>       
+        <th ng-model="params.sorting" sortable-header="" sorted_column="email_base_name" sorting_handler="sort">Email</th>        
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_password" sorting_handler="sort">E-pass</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_password" sorting_handler="sort">F-pass</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="number_of_friends" sorting_handler="sort">Fs</th>
@@ -119,16 +109,10 @@
       <tr identity="{{account.id}}" ng-repeat="account in accounts" ng-show="account.id!=edited_account_id">
         <td>
           {{account.id}}
-        </td>
+        </td>        
         <td>
-          {{countries[account.country]}}
-        </td>
-        <td>
-          {{account.email_base_name}}
-        </td>
-        <td>
-          {{account.email_domain}}
-        </td>
+          {{account.email}}
+        </td>       
         <td>
           {{account.email_password}}
         </td>

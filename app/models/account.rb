@@ -47,42 +47,11 @@ class Account < ActiveRecord::Base
     end
     existed.nil?
   end
-  
-  def email
-    email_base_name + '@' + email_domain
-  end
-  
+    
   def number_of_ok_requests
     facebook_friend_requests.where(status: ['accepted', 'confirmed']).count
   end
   
-  def self.new_account_with_sample_data
-    
-    account = new
-    account.populate_with_sample_data
-    account
-    
-  end
-  
-  def populate_with_sample_data
-    
-    self.gender = ['m','f'].sample
-    self.first_name = self.gender == 'm' ?  Constant::VN_MALE_NAMES.sample : Constant::VN_FEMALE_NAMES.sample
-    self.last_name = Constant::VN_FAMILY_NAMES.sample
-    self.email_domain = Constant::EMAIL_DOMAINS.sample
-    self.email_base_name = create_email_base_name
-    self.email_password = random_a_password
-    self.country = 'VN'
-    self.zipcode = 70999
-    self.birthday = random_a_birthday    
-    self.facebook_password = random_a_password
-    
-  end  
-  
-  def choose_an_alternate_email_randomly
-    choose_an_alternate_email
-  end
-
   def self.most_idle(number_of_accounts = -1)
 
     find_by_sql <<-SQL
@@ -116,6 +85,40 @@ class Account < ActiveRecord::Base
 
     SQL
 
+  end
+  
+  def self.new_account_with_sample_data
+    
+    account = new
+    account.populate_with_sample_data
+    account
+    
+  end
+  
+  def populate_with_sample_data
+    
+    self.gender               = ['m','f'].sample
+    self.first_name           = self.gender == 'm' ?  Constant::VN_MALE_NAMES.sample : Constant::VN_FEMALE_NAMES.sample
+    self.last_name            = Constant::VN_FAMILY_NAMES.sample
+    self.email                = create_email_base_name + '@' + Constant::EMAIL_DOMAINS.sample
+    self.email_password       = random_a_password
+    self.country              = 'VN'
+    self.zipcode              = 70999
+    self.birthday             = random_a_birthday    
+    self.facebook_password    = random_a_password
+    
+  end  
+  
+  def choose_an_alternate_email_randomly
+    choose_an_alternate_email
+  end
+  
+  def email_base_name
+    email.sub(/@.*$/,'')
+  end
+  
+  def email_domain
+    email.sub(/^.*@/, '')
   end
     
   private
