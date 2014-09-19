@@ -18,6 +18,28 @@ class FacebookFriendRequest < ActiveRecord::Base
     self.number_of_mutual_friends <=> other.number_of_mutual_friends
   end
 
+  def has_a_good_vietnamese_name?
+    has_a_vietnamese_name? && name_not_blacklisted?
+  end
+  
+  def is_invitable?
+    is_vietnamese? && has_mutual_friends?
+  end
+
+  private
+  
+  def is_vietnamese?
+    has_a_good_vietnamese_name? || works_at_vietname?
+  end
+
+  def has_mutual_friends?
+    self.number_of_mutual_friends > 0
+  end
+  
+  def works_at_vietname?
+    (self.works_at != '' && language_detector.detect(self.works_at) == 'vi' )
+  end
+  
   def has_a_vietnamese_name?
 
     language_detector.detect(self.name) == 'vi' ||
@@ -25,20 +47,10 @@ class FacebookFriendRequest < ActiveRecord::Base
     ( self.name.split(/\s+/).map(&:strip) & ( Constant::VN_ALL_FAMILY_NAMES | Constant::VN_ALL_NAMES ) ).any?
 
   end
-
-  def works_at_vietname?
-    (self.works_at != '' && language_detector.detect(self.works_at) == 'vi' )
+  
+  def name_not_blacklisted?
+    ! Constant::VN_BLACK_LIST.any?{|phase| self.name.include?(phase) }
   end
-
-  def is_vietnamese?
-    has_a_vietnamese_name? || works_at_vietname?
-  end
-
-  def has_mutual_friends?
-    self.number_of_mutual_friends > 0
-  end
-
-  private
 
   def language_detector
     FacebookFriendRequest::Language_detector ||= LanguageDetector.new

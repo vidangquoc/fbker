@@ -1,7 +1,10 @@
+5. Add locks for downloading from internet
+5.1 Add number_of_ok_requests, number_of_pending_requests to accounts
 6. Add blacklist words in names ( Nha Dat, Bat Dong San, Thoi Trang, Bds, BDS)
 7. Posting
 8. Click on notification (then close)
 9. Close request list after accepting
+10. Add email for accounts
 
 
 

@@ -139,15 +139,7 @@ module FacebookerGroupActions
       end
     end
     
-  end
-  
-  def open_facebook_friends_dropdown
-    
-    within('#fbRequestsJewel') do
-      find('a.jewelButton').click
-    end
-    
-  end
+  end  
     
 end
 

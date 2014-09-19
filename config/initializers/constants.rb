@@ -11,6 +11,8 @@ class Constant
     Constant::VN_ALL_FAMILY_NAMES     ||= load_file_of_names('vn_all_family_names')
 
     Constant::VN_ALL_NAMES            ||= load_file_of_names('vn_all_names')
+    
+    Constant::VN_BLACK_LIST          ||= load_file_of_names('vn_black_list')
 
     Constant::EMAIL_DOMAINS           ||= ['outlook.com', 'hotmail.com']
 

@@ -10,7 +10,7 @@ end
 def handle_facebook_incoming_friend_requests_on_dropdown
 
   open_facebook_friends_dropdown
-
+    
   requests = parse_facebook_incoming_friend_requests_on_dropdown
 
   requests.each do |request|
@@ -19,7 +19,7 @@ def handle_facebook_incoming_friend_requests_on_dropdown
 
     if buttons.any?
 
-      if request.has_a_vietnamese_name? then
+      if request.has_a_good_vietnamese_name? then
         buttons.first.click #accept
       else
         buttons.last.click #reject
@@ -27,7 +27,7 @@ def handle_facebook_incoming_friend_requests_on_dropdown
 
       request.account_id = @account.id
       request.request_type = 'incomming'
-      request.status = request.has_a_vietnamese_name? ? 'accepted' : 'rejected'
+      request.status = request.has_a_good_vietnamese_name? ? 'accepted' : 'rejected'
       request.save
 
     end
@@ -58,5 +58,13 @@ def parse_facebook_incoming_friend_requests_on_dropdown
   end
   
   requests
+  
+end
+
+def open_facebook_friends_dropdown
+    
+  within('#fbRequestsJewel') do
+    find('a.jewelButton').click
+  end
   
 end
