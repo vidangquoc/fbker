@@ -105,12 +105,41 @@ def extract_number_of_mutual_friends(friends_string)
 end
 
 def confirm_facebook_friend_inviting_warning_if_shown
-  css = '.confirm_dialog .dialog_buttons .uiButtonConfirm input[name=confirm]'
-  buttons = page.all(css)
+  
+  warning_css = '.confirm_dialog .dialog_buttons .uiButtonConfirm input[name=confirm]'
+  
+  buttons = page.all(warning_css)
+  
   if buttons.length > 0
-    SystemMessage.save_message('good', 'I saw friend inviting warning')
+    
+    SystemMessage.save_message('good', 'I saw friend inviting warning', @account.id)
+    
     buttons.first.click
-    SystemMessage.save_message('good', 'I clicked friend inviting warning')
+    
+    SystemMessage.save_message('good', 'I clicked friend inviting warning', @account.id)
+    
+    @account.update_attribute :friend_invitation_warnings, @account.friend_invitation_warnings + 1
+    
     sleep 3
+    
   end
+  
+  suggestion_css = '.uiOverlayFooter a.layerCancel'
+  
+  buttons = page.all(suggestion_css)
+   
+  if buttons.length > 0
+    
+    SystemMessage.save_message('good', 'I saw friend suggestion dialog', @account.id)
+    
+    buttons.first.click
+    
+    SystemMessage.save_message('good', 'I saw friend suggestion dialog', @account.id)
+    
+    @account.update_attribute :friend_suggestion_dialogs, @account.friend_suggestion_dialogs + 1
+    
+    sleep 3
+    
+  end
+  
 end

@@ -1,7 +1,7 @@
 class SystemMessage < ActiveRecord::Base
   
-  def self.save_message(message_type, message)
-    create(message_type: message_type, message: message)
+  def self.save_message(message_type, message, account_id = nil)
+    create(message_type: message_type, message: message, account_id: account_id)
   end
   
 end

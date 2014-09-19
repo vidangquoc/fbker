@@ -16,7 +16,7 @@ Then(/^The program polls for web sessions$/) do
   
         accounts.each do |account|
   
-          WebSession.start_session(account_id: account.id, session_type: 'facebook_browse').stop
+          WebSession.start_session(account_id: account.id, session_type: 'facebook_browse', parent_session_id: @session.id).stop
   
           sleep 180
   
