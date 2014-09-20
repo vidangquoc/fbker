@@ -62,17 +62,11 @@
     <tbody>
       <tr class="editable-row" ng-model="edited_account_id" ng-show="edited_account_id!=null" running-row="" tr-identity="identity">
         <td>
-          <select error-message="account_errors.country" ng-model="active_account.country">
-            <option ng-selected="!active_account.country" value="">-- Country --</option>
-            <option ng-repeat="(key, value) in countries" ng-selected="key==active_account.country" value="{{key}}">{{value}}</option>
-          </select>
+          {{active_account.id}}
         </td>
         <td>
-          <input error-message="account_errors.email_base_name" ng-model="active_account.email_base_name" />
-        </td>
-        <td>
-          <input error-message="account_errors.email_domain" ng-model="active_account.email_domain" />
-        </td>
+          <input error-message="account_errors.email_base_name" ng-model="active_account.email" />
+        </td>        
         <td>
           <input error-message="account_errors.email_password" ng-model="active_account.email_password" />
         </td>
@@ -83,7 +77,13 @@
           <input error-message="account_errors.number_of_friends" ng-model="active_account.number_of_friends" />
         </td>
         <td>
-          <input error-message="account_errors.reach_max_pending_fb_friend_requests" ng-model="active_account.reach_max_pending_fb_friend_requests" type="checkbox" />
+          {{active_account.ok_requests}}
+        </td>
+        <td>
+          {{active_account.pending_requests}}
+        </td>
+        <td>
+          <input ng-model="active_account.reach_max_pending_fb_friend_requests" type="checkbox" disabled='disabled' />
         </td>
         <td>
           <input error-message="account_errors.facebook_ready_for_polling" ng-model="active_account.facebook_ready_for_polling" type="checkbox"/>

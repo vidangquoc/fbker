@@ -2,11 +2,6 @@
 7. Posting
 8. Click on notification (then close)
 9. Close request list after accepting
-10. Add email for accounts
-
-
-
-
 
 
 profile: https://www.facebook.com/profile.php?id=100005772525843
