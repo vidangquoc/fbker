@@ -1,8 +1,12 @@
 class Account < ActiveRecord::Base
   
-  has_many :facebook_friend_requests
+  has_many :facebook_friend_requests, dependent: :destroy
   
-  has_many :web_sessions
+  has_many :web_sessions, dependent: :nullify
+  
+  has_many :system_messages, dependent: :nullify
+  
+  has_many :invitation_batches, dependent: :nullify
   
   MAX_PENDING_FB_FRIEND_REQUESTS = 80
 
@@ -14,7 +18,7 @@ class Account < ActiveRecord::Base
   
   def number_of_friend_requests_to_send_each_session
     avaiable_number = number_of_allowable_facebook_friend_requests
-    random_number = rand(20..25)
+    random_number = rand(8..12)
     if avaiable_number <= random_number
       avaiable_number
     else
@@ -144,7 +148,7 @@ class Account < ActiveRecord::Base
   end
   
   def random_a_birthday
-    Date.today - rand(31).days - (18 + rand(10)).years
+    Date.today - rand(31).days - (24 + rand(4)).years
   end
   
   def choose_an_alternate_email

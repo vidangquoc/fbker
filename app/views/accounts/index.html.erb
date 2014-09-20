@@ -28,13 +28,13 @@
     <thead>
       <tr>
         <th ng-model="params.sorting" sortable-header="" sorted_column="id" sorting_handler="sort">Id</th>       
-        <th ng-model="params.sorting" sortable-header="" sorted_column="email" sorting_handler="sort">Email</th>        
-        <th ng-model="params.sorting" sortable-header="" sorted_column="email_password" sorting_handler="sort">E-pass</th>
-        <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_password" sorting_handler="sort">F-pass</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="email" sorting_handler="sort">Email</th>            
+        <th ng-model="params.sorting" sortable-header="" sorted_column="friend_suggestion_dialogs" sorting_handler="sort">FSDs</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="friend_invitation_warnings" sorting_handler="sort">Ws</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="number_of_friends" sorting_handler="sort">Fs</th>
         <th>ORs</th>
         <th>PRs</th>
-        <th>MR?</th>        
+        <th>MR?</th>
         <th>FR?</th>        
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_exist" sorting_handler="sort">Email</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_account_exist" sorting_handler="sort" style='width:15%'>
@@ -66,12 +66,12 @@
         </td>
         <td>
           <input error-message="account_errors.email_base_name" ng-model="active_account.email" />
-        </td>        
+        </td>                
         <td>
-          <input error-message="account_errors.email_password" ng-model="active_account.email_password" />
+          {{active_account.friend_suggestion_dialogs}}
         </td>
         <td>
-          <input error-message="account_errors.facebook_password" ng-model="active_account.facebook_password" />
+          {{active_account.friend_invitation_warnings}}
         </td>
         <td>
           <input error-message="account_errors.number_of_friends" ng-model="active_account.number_of_friends" />
@@ -114,10 +114,10 @@
           {{account.email}}
         </td>       
         <td>
-          {{account.email_password}}
+          {{account.friend_suggestion_dialogs}}
         </td>
         <td>
-          {{account.facebook_password}}
+          {{account.friend_invitation_warnings}}
         </td>
         <td>
           {{account.number_of_friends}}
