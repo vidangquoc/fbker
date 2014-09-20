@@ -56,7 +56,7 @@ class AccountsController < ApplicationController
   private
   
   def account_params
-    params.require(:account).permit(:email,:email_password,:facebook_password, number_of_friends,:reach_max_pending_fb_friend_requests, :facebook_ready_for_polling,:email_exist,:facebook_account_exist)
+    params.require(:account).permit(:email,:email_password,:facebook_password, :number_of_friends,:reach_max_pending_fb_friend_requests, :facebook_ready_for_polling,:email_exist,:facebook_account_exist)
   end
     
 end
