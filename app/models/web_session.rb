@@ -1,4 +1,6 @@
 class WebSession < ActiveRecord::Base
+  
+  attr_accessor :lifetime_minutes
 
   scope :status, ->(status){where status: status}
 
@@ -6,14 +8,18 @@ class WebSession < ActiveRecord::Base
   
   belongs_to :account
 
-  MAX_CONCURRENT_SESSIONS = 2
+  MAX_CONCURRENT_SESSIONS = 10
 
   def stop
     update_attribute :stopped, true
   end
   
   def running?
-    ! stopped
+    !reload.stopped
+  end
+  
+  def lifetime_ended?
+    created_at + lifetime_minutes.minutes < DateTime.now
   end
   
   class << self
@@ -22,8 +28,15 @@ class WebSession < ActiveRecord::Base
       
       account_id = options.fetch(:account_id)
       session_type = options.fetch(:session_type)
+      parent_session_id = options[:parent_session_id]
       
-      session = WebSession.create!(account_id: account_id, session_type: session_type)
+      session = WebSession.create!(
+                                   account_id: account_id,
+                                   session_type: session_type,
+                                   parent_session_id: parent_session_id                         
+                                  )
+      
+      session.lifetime_minutes = options[:lifetime_minutes]
       
       pid = Process.spawn(
                             {
@@ -53,6 +66,12 @@ class WebSession < ActiveRecord::Base
       
     end
     
+    def number_of_running_sessions
+      
+      status('running').where(['session_type <> ?', 'session_poller']).count
+       
+    end
+    
     private
     
     def stop_running_pollers
@@ -61,6 +80,13 @@ class WebSession < ActiveRecord::Base
     
     def turn_running_sessions_to_unknown_status
       running.update_all(status: 'unknown')
+    end
+    
+    def log(message)
+      file_path = Rails.root.join('log','web_session.log')
+      File.open(file_path, 'a') do |file|
+        file.write message
+      end
     end
     
   end

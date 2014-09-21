@@ -87,7 +87,7 @@ Spork.prefork do
       
       if ! @session.nil?
       
-        while @session.reload.running?
+        while @session.running?
           sleep 1
         end
         

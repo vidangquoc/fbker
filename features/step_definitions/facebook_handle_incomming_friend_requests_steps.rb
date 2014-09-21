@@ -13,25 +13,17 @@ def facebook_handle_incomming_friend_requests(manually=false)
     
     inject_jquery_on_page
     
-    div_html = File.read(Rails.root.join('features/support/html/handle_facebook_incoming_friend_requests.html')).gsub(/\n/,'')
-    
-    page.execute_script <<-SCRIPT
-      
-      jQuery('body').append("#{div_html}")
-      
-      jQuery('#handleOrderButton').mouseenter(function(){
-        jQuery('#handle_requests_order').show()
-      })
-    
-    SCRIPT
-    
-    while page.all('#handle_requests_order').length == 0
-      sleep(2)
-    end
+    inject_wait_button_on_page
     
   else
     
-    with_internet_access_lock{ open_facebook_friends_dropdown }
+    with_internet_access_lock do
+      
+      open_facebook_friends_dropdown
+      
+      find('#fbRequestsFlyout #fbRequestsList .fbRequestList') #wait for requests list to be shown
+      
+    end
     
   end
     
@@ -67,8 +59,6 @@ def facebook_handle_incomming_friend_requests(manually=false)
 end
 
 def parse_facebook_incoming_friend_requests_on_dropdown
-  
-  find('#fbRequestsFlyout #fbRequestsList .fbRequestList') #wait for requests list to be shown
   
   doc = Nokogiri::HTML.parse( find('#fbRequestsFlyout #fbRequestsList')['innerHTML'] )
   

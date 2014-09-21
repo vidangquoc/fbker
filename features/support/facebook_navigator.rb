@@ -58,7 +58,7 @@ module FacebookNavigator
       
     when :home
       
-      current_path_with_query == ''
+      current_path_with_query == '' || current_path_with_query='/'
       
     when :incoming_friend_requests
       
@@ -75,7 +75,7 @@ module FacebookNavigator
       
     end
     
-    facebook_navigator_log("CURRENT PATH: #{current_path_with_query}\nASKED: #{page_name}\nRESULT: #{right}")
+    facebook_navigator_log("CURRENT PATH: #{current_path_with_query}\nASKED: #{page_name}\nRESULT: #{right}\n\n")
     
     right
     
@@ -93,8 +93,9 @@ module FacebookNavigator
     
   end
   
-  def current_path_with_query   
-    "#{URI.parse(current_url).path}?#{URI.parse(current_url).query}"
+  def current_path_with_query
+    uri = URI.parse(current_url)
+    "#{uri.path}#{uri.query.blank? ? '' : "?#{uri.query}"}"
   end
   
   def facebook_navigator_log(message)

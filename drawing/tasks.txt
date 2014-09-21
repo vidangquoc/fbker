@@ -1,7 +1,8 @@
-5. Add locks for downloading from internet
+6. Make browsing smarter
+10. Add priority to internet access lock
+6.1 Enable auto update number of pending request( by modifying clean out going requests )
 7. Posting
-8. Click on notification (then close)
+8. View notifications (then close)
 9. Close request list after accepting
-
 
 profile: https://www.facebook.com/profile.php?id=100005772525843
