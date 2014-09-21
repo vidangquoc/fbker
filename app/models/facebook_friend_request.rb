@@ -27,15 +27,11 @@ class FacebookFriendRequest < ActiveRecord::Base
   end
   
   def is_invitable?
-    is_vietnamese? && has_mutual_friends?
+    (has_a_vietnamese_name? || works_at_vietname?) && name_not_blacklisted? && has_mutual_friends?
   end
 
   private
-  
-  def is_vietnamese?
-    has_a_good_vietnamese_name? || works_at_vietname?
-  end
-
+   
   def has_mutual_friends?
     self.number_of_mutual_friends > 0
   end

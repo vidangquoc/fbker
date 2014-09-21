@@ -33,11 +33,10 @@
         <th ng-model="params.sorting" sortable-header="" sorted_column="friend_invitation_warnings" sorting_handler="sort">Ws</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="number_of_friends" sorting_handler="sort">Fs</th>
         <th>ORs</th>
-        <th>PRs</th>
-        <th>MR?</th>
+        <th>PRs</th>        
         <th>FR?</th>        
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_exist" sorting_handler="sort">Email</th>
-        <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_account_exist" sorting_handler="sort" style='width:15%'>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_account_exist" sorting_handler="sort" style='width:16%'>
           Facebook
           
         </th>
@@ -81,10 +80,7 @@
         </td>
         <td>
           {{active_account.pending_requests}}
-        </td>
-        <td>
-          <input ng-model="active_account.reach_max_pending_fb_friend_requests" type="checkbox" disabled='disabled' />
-        </td>
+        </td>        
         <td>
           <input error-message="account_errors.facebook_ready_for_polling" ng-model="active_account.facebook_ready_for_polling" type="checkbox"/>
         </td>
@@ -127,10 +123,7 @@
         </td>
         <td>
           {{account.pending_requests}}
-        </td>
-        <td>
-          <input type='checkbox' disabled='disabled' ng-model='account.reach_max_pending_fb_friend_requests' />          
-        </td>
+        </td>        
         <td>
           <input type='checkbox' disabled='disabled' ng-model='account.facebook_ready_for_polling' />
         </td>
@@ -186,7 +179,7 @@
                 Browse
               </a>
               <a ng-show="account['facebook_browse']" ng-click="stop_session(account, 'facebook_browse')" class="list-group-item" href="">
-                Stop Browsing
+                Browse
                 <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>
@@ -196,7 +189,7 @@
                 Clean Requests
               </a>              
               <a ng-show="account['facebook_clean_outgoing_friend_requests']" ng-click="stop_session(account, 'facebook_clean_outgoing_friend_requests')" class="list-group-item" href="">
-                Stop Cleaning Requests
+                Clean Requests
                 <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>
@@ -206,7 +199,17 @@
                 Accept Requests
               </a>
               <a ng-show="account['facebook_handle_incomming_friend_requests']" ng-click="stop_session(account, 'facebook_handle_incomming_friend_requests')" class="list-group-item" href="">
-                Stop Accepting Requests
+                 Accept Requests
+                <span class='badge'>
+                  <img src='<%= image_path('loader.gif') %>' />
+                </span>
+              </a>
+              
+              <a ng-show = "!account['facebook_handle_incomming_friend_requests_manually']" ng-click="start_session(account, 'facebook_handle_incomming_friend_requests_manually')" class="list-group-item" href="">
+                Accept Requests Manually 
+              </a>
+              <a ng-show="account['facebook_handle_incomming_friend_requests_manually']" ng-click="stop_session(account, 'facebook_handle_incomming_friend_requests_manually')" class="list-group-item" href="">
+                Accept Requests
                 <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>
@@ -216,7 +219,7 @@
                 Send Requests
               </a>
               <a ng-show="account['facebook_add_friends']" ng-click="stop_session(account, 'facebook_add_friends')" class="list-group-item" href="">
-                Stop Sending Requests
+                Send Requests
                 <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>
@@ -226,7 +229,7 @@
                 Like Stories
               </a>
               <a ng-show="account['facebook_like_stories']" ng-click="stop_session(account, 'facebook_like_stories')" class="list-group-item" href="">
-                Stop Liking Stories
+                Like Stories
                 <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>
@@ -236,7 +239,7 @@
                 Update Friends No.
               </a>
               <a ng-show="account['facebook_update_number_of_friends']" ng-click="stop_session(account, 'facebook_update_number_of_friends')" class="list-group-item" href="">
-                Stop Updating Friends No.
+                Update Friends No.
                 <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>

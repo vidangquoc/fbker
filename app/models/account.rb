@@ -27,7 +27,7 @@ class Account < ActiveRecord::Base
    
   end
   
-  def check_if_max_pending_fb_friend_requests_reached
+  def update_fb_friend_requests_statistics
     
     self.pending_requests = facebook_friend_requests.pending.count
     

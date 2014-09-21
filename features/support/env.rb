@@ -92,18 +92,18 @@ Spork.prefork do
         end
         
         @session.update status:'passed', stopped_at: DateTime.now
+        
+        case @session.session_type
+      
+        when /^facebook/
+          facebook_logout if @session.session_type != 'facebook_register'
+        when /^hotmail/
+          #logout_hotmail
+        end if ! @session.nil?
       
       end
         
     end
-      
-    case @session.session_type
-      
-    when /^facebook/
-      logout_facebook if @session.session_type != 'facebook_register'
-    when /^hotmail/
-      #logout_hotmail
-    end if ! @session.nil?
       
   end
 

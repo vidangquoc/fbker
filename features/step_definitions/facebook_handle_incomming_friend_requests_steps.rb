@@ -1,15 +1,39 @@
 Then(/^The program handles facebook incoming friend requests on drop down$/) do
   
-  facebook_login(@account)
+  facebook_login
   
-  handle_facebook_incoming_friend_requests_on_dropdown
+  facebook_handle_incomming_friend_requests
     
 end
 
 
-def handle_facebook_incoming_friend_requests_on_dropdown
-
-  open_facebook_friends_dropdown
+def facebook_handle_incomming_friend_requests(manually=false)
+  
+  if manually
+    
+    inject_jquery_on_page
+    
+    div_html = File.read(Rails.root.join('features/support/html/handle_facebook_incoming_friend_requests.html')).gsub(/\n/,'')
+    
+    page.execute_script <<-SCRIPT
+      
+      jQuery('body').append("#{div_html}")
+      
+      jQuery('#handleOrderButton').mouseenter(function(){
+        jQuery('#handle_requests_order').show()
+      })
+    
+    SCRIPT
+    
+    while page.all('#handle_requests_order').length == 0
+      sleep(2)
+    end
+    
+  else
+    
+    with_internet_access_lock{ open_facebook_friends_dropdown }
+    
+  end
     
   requests = parse_facebook_incoming_friend_requests_on_dropdown
 
@@ -36,17 +60,21 @@ def handle_facebook_incoming_friend_requests_on_dropdown
     
   end
   
+  @account.update_fb_friend_requests_statistics
+  
   sleep 3
   
 end
 
 def parse_facebook_incoming_friend_requests_on_dropdown
   
-  doc = Nokogiri::HTML.parse( find('#fbRequestsFlyout .fbRequestList', wait: 30)['innerHTML'] )
+  find('#fbRequestsFlyout #fbRequestsList .fbRequestList') #wait for requests list to be shown
+  
+  doc = Nokogiri::HTML.parse( find('#fbRequestsFlyout #fbRequestsList')['innerHTML'] )
   
   requests = []
   
-  doc.css('ul li').each do |li|
+  doc.css('.fbRequestList ul li').each do |li|
     
     request = FacebookFriendRequest.new
     
@@ -57,14 +85,8 @@ def parse_facebook_incoming_friend_requests_on_dropdown
     
   end
   
-  requests
+  puts requests.inspect
   
-end
-
-def open_facebook_friends_dropdown
-    
-  within('#fbRequestsJewel') do
-    find('a.jewelButton').click
-  end
+  requests
   
 end

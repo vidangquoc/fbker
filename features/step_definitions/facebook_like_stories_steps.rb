@@ -1,12 +1,14 @@
 Then(/^The program visits facebook and likes stories$/) do
   
-  facebook_login(@account)
+  facebook_login
     
   facebook_like_stories
   
 end
 
 def facebook_like_stories
+  
+  facebook_to_page :home
   
   like_buttons_css = 'span span a.UFILikeLink:last-child'
   
@@ -40,7 +42,11 @@ def facebook_like_stories
         
       end
       
-      scroll_page_down( rand(30..50)/10.0 )
+      with_internet_access_lock do
+      
+        scroll_page_down( rand(30..50)/10.0 )
+        
+      end
       
     end
   

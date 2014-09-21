@@ -1,42 +1,42 @@
 Then(/^The program visits facebook friend requests page and add friends$/) do
   
-  facebook_login(@account)
+  facebook_login
     
-  number_of_people_to_invite = @account.number_of_friend_requests_to_send_each_session
-    
-  if number_of_people_to_invite > 0
-    
-    to_facebook_friend_requests_page
-    
-    invited_people = 0
-   
-    invited_people = add_facebook_friends_on_friend_requests_page(number_of_people_to_invite)
-        
-    InvitationBatch.create(account_id: @account.id, invited_people: invited_people)
-    
-    @account.check_if_max_pending_fb_friend_requests_reached
-      
-  end
+  facebook_add_friends
   
 end
 
-def add_facebook_friends_on_friend_requests_page(max_number_of_people_to_invite)
+def facebook_add_friends
   
-  invited_people = 0
-  
-  sleep(5)
-  
-  3.times do |i|
+  number_of_people_to_invite = @account.number_of_friend_requests_to_send_each_session
     
-    5.times{ scroll_page_down(2) }
-
-    invited_people += invite_facebook_people(parse_facebook_people_list_on_facebook_friends_page, max_number_of_people_to_invite - invited_people)
+  if number_of_people_to_invite > 0
+            
+    facebook_to_page(:incoming_friend_requests)
     
-    break if invited_people >= max_number_of_people_to_invite
+    sleep(5)
+    
+    invited_people = 0
+    
+    3.times do |i|
+      
+      with_internet_access_lock do
+      
+        5.times{ scroll_page_down(2) }
+        
+      end
+  
+      invited_people += invite_facebook_people(parse_facebook_people_list_on_facebook_friends_page, number_of_people_to_invite - invited_people)
+      
+      break if invited_people >= number_of_people_to_invite
+      
+    end
+    
+    InvitationBatch.create(account_id: @account.id, invited_people: invited_people)
+      
+    @account.update_fb_friend_requests_statistics
     
   end
-  
-  invited_people
 
 end
 
@@ -49,7 +49,9 @@ def invite_facebook_people(requests, max_number_of_people_to_invite)
     if request.is_invitable? && @account.is_facebook_account_invitable?(request.facebook_account_id)
 
       scroll_to_and_click( find("#friendBrowserActionId_#{request.facebook_account_id} .FriendRequestAdd") )
+      
       request.attributes = {account_id: @account.id, request_type: 'outgoing'}
+      
       request.save
 
       invited_people += 1

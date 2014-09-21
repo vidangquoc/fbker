@@ -105,31 +105,72 @@ module FacebookerFunctions
   
   def get_texts(class_name)
     page.all(".#{class_name}").map { |item| item.text() }
+  end  
+  
+  def with_internet_access_lock
+    
+    if !@session.nil? && !@session.parent_session_id.nil?
+      
+      lock = InternetLock.new(@session.parent_session_id)
+      
+      lock.get_lock(@session.id)
+      
+      begin
+        
+        yield
+        
+      ensure
+        
+        lock.release_lock(@session.id)
+        
+      end
+      
+    else
+      
+      yield
+
+    end
+    
   end
   
-  def facebook_welcome_page?
-    current_url.include?('welcome')
+  def with_element_not_found_handler
+    
+    begin
+  
+     yield
+    
+    rescue Capybara::ElementNotFound => e
+      
+      SystemMessage.save_message('error', e.message)
+      
+    end
+    
   end
 
-    
 end
 
 module FacebookerGroupActions
   
-  def facebook_login(account)
+  def facebook_login
     
-    visit 'https://facebook.com'
-  
-    fillin 'email', account.email
-    fillin 'pass', account.facebook_password
+    with_internet_access_lock do
     
-    within('#loginbutton') do
-      find('input[type=submit]').click
-    end    
+      visit 'https://facebook.com'
+    
+      fillin 'email', @account.email
+      fillin 'pass', @account.facebook_password
+      
+      within('#loginbutton') do
+        find('input[type=submit]').click
+      end
+      
+      page.has_selector?('ul[role=navigation]') # wait for home page to be loaded
+      
+    end
     
   end
   
-  def logout_facebook
+  def facebook_logout
     
     page.all('ul[role=navigation]').first.all('a._1ayn').last.click
     

@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20140919140323) do
+ActiveRecord::Schema.define(version: 20140921072516) do
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"
@@ -38,6 +38,7 @@ ActiveRecord::Schema.define(version: 20140919140323) do
     t.integer  "friend_invitation_warnings",           default: 0
     t.integer  "friend_suggestion_dialogs",            default: 0
     t.string   "email"
+    t.string   "facebook_profile_name"
   end
 
   create_table "facebook_friend_requests", force: true do |t|

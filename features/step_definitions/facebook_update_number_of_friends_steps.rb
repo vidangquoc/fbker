@@ -1,6 +1,6 @@
 Then(/^The program updates number of friends of the account$/) do
   
-  facebook_login(@account)
+  facebook_login
   
   facebook_update_number_of_friends
   
@@ -8,8 +8,10 @@ end
 
 def facebook_update_number_of_friends
   
-  to_facebook_profile
+  facebook_to_page :profile
   
-  @account.update_attribute :number_of_friends, find('#fbTimelineHeadline a[href*=friends] span:first-child').text.strip.to_i
+  number_of_friends = find('#fbTimelineHeadline a[href*=friends] span:first-child').text.strip.gsub(/,\./,'').to_i
+  
+  @account.update_attribute :number_of_friends, number_of_friends
   
 end

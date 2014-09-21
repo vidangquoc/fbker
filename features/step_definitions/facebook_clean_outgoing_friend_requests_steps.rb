@@ -1,16 +1,20 @@
 Then(/^The program helps to tidy up facebook pending outgoing requests$/) do
   
-  facebook_login(@account)
+  facebook_login
     
-  tidy_up_facebook_pending_friend_requests
+  facebook_clean_outgoing_friend_requests
      
 end
 
-def tidy_up_facebook_pending_friend_requests
+def facebook_clean_outgoing_friend_requests
   
-  to_facebook_outgoing_friend_request_page
+  facebook_to_page :outgoing_friend_requests
   
-  click_more_link_on_facebook_pending_request_page_until_it_disappear
+  with_internet_access_lock do
+  
+    click_more_link_on_facebook_pending_request_page_until_it_disappear
+    
+  end
     
   inject_jquery_on_page
   
@@ -32,7 +36,7 @@ def tidy_up_facebook_pending_friend_requests
     sleep 1
   end if !@session.nil?
   
-  ActiveRecord::Base.transaction do
+  ActiveRecord::Base.transaction do    
     
     @account.facebook_friend_requests.with_facebook_account_id_in(facebook_account_id_of_pending_requests).overdue.update_all(status: 'canceled')
     @account.facebook_friend_requests.with_facebook_account_id_in(facebook_account_id_of_pending_requests).not_overdue.update_all(status: 'pending')
@@ -49,7 +53,7 @@ def tidy_up_facebook_pending_friend_requests
     
   end
   
-  @account.check_if_max_pending_fb_friend_requests_reached
+  @account.update_fb_friend_requests_statistics
 
 end
 
@@ -85,9 +89,13 @@ def click_more_link_on_facebook_pending_request_page_until_it_disappear
     
     begin
       
-      scroll_to_and_click(find('a.uiMorePagerPrimary', text: link_text_regx, wait:30))
+      with_internet_access_lock do
       
-      sleep 2
+        scroll_to_and_click(find('a.uiMorePagerPrimary', text: link_text_regx, wait:30))
+        
+        sleep 2
+      
+      end 
       
     rescue Capybara::ElementNotFound
       
