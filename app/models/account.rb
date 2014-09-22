@@ -79,7 +79,7 @@ class Account < ActiveRecord::Base
 
       WHERE accounts.facebook_ready_for_polling = '1'
 
-            AND DATE_ADD(stopped_at, INTERVAL #{MAX_IDLE_MINUTES} MINUTE ) < '#{DateTime.now.getutc.to_formatted_s(:db)}'
+            #AND DATE_ADD(stopped_at, INTERVAL #{MAX_IDLE_MINUTES} MINUTE ) < '#{DateTime.now.getutc.to_formatted_s(:db)}'
 
             AND accounts.id NOT IN ( SELECT account_id FROM web_sessions WHERE status='running' )
 

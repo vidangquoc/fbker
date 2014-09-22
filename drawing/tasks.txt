@@ -1,4 +1,4 @@
-6. Make browsing smarter
+1. Modify session_poller
 10. Add priority to internet access lock
 6.1 Enable auto update number of pending request( by modifying clean out going requests )
 7. Posting

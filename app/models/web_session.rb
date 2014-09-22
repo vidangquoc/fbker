@@ -8,7 +8,7 @@ class WebSession < ActiveRecord::Base
   
   belongs_to :account
 
-  MAX_CONCURRENT_SESSIONS = 10
+  MAX_CONCURRENT_SESSIONS = 2
 
   def stop
     update_attribute :stopped, true
@@ -20,7 +20,7 @@ class WebSession < ActiveRecord::Base
   
   def lifetime_ended?
     created_at + lifetime_minutes.minutes < DateTime.now
-  end
+  end  
   
   class << self
     
@@ -29,6 +29,8 @@ class WebSession < ActiveRecord::Base
       account_id = options.fetch(:account_id)
       session_type = options.fetch(:session_type)
       parent_session_id = options[:parent_session_id]
+      
+      before_starting_a_poller if session_type == 'session_poller'
       
       session = WebSession.create!(
                                    account_id: account_id,
@@ -55,17 +57,7 @@ class WebSession < ActiveRecord::Base
       session
       
     end
-    
-    def start_poller
-      
-      stop_running_pollers
-  
-      turn_running_sessions_to_unknown_status
-
-      start_session account_id: 0, session_type: 'session_poller'
-      
-    end
-    
+        
     def number_of_running_sessions
       
       status('running').where(['session_type <> ?', 'session_poller']).count
@@ -73,6 +65,14 @@ class WebSession < ActiveRecord::Base
     end
     
     private
+       
+    def before_starting_a_poller
+      
+      stop_running_pollers
+  
+      turn_running_sessions_to_unknown_status
+      
+    end
     
     def stop_running_pollers
       where(account_id: 0).running.each(&:stop)

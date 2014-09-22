@@ -42,6 +42,8 @@ class InternetLock
     
     save_queue(queue)
     
+    dump(requester_id)
+    
   end
 
   def dequeue_requestor(requester_id)
@@ -62,24 +64,34 @@ class InternetLock
     
     return [] if ! File.exists? lock_file
     
-    File.readlines(lock_file).map{|line| line.chomp.strip.to_i }
+    File.readlines(lock_file).map(&:chomp).map(&:strip).select{|line| line!= ''}.map(&:to_i)
     
   end
   
   def save_queue(queue)
     
-    File.write lock_file, queue.join("\n")
-    
+    File.open(lock_file, 'w'){ |file| file.puts queue.join("\n") }
+      
+  end
+  
+  def dump(requester_id)
+    File.open(lock_file_dump,'a') do |file|
+      file.puts(requester_id)
+    end
   end
   
   def lock_file
-    
-    lock_dir = Rails.root.join('tmp', 'internet_locks')
-    
-    Dir.mkdir lock_dir if ! Dir.exists? lock_dir
-    
     "#{lock_dir}/#{lock_id}.lock"
-    
-  end 
+  end
+  
+  def lock_file_dump
+    "#{lock_dir}/#{lock_id}.lock.dump"
+  end
+  
+  def lock_dir
+    lock_dir = Rails.root.join('tmp', 'internet_locks')    
+    Dir.mkdir lock_dir if ! Dir.exists? lock_dir
+    lock_dir
+  end
     
 end

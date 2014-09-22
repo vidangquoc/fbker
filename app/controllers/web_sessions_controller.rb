@@ -49,7 +49,7 @@ class WebSessionsController < ApplicationController
   
   
   def destroy
-    respond_with WebSession.destroy(params[:id])   
+    respond_with WebSession.destroy(params[:id])
   end
   
   def start

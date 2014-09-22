@@ -8,11 +8,12 @@ Then(/^The program polls for web sessions$/) do
     
   while @session.running?
     
-    child_sessions.each do |session|
-      if session.lifetime_ended?
-        session.stop
-        Log.session_poller("Session #{session.id} ended, lifetime: #{session.lifetime_minutes}\n")
-      end
+    ended_sessions = child_sessions.select{|session| session.lifetime_ended? }
+    child_sessions = child_sessions - ended_sessions
+    
+    ended_sessions.each do |session|
+      session.stop
+      Log.session_poller("Session #{session.id} ended, lifetime: #{session.lifetime_minutes}\n")
     end
     
     if !(1..6).include?  DateTime.now.hour
@@ -36,7 +37,9 @@ Then(/^The program polls for web sessions$/) do
           
           Log.session_poller("Start session #{session.id}\n")
   
-          sleep 180
+          sleep 5
+          
+          break if ! @session.running?
   
         end
   
@@ -44,7 +47,9 @@ Then(/^The program polls for web sessions$/) do
   
     end
     
-    sleep 180
+    break if ! @session.running?
+    
+    sleep 5
 
   end
   
