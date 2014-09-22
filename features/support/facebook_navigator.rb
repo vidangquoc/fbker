@@ -30,9 +30,13 @@ module FacebookNavigator
         
       end
       
-    when !facebook_is_page?(:profile) 
+    when :profile
       
-      click_facebook_navigation_item(0)
+      if !facebook_is_page?(:profile)
+      
+        click_facebook_navigation_item(0)
+        
+      end
       
     else
       
@@ -43,9 +47,11 @@ module FacebookNavigator
   end
   
   def open_facebook_friends_dropdown
-      
-    within('#fbRequestsJewel') do
-      find('a.jewelButton').click
+    
+    if page.all('#fbRequestsFlyout').length == 0 #if dropdown is not already opened
+      within('#fbRequestsJewel') do
+        find('a.jewelButton').click
+      end
     end
     
   end
@@ -58,11 +64,11 @@ module FacebookNavigator
       
     when :home
       
-      current_path_with_query == '' || current_path_with_query='/'
+      current_path_with_query == '' || current_path_with_query == '/'
       
     when :incoming_friend_requests
       
-      current_path_with_query =~ /friends\/requests/ && current_path_with_query != /outgoing=1/
+      current_path_with_query =~ /friends\/requests/ && current_path_with_query !~ /outgoing=1/
       
     when :outgoing_friend_requests
       
@@ -72,10 +78,16 @@ module FacebookNavigator
       
       current_path_with_query =~ /profile\.php/ ||
       ( !@account.facebook_profile_name.nil? && current_path_with_query =~ /#{@account.facebook_profile_name}/)
+    
+    else
+      
+      raise "An Unknown page was requested #{page_name}"
       
     end
     
-    facebook_navigator_log("CURRENT PATH: #{current_path_with_query}\nASKED: #{page_name}\nRESULT: #{right}\n\n")
+    Log.facebook_navigator("CURRENT PATH: #{current_path_with_query()}")
+    Log.facebook_navigator("ASKED: #{page_name}")
+    Log.facebook_navigator("RESULT: #{right}\n\n")
     
     right
     
@@ -85,9 +97,7 @@ module FacebookNavigator
     
     with_internet_access_lock do
     
-      within('ul[role=navigation]') do
-        page.all('a._1ayn')[index].click
-      end
+      page.all('ul[role=navigation]').first.all('a._1ayn')[index].click
       
     end
     
@@ -97,14 +107,7 @@ module FacebookNavigator
     uri = URI.parse(current_url)
     "#{uri.path}#{uri.query.blank? ? '' : "?#{uri.query}"}"
   end
-  
-  def facebook_navigator_log(message)
-    file_path = Rails.root.join('log','facebook_navigator.log')
-    File.open(file_path, 'a') do |file|
-      file.write message
-    end
-  end
-  
+    
 end
 
 World(FacebookNavigator)

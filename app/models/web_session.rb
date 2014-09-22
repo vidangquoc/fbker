@@ -80,14 +80,7 @@ class WebSession < ActiveRecord::Base
     
     def turn_running_sessions_to_unknown_status
       running.update_all(status: 'unknown')
-    end
-    
-    def log(message)
-      file_path = Rails.root.join('log','web_session.log')
-      File.open(file_path, 'a') do |file|
-        file.write message
-      end
-    end
+    end      
     
   end
   

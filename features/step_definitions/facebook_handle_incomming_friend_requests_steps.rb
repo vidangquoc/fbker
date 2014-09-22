@@ -75,8 +75,6 @@ def parse_facebook_incoming_friend_requests_on_dropdown
     
   end
   
-  puts requests.inspect
-  
   requests
   
 end

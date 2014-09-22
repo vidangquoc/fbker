@@ -2,8 +2,72 @@ Then(/^The program logins with the account and browses facebook/) do
   
   facebook_login
   
-  facebook_add_friends
+  actions = facebook_browse_schemas.sample
   
-  with_element_not_found_handler{ facebook_handle_incomming_friend_requests }
+  actions.each do |action|
+    facebook_do_browse_action action
+  end
+  
+end
+
+def facebook_do_browse_action(action)
+  
+  Log.facebook_browse("Account ##{@account.id} starts action #{action}")
+  
+  if action == :facebook_handle_incomming_friend_requests
+    with_element_not_found_handler{ facebook_handle_incomming_friend_requests }
+  else
+    send action
+  end
+  
+  Log.facebook_browse("Account ##{@account.id} ends action #{action}")
+  
+end
+
+def facebook_browse_schemas
+  #facebook_add_friends
+  #facebook_clean_outgoing_friend_requests
+  #facebook_handle_incomming_friend_requests
+  #facebook_like_stories
+  #facebook_update_number_of_friends
+  [
+    [
+      :facebook_like_stories,
+      :facebook_handle_incomming_friend_requests,
+      :facebook_add_friends,
+      :facebook_update_number_of_friends,
+    ],
+    [
+      :facebook_like_stories,
+      :facebook_handle_incomming_friend_requests,
+      :facebook_update_number_of_friends,
+      :facebook_add_friends,
+    ],
+    [
+      :facebook_like_stories,
+      :facebook_add_friends,
+      :facebook_update_number_of_friends,
+      :facebook_handle_incomming_friend_requests,
+      
+    ],
+    [
+      :facebook_like_stories,
+      :facebook_add_friends,
+      :facebook_handle_incomming_friend_requests,
+      :facebook_update_number_of_friends,
+    ],
+    [
+      :facebook_like_stories,
+      :facebook_update_number_of_friends,
+      :facebook_add_friends,
+      :facebook_handle_incomming_friend_requests,
+    ],
+    [
+      :facebook_like_stories,
+      :facebook_update_number_of_friends,
+      :facebook_handle_incomming_friend_requests,
+      :facebook_add_friends,
+    ]
+  ]
   
 end

@@ -11,7 +11,7 @@ Then(/^The program polls for web sessions$/) do
     child_sessions.each do |session|
       if session.lifetime_ended?
         session.stop
-        WebSession.log("Session #{session.id} ended at #{Time.now.to_s(:db)}, lifetime: #{session.lifetime_minutes}\n")
+        Log.session_poller("Session #{session.id} ended, lifetime: #{session.lifetime_minutes}\n")
       end
     end
     
@@ -34,7 +34,7 @@ Then(/^The program polls for web sessions$/) do
           
           child_sessions.push(session)
           
-          WebSession.log("Start session #{session.id} at #{Time.now.to_s(:db)}\n")
+          Log.session_poller("Start session #{session.id}\n")
   
           sleep 180
   
@@ -50,7 +50,7 @@ Then(/^The program polls for web sessions$/) do
   
   child_sessions.each do |session|
     session.stop
-    WebSession.log("Session #{session.id} ended early at #{Time.now.to_s(:db)}, lifetime: #{session.lifetime_minutes}\n")
+    Log.session_poller("Session #{session.id} ended early, lifetime: #{session.lifetime_minutes}\n")
   end
 
 end
