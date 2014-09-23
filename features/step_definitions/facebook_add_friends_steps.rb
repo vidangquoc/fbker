@@ -14,7 +14,7 @@ def facebook_add_friends
             
     facebook_to_page(:incoming_friend_requests)
     
-    sleep(5)
+    wait dev: 5, pro: 30
     
     invited_people = 0
     
@@ -56,7 +56,7 @@ def invite_facebook_people(requests, max_number_of_people_to_invite)
 
       invited_people += 1
 
-      sleep rand(20..30)/10.0
+      wait dev: (3..5), pro: (5..60)
 
       confirm_facebook_friend_inviting_warning_if_shown
 
@@ -122,7 +122,7 @@ def confirm_facebook_friend_inviting_warning_if_shown
     
     @account.update_attribute :friend_invitation_warnings, @account.friend_invitation_warnings + 1
     
-    sleep 3
+    wait dev: 3, pro: 10
     
   end
   
@@ -140,7 +140,7 @@ def confirm_facebook_friend_inviting_warning_if_shown
     
     @account.update_attribute :friend_suggestion_dialogs, @account.friend_suggestion_dialogs + 1
     
-    sleep 3
+    wait dev: 3, pro: 10
     
   end
   

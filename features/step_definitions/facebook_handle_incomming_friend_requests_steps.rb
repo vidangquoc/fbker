@@ -48,13 +48,13 @@ def facebook_handle_incomming_friend_requests(manually=false)
 
     end
 
-    sleep rand(20..30)/10.0
+    wait dev: (2..3), pro: (5..10)
     
   end
   
   @account.update_fb_friend_requests_statistics
   
-  sleep 3
+  wait dev: 3, pro: 10
   
 end
 

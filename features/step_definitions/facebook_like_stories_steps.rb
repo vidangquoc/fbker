@@ -32,7 +32,7 @@ def facebook_like_stories
             
             likes += 1
             
-            sleep rand(30..50)/10.0
+            wait dev:(3..5), pro: (5..20)
             
           end
           

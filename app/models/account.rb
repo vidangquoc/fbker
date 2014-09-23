@@ -58,7 +58,7 @@ class Account < ActiveRecord::Base
   
   def self.most_idle(number_of_accounts = -1)
 
-    find_by_sql <<-SQL
+    sql = <<-SQL
 
       SELECT accounts.*, IFNULL( web_sessions.account_id, DATE_SUB(NOW(), INTERVAL CEIL(RAND() * 100) YEAR ) ) as stopped_at
 
@@ -67,11 +67,7 @@ class Account < ActiveRecord::Base
       LEFT JOIN
 
       (
-        SELECT
-          account_id,
-          MAX(stopped_at) as stopped_at
-        FROM web_sessions
-        GROUP BY account_id
+        SELECT account_id, MAX(stopped_at) as stopped_at FROM web_sessions GROUP BY account_id
       )
       AS web_sessions
 
@@ -88,6 +84,10 @@ class Account < ActiveRecord::Base
       #{number_of_accounts == -1 ? '' : "LIMIT #{number_of_accounts}"}
 
     SQL
+    
+    Log.mysql(sql)
+    
+    find_by_sql sql
 
   end
   

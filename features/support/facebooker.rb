@@ -162,7 +162,27 @@ module FacebookerFunctions
     SCRIPT
     
     while page.all('#handle_requests_order').length == 0
-      sleep(2)
+      sleep 2
+    end
+    
+  end
+  
+  def wait(options={})
+    
+    dev_time = options.fetch(:dev){ (3..5) }
+    pro_time = options.fetch(:pro){ (60..180) }
+    
+    dev_time = dev_time.is_a?(Range) ? (dev_time.begin*10 .. dev_time.end*10) : (dev_time*10 .. dev_time*10)
+    pro_time = pro_time.is_a?(Range) ? (pro_time.begin*10 .. pro_time.end*10) : (pro_time*10 .. pro_time*10)
+    
+    if Rails.env.production? or Rails.env.test?
+      
+      sleep rand(pro_time)/10.0
+      
+    else
+      
+      sleep rand(dev_time)/10.0
+      
     end
     
   end

@@ -37,7 +37,7 @@ Then(/^The program polls for web sessions$/) do
           
           Log.session_poller("Start session #{session.id}\n")
   
-          sleep 5
+          wait dev: 5, pro: 60
           
           break if ! @session.running?
   
@@ -49,7 +49,7 @@ Then(/^The program polls for web sessions$/) do
     
     break if ! @session.running?
     
-    sleep 5
+    wait dev: 5, pro: 60
 
   end
   

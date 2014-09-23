@@ -1,26 +1,30 @@
 Then(/^The program logins with the account and browses facebook/) do
   
   facebook_login
-  
-  actions = facebook_browse_schemas.sample
-  
-  actions.each do |action|
-    facebook_do_browse_action action
-  end
+    
+  facebook_do_browse_action(facebook_browse_schemas.sample)
   
 end
 
-def facebook_do_browse_action(action)
+def facebook_do_browse_action(actions)
   
-  Log.facebook_browse("Account ##{@account.id} starts action #{action}")
-  
-  if action == :facebook_handle_incomming_friend_requests
-    with_element_not_found_handler{ facebook_handle_incomming_friend_requests }
-  else
-    send action
+  actions.each do |action|
+    
+    if @session.running?
+      
+      Log.facebook_browse("Account ##{@account.id} starts action #{action}")
+    
+      if action == :facebook_handle_incomming_friend_requests
+        with_element_not_found_handler{ facebook_handle_incomming_friend_requests }
+      else
+        send action
+      end
+      
+      Log.facebook_browse("Account ##{@account.id} ends action #{action}")
+      
+    end
+    
   end
-  
-  Log.facebook_browse("Account ##{@account.id} ends action #{action}")
   
 end
 

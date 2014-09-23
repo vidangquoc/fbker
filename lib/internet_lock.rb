@@ -12,7 +12,7 @@ class InternetLock
     
     while current_lock_owner_id != requester_id
       
-      sleep 1
+      sleep 2
       
     end
     
