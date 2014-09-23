@@ -58,9 +58,9 @@ class Account < ActiveRecord::Base
   
   def self.most_idle(number_of_accounts = -1)
 
-    sql = <<-SQL
+    find_by_sql <<-SQL
 
-      SELECT accounts.*, IFNULL( web_sessions.account_id, DATE_SUB(NOW(), INTERVAL CEIL(RAND() * 100) YEAR ) ) as stopped_at
+      SELECT accounts.*, IFNULL( web_sessions.stopped_at, DATE_SUB(NOW(), INTERVAL CEIL(RAND() * 100) YEAR ) ) as stopped_at
 
       FROM accounts
 
@@ -84,11 +84,7 @@ class Account < ActiveRecord::Base
       #{number_of_accounts == -1 ? '' : "LIMIT #{number_of_accounts}"}
 
     SQL
-    
-    Log.mysql(sql)
-    
-    find_by_sql sql
-
+      
   end
   
   def self.new_account_with_sample_data
