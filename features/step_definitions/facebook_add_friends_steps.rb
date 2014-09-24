@@ -11,30 +11,38 @@ def facebook_add_friends
   number_of_people_to_invite = @account.number_of_friend_requests_to_send_each_session
     
   if number_of_people_to_invite > 0
-            
-    facebook_to_page(:incoming_friend_requests)
     
-    wait dev: 5, pro: 30
-    
-    invited_people = 0
-    
-    3.times do |i|
+    if SystemConfiguration.read(:facebook_adding_friends_disabled) != '1'
+   
+      facebook_to_page(:incoming_friend_requests)
       
-      with_internet_access_lock do
+      wait dev: 5, pro: 30
       
-        5.times{ scroll_page_down(2) }
+      invited_people = 0
+      
+      3.times do |i|
+        
+        with_internet_access_lock do
+        
+          5.times{ scroll_page_down(2) }
+          
+        end
+    
+        invited_people += invite_facebook_people(parse_facebook_people_list_on_facebook_friends_page, number_of_people_to_invite - invited_people)
+        
+        break if invited_people >= number_of_people_to_invite
         
       end
-  
-      invited_people += invite_facebook_people(parse_facebook_people_list_on_facebook_friends_page, number_of_people_to_invite - invited_people)
       
-      break if invited_people >= number_of_people_to_invite
+      InvitationBatch.create(account_id: @account.id, invited_people: invited_people)
+        
+      @account.update_fb_friend_requests_statistics
+    
+    else
+      
+      SystemMessage.save_message('notice', "Try to add friends while adding friends is disabled, session: #{@session.id}", @account.id)
       
     end
-    
-    InvitationBatch.create(account_id: @account.id, invited_people: invited_people)
-      
-    @account.update_fb_friend_requests_statistics
     
   else
     
@@ -69,9 +77,19 @@ def invite_facebook_people(requests, max_number_of_people_to_invite)
     break if invited_people >= max_number_of_people_to_invite
 
   end
-
+  
   invited_people
 
+rescue Exception => e
+  
+  SystemConfiguration.write(:facebook_adding_friends_disabled, 1)
+    
+  SystemMessage.save_message('fatal', "Exception encountered while inviting facebook friends, session: #{@session.id}", @account.id)
+    
+  #TODO send email
+    
+  raise e
+    
 end
 
 

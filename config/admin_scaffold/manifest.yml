@@ -93,3 +93,14 @@ web_session:
     form:
       columns:
         active: status, stopped
+        
+        
+system_configuration:
+
+  list:
+    columns:
+      order: key,value
+      
+    form:
+      columns:
+        active: value        

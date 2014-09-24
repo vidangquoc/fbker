@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20140924070906) do
+ActiveRecord::Schema.define(version: 20140924073527) do
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"
@@ -60,6 +60,13 @@ ActiveRecord::Schema.define(version: 20140924070906) do
     t.integer  "invited_people"
     t.datetime "created_at"
   end
+
+  create_table "system_configurations", force: true do |t|
+    t.string "key"
+    t.string "value"
+  end
+
+  add_index "system_configurations", ["key"], name: "index_system_configurations_on_key", unique: true, using: :btree
 
   create_table "system_messages", force: true do |t|
     t.string   "message_type"

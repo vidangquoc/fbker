@@ -1,5 +1,7 @@
 Facebooker::Application.routes.draw do
 
+  resources :system_configurations
+
   get "drivers/test"
   resources :web_sessions
 
