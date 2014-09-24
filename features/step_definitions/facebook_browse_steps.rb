@@ -34,16 +34,19 @@ def facebook_browse_schemas
   #facebook_handle_incomming_friend_requests
   #facebook_like_stories
   #facebook_update_number_of_friends
+  #facebook_view_notifications
   [
     [
       :facebook_like_stories,
       :facebook_handle_incomming_friend_requests,
+      :facebook_view_notifications,
       :facebook_add_friends,
       :facebook_update_number_of_friends,
     ],
     [
       :facebook_like_stories,
       :facebook_handle_incomming_friend_requests,
+      :facebook_view_notifications,
       :facebook_update_number_of_friends,
       :facebook_add_friends,
     ],
@@ -52,12 +55,13 @@ def facebook_browse_schemas
       :facebook_add_friends,
       :facebook_update_number_of_friends,
       :facebook_handle_incomming_friend_requests,
-      
+      :facebook_view_notifications,
     ],
     [
       :facebook_like_stories,
       :facebook_add_friends,
       :facebook_handle_incomming_friend_requests,
+      :facebook_view_notifications,
       :facebook_update_number_of_friends,
     ],
     [
@@ -65,11 +69,13 @@ def facebook_browse_schemas
       :facebook_update_number_of_friends,
       :facebook_add_friends,
       :facebook_handle_incomming_friend_requests,
+      :facebook_view_notifications,
     ],
     [
       :facebook_like_stories,
       :facebook_update_number_of_friends,
       :facebook_handle_incomming_friend_requests,
+      :facebook_view_notifications,
       :facebook_add_friends,
     ]
   ]

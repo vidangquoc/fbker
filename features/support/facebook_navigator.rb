@@ -12,7 +12,7 @@ module FacebookNavigator
       
       if !facebook_is_page?(:incoming_friend_requests)
         
-        open_facebook_friends_dropdown
+        facebook_open_friends_dropdown
         
         with_internet_access_lock{ find('#fbRequestsFlyout a[href*=friends\/requests]').click }
         
@@ -46,14 +46,48 @@ module FacebookNavigator
       
   end
   
-  def open_facebook_friends_dropdown
+  def facebook_open_friends_dropdown
     
     if page.all('#fbRequestsFlyout').length == 0 #if dropdown is not already opened
-      within('#fbRequestsJewel') do
-        find('a.jewelButton').click
-      end
+      find('#fbRequestsJewel a.jewelButton').click
     end
     
+  end
+  
+  def facebook_close_friends_dropdown
+    
+    if page.all('#fbRequestsFlyout').length > 0 #if dropdown is not already closed
+      
+      if page.all('#fbRequestsJewel a.jewelButton').length > 0        
+        page.all('#fbRequestsJewel a.jewelButton').first.click
+      end
+      
+    end
+    
+  end
+  
+  def facebook_open_notifications_dropdown
+    
+    if page.all('#fbNotificationsFlyout').length == 0 #if dropdown is not already opened
+      find('#fbNotificationsJewel a.jewelButton').click
+    end
+    
+  end
+  
+  def facebook_close_notifications_dropdown
+    
+    if page.all('#fbNotificationsFlyout').length > 0 #if dropdown is not already closed
+      
+      if page.all('#fbNotificationsJewel a.jewelButton').length > 0        
+        page.all('#fbNotificationsJewel a.jewelButton').first.click
+      end
+      
+    end
+    
+  end
+  
+  def facebook_wait_for_notifications_dropdown_content
+    page.has_selector?('#fbNotificationsFlyout .uiScrollableArea')
   end
   
   private

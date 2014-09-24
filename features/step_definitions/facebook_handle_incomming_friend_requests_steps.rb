@@ -19,7 +19,7 @@ def facebook_handle_incomming_friend_requests(manually=false)
     
     with_internet_access_lock do
       
-      open_facebook_friends_dropdown
+      facebook_open_friends_dropdown
       
       find('#fbRequestsFlyout #fbRequestsList .fbRequestList') #wait for requests list to be shown
       
@@ -55,6 +55,8 @@ def facebook_handle_incomming_friend_requests(manually=false)
   @account.update_fb_friend_requests_statistics
   
   wait dev: 3, pro: 10
+  
+  facebook_close_friends_dropdown
   
 end
 

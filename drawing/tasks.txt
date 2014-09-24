@@ -1,4 +1,3 @@
-6.1 Enable auto update number of pending request( by modifying clean out going requests )
 8. View notifications (then close)
 9. Close request list after accepting
 10. Add priority to internet access lock
