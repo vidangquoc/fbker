@@ -64,45 +64,6 @@ class Account < ActiveRecord::Base
     facebook_friend_requests.where(status: ['accepted', 'confirmed']).count
   end
   
-  def self.most_idle(number_of_accounts = -1)
-
-    find_by_sql <<-SQL
-
-      SELECT accounts.*, IFNULL( web_sessions.stopped_at, DATE_SUB(NOW(), INTERVAL CEIL(RAND() * 100) YEAR ) ) as stopped_at
-
-      FROM accounts
-
-      LEFT JOIN
-
-      (
-        SELECT account_id, MAX(stopped_at) as stopped_at FROM web_sessions GROUP BY account_id
-      )
-      AS web_sessions
-
-      ON accounts.id = web_sessions.account_id
-
-      WHERE accounts.facebook_ready_for_polling = '1'
-
-            #AND DATE_ADD(stopped_at, INTERVAL #{MAX_IDLE_MINUTES} MINUTE ) < '#{DateTime.now.getutc.to_formatted_s(:db)}'
-
-            AND accounts.id NOT IN ( SELECT account_id FROM web_sessions WHERE status='running' )
-
-      ORDER BY stopped_at
-
-      #{number_of_accounts == -1 ? '' : "LIMIT #{number_of_accounts}"}
-
-    SQL
-      
-  end
-  
-  def self.new_account_with_sample_data
-    
-    account = new
-    account.populate_with_sample_data
-    account
-    
-  end
-  
   def populate_with_sample_data
     
     self.gender               = ['m','f'].sample
@@ -127,6 +88,33 @@ class Account < ActiveRecord::Base
   
   def email_domain
     email.sub(/^.*@/, '') if !email.nil?
+  end
+  
+  def move_to_real_database(target_account_id)
+      
+    account = Account.new
+    account.attributes = attributes
+    
+    facebook_friend_requests.each do |request|
+      account.facebook_friend_requests << FacebookFriendRequest.new(request.attributes)
+    end
+    
+    account.id = target_account_id
+    
+    Account.switch_to_real_database
+    
+    target_account = Account.find_by id: target_account_id
+    
+    if !target_account.nil?
+      Log.legacy_accounts(target_account.inspect)
+      Log.legacy_accounts('')
+      target_account.destroy
+    end
+    
+    account.save
+    
+    Account.switch_back_to_default_database
+    
   end
     
   private
@@ -166,6 +154,57 @@ class Account < ActiveRecord::Base
       end
       update_attribute :alternate_email, alternate_email
       
+    end
+    
+  end
+  
+  class << self
+  
+    def most_idle(number_of_accounts = -1)
+  
+      find_by_sql <<-SQL
+  
+        SELECT accounts.*, IFNULL( web_sessions.stopped_at, DATE_SUB(NOW(), INTERVAL CEIL(RAND() * 100) YEAR ) ) as stopped_at
+  
+        FROM accounts
+  
+        LEFT JOIN
+  
+        (
+          SELECT account_id, MAX(stopped_at) as stopped_at FROM web_sessions GROUP BY account_id
+        )
+        AS web_sessions
+  
+        ON accounts.id = web_sessions.account_id
+  
+        WHERE accounts.facebook_ready_for_polling = '1'
+  
+              #AND DATE_ADD(stopped_at, INTERVAL #{MAX_IDLE_MINUTES} MINUTE ) < '#{DateTime.now.getutc.to_formatted_s(:db)}'
+  
+              AND accounts.id NOT IN ( SELECT account_id FROM web_sessions WHERE status='running' )
+  
+        ORDER BY stopped_at
+  
+        #{number_of_accounts == -1 ? '' : "LIMIT #{number_of_accounts}"}
+  
+      SQL
+        
+    end
+    
+    def new_account_with_sample_data
+      
+      account = new
+      account.populate_with_sample_data
+      account
+      
+    end
+    
+    def switch_to_real_database
+      establish_connection('real')
+    end
+    
+    def switch_back_to_default_database
+      establish_connection("#{Rails.env}")
     end
     
   end
