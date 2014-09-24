@@ -186,6 +186,14 @@ module FacebookerFunctions
     end
     
   end
+  
+  def wait_for_session_to_stop
+    
+    while @session.running?
+      sleep 1
+    end
+    
+  end
 
 end
 

@@ -194,6 +194,16 @@
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>
               </a>
+              
+              <a ng-show="! account['facebook_clean_outgoing_friend_requests_manually']" ng-click="start_session(account, 'facebook_clean_outgoing_friend_requests_manually')" class="list-group-item" href="">
+                M Clean Requests
+              </a>              
+              <a ng-show="account['facebook_clean_outgoing_friend_requests_manually']" ng-click="stop_session(account, 'facebook_clean_outgoing_friend_requests')" class="list-group-item" href="">
+                M Clean Requests
+                <span class='badge'>
+                  <img src='<%= image_path('loader.gif') %>' />
+                </span>
+              </a>
 
               <a ng-show = "!account['facebook_handle_incomming_friend_requests']" ng-click="start_session(account, 'facebook_handle_incomming_friend_requests')" class="list-group-item" href="">
                 Accept Requests
@@ -206,10 +216,10 @@
               </a>
               
               <a ng-show = "!account['facebook_handle_incomming_friend_requests_manually']" ng-click="start_session(account, 'facebook_handle_incomming_friend_requests_manually')" class="list-group-item" href="">
-                Accept Requests Manually 
+                M Accept Requests
               </a>
               <a ng-show="account['facebook_handle_incomming_friend_requests_manually']" ng-click="stop_session(account, 'facebook_handle_incomming_friend_requests_manually')" class="list-group-item" href="">
-                Accept Requests
+                M Accept Requests
                 <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>

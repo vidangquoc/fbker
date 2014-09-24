@@ -62,8 +62,8 @@ Spork.prefork do
     
     if ! ENV['SESSION_ID'].nil?
       @session = WebSession.find(ENV['SESSION_ID'])
-    elsif ! ENV['SESSION_TYPE'].nil?
-      @session = WebSession.create!(account_id: ENV['ACCOUNT_ID'], session_type: ENV['SESSION_TYPE'] )
+    else
+      @session = WebSession.create!(account_id: ENV['ACCOUNT_ID'], session_type: ENV['SESSION_TYPE'])
     end
     
   end

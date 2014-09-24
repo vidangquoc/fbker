@@ -36,6 +36,10 @@ def facebook_add_friends
       
     @account.update_fb_friend_requests_statistics
     
+  else
+    
+    facebook_clean_outgoing_friend_requests
+    
   end
 
 end
@@ -56,7 +60,7 @@ def invite_facebook_people(requests, max_number_of_people_to_invite)
 
       invited_people += 1
 
-      wait dev: (3..5), pro: (5..60)
+      wait dev: (3..5), pro: (10..60)
 
       confirm_facebook_friend_inviting_warning_if_shown
 
