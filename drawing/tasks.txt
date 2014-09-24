@@ -1,4 +1,2 @@
-8. View notifications (then close)
-9. Close request list after accepting
 10. Add priority to internet access lock
 7. Posting
