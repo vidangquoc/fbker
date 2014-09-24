@@ -51,6 +51,14 @@ class Account < ActiveRecord::Base
     end
     existed.nil?
   end
+  
+  def is_facebook_friend_requests_auto_cleanable
+    facebook_friend_requests_cleaned_at.nil? || facebook_friend_requests_cleaned_at < DateTime.now - 2.hours
+  end
+  
+  def update_facebook_friend_requests_cleaned_at
+    update_attribute :facebook_friend_requests_cleaned_at, DateTime.now
+  end
     
   def number_of_ok_requests
     facebook_friend_requests.where(status: ['accepted', 'confirmed']).count

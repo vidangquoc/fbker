@@ -38,7 +38,7 @@ def facebook_add_friends
     
   else
     
-    facebook_clean_outgoing_friend_requests
+    facebook_clean_outgoing_friend_requests if @account.is_facebook_friend_requests_auto_cleanable
     
   end
 

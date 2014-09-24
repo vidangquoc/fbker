@@ -25,6 +25,7 @@ def facebook_clean_outgoing_friend_requests(manual=false)
   update_requests_status(pending_request_facebook_account_ids, manual)
   
   @account.update_fb_friend_requests_statistics
+  @account.update_facebook_friend_requests_cleaned_at
 
 end
 
