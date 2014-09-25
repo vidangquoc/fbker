@@ -22,15 +22,15 @@ gem 'coffee-rails', '~> 4.0.0'
 gem 'jquery-rails'
 
 # Turbolinks makes following links in your web application faster. Read more: https://github.com/rails/turbolinks
-#gem 'turbolinks'
+gem 'turbolinks'
 
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
-#gem 'jbuilder', '~> 1.2'
+gem 'jbuilder', '~> 1.2'
 
-#group :doc do
-#  # bundle exec rake doc:rails generates the API under doc/api.
-#  gem 'sdoc', require: false
-#end
+group :doc do
+  # bundle exec rake doc:rails generates the API under doc/api.
+  gem 'sdoc', require: false
+end
 
 # Use ActiveModel has_secure_password
 # gem 'bcrypt', '~> 3.1.7'
@@ -60,13 +60,16 @@ gem 'capybara'
 gem 'selenium-webdriver'
 #gem "capybara-webkit" # for runing javasript test without opening a browser
 #gem "poltergeist" # for runing javasript test without opening a browser
+gem 'launchy'
+gem 'spork-rails'
 gem 'database_cleaner'
 #gem "unicorn-rails"
 gem 'puma'
 
-group :test do
-  #gem 'email_spec' # for testing email
-  #gem "action_mailer_cache_delivery" # for testing emails with Selenium
+group :test, :development do
+  gem 'bullet'
+  gem 'email_spec' # for testing email
+  gem "action_mailer_cache_delivery" # for testing emails with Selenium
   #gem 'faker'
   #gem "thin"# fast ruby on rails server
   #gem "method_source" # to view method source code, example: ActiveRecord::Base.instance_method(:destroy).source.display  
@@ -74,17 +77,10 @@ group :test do
   #gem 'better_errors'
   #gem 'binding_of_caller'
   #gem 'rack-mini-profiler'
-  #gem 'brakeman' #check for security holes  
-end
-
-group :development do
-  gem 'launchy'
-  gem 'spork-rails'
-  #gem 'bullet'
+  gem 'brakeman' #check for security holes  
   gem 'capistrano', '~> 3.1.0'
   gem 'capistrano-rails', '~> 1.1.0'
   gem 'capistrano-bundler', '~> 1.1.2'
   gem 'capistrano-rvm'
   #gem 'capistrano3-puma'
-  gem 'activerecord-import' # for bulk database insertion
 end
