@@ -1,4 +1,3 @@
 1. Limit the number of daily friend requests
 10. Add priority to internet access lock
 7. Posting
-

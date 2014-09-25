@@ -41,10 +41,15 @@ Spork.prefork do
   #  Capybara::Poltergeist::Driver.new(app, options)
   #end
   
-  
   Capybara.register_driver :selenium do |app|
     Capybara::Selenium::Driver.new(app, :browser => :chrome)
   end
+  
+  #Capybara.register_driver :firefox do |app|
+  #  profile = Selenium::WebDriver::Firefox::Profile.new
+  #  profile['webdriver.load.strategy'] = 'unstable'
+  #  Capybara::Selenium::Driver.new(app, :browser => :firefox, profile: profile)
+  #end
   
   ActionController::Base.allow_rescue = false
   #Cucumber::Rails::Database.javascript_strategy = :truncation
@@ -53,8 +58,8 @@ Spork.prefork do
     # The +scenario+ argument is optional, but if you use it, you can get the title,
     # description, or name (title + description) of the scenario that is about to be
     # executed.
-    driver = ENV['DRIVER'].nil? ? :selenium : ENV['DRIVER'].strip.to_sym
-    Capybara.current_driver = driver
+    #driver = ENV['DRIVER'].nil? ? :selenium : ENV['DRIVER'].strip.to_sym
+    #Capybara.current_driver = driver
     
     #if driver == :poltergeist
     #  page.driver.headers = { "USER_AGENT" => "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Ubuntu Chromium/37.0.2062.94 Chrome/37.0.2062.94 Safari/537.36" }
