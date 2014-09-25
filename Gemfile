@@ -83,4 +83,5 @@ group :test, :development do
   gem 'capistrano-bundler', '~> 1.1.2'
   gem 'capistrano-rvm'
   #gem 'capistrano3-puma'
+  gem 'activerecord-import' # for bulk database insertion
 end

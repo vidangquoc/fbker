@@ -94,14 +94,26 @@ class Account < ActiveRecord::Base
       
     account = Account.new
     account.attributes = attributes
-    
-    facebook_friend_requests.each do |request|
-      account.facebook_friend_requests << FacebookFriendRequest.new(request.attributes)
-    end
-    
     account.id = target_account_id
     
-    Account.switch_to_real_database
+    friend_requests = []
+    
+    facebook_friend_requests.each do |request|
+      
+      attributes = request.attributes
+      attributes.delete("id")
+      attributes.delete(:id)
+      
+      new_request = FacebookFriendRequest.new
+      new_request.attributes = attributes
+      new_request.account_id = target_account_id
+      friend_requests.push(new_request)
+      
+    end
+    
+    #switch_to_real_database
+    Account.establish_connection('real')
+    FacebookFriendRequest.establish_connection('real')
     
     target_account = Account.find_by id: target_account_id
     
@@ -112,8 +124,11 @@ class Account < ActiveRecord::Base
     end
     
     account.save
+    FacebookFriendRequest.import friend_requests
     
-    Account.switch_back_to_default_database
+    #switch_back_to_default_database
+    Account.establish_connection("#{Rails.env}")
+    FacebookFriendRequest.establish_connection("#{Rails.env}")
     
   end
     
@@ -198,15 +213,7 @@ class Account < ActiveRecord::Base
       account
       
     end
-    
-    def switch_to_real_database
-      establish_connection('real')
-    end
-    
-    def switch_back_to_default_database
-      establish_connection("#{Rails.env}")
-    end
-    
+       
   end
   
 end

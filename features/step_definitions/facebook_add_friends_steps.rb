@@ -85,6 +85,8 @@ rescue Exception => e
   SystemConfiguration.write(:facebook_adding_friends_disabled, 1)
     
   SystemMessage.save_message('fatal', "Exception encountered while inviting facebook friends, session: #{@session.id}", @account.id)
+  
+  Log.add_friends( page.all('body').first['innerHTML'] )
     
   #TODO send email
     
