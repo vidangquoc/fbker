@@ -31,7 +31,7 @@
         <th ng-model="params.sorting" sortable-header="" sorted_column="email" sorting_handler="sort">Email</th>            
         <th ng-model="params.sorting" sortable-header="" sorted_column="friend_suggestion_dialogs" sorting_handler="sort">FSDs</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="friend_invitation_warnings" sorting_handler="sort">Ws</th>
-        <th ng-model="params.sorting" sortable-header="" sorted_column="number_of_friends" sorting_handler="sort">Fs</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="number_of_friends" sorting_handler="sort"><%= number_with_delimiter(Account.total_friends) %> Fs</th>
         <th>ORs</th>
         <th>PRs</th>        
         <th>FR?</th>        

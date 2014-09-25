@@ -213,6 +213,10 @@ class Account < ActiveRecord::Base
       account
       
     end
+    
+    def total_friends
+      sum(:number_of_friends)
+    end
        
   end
   
