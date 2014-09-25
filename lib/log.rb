@@ -6,9 +6,13 @@ class Log
       
       singleton_class.class_eval do
            
-        define_method method_name do |message|
+        define_method method_name do |message, dir = ''|
           
-          File.open(Rails.root.join('log', "#{method_name}.log"), 'a') do |file|
+          if dir != '' && ! Dir.exists?( Rails.root.join('log', dir) )
+            Dir.mkdir Rails.root.join('log', dir)
+          end
+          
+          File.open(Rails.root.join('log', dir, "#{method_name}.log"), 'a') do |file|
             file.puts("#{Time.now.to_s(:db)} #{message}")
           end
           

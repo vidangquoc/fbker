@@ -68,9 +68,9 @@ def invite_facebook_people(requests, max_number_of_people_to_invite)
 
       invited_people += 1
 
-      wait dev: (3..5), pro: (10..60)
+      #wait dev: (3..5), pro: (10..60)
 
-      confirm_facebook_friend_inviting_warning_if_shown
+      confirm_facebook_friend_inviting_warning_if_shown(dev: (3..5), pro: (10..60))
 
     end
 
@@ -86,7 +86,9 @@ rescue Exception => e
     
   SystemMessage.save_message('fatal', "Exception encountered while inviting facebook friends, session: #{@session.id}", @account.id)
   
-  Log.add_friends( page.all('body').first['innerHTML'] )
+  Log.send("#{@session.id}.add_friends", page.html, 'cucumber')
+  
+  page.save_screenshot( Rails.root.join('log','cucumber',"#{@session.id}.add_friends.png") )
     
   #TODO send email
     
@@ -130,41 +132,51 @@ def extract_number_of_mutual_friends(friends_string)
 
 end
 
-def confirm_facebook_friend_inviting_warning_if_shown
+def confirm_facebook_friend_inviting_warning_if_shown(options)
   
-  warning_css = '.confirm_dialog .dialog_buttons .uiButtonConfirm input[name=confirm]'
+  wait_seconds = ( Rails.env.production? or Rails.env.test? ) ? rand(options.fetch(:pro)) : rand(options.fetch(:dev))
   
-  buttons = page.all(warning_css)
+  start_time = Time.now
   
-  if buttons.length > 0
-    
-    SystemMessage.save_message('good', 'I saw friend inviting warning', @account.id)
-    
-    buttons.first.click
-    
-    SystemMessage.save_message('good', 'I clicked friend inviting warning', @account.id)
-    
-    @account.update_attribute :friend_invitation_warnings, @account.friend_invitation_warnings + 1
-    
-    wait dev: 3, pro: 10
-    
-  end
+  while Time.now - start_time < wait_seconds
   
-  suggestion_css = '.uiOverlayFooter a.layerCancel'
-  
-  buttons = page.all(suggestion_css)
-   
-  if buttons.length > 0
+    warning_css = '.confirm_dialog .dialog_buttons .uiButtonConfirm input[name=confirm]'
     
-    SystemMessage.save_message('good', 'I saw friend suggestion dialog', @account.id)
+    buttons = page.all(warning_css)
     
-    buttons.first.click
+    if buttons.length > 0
+      
+      SystemMessage.save_message('good', 'I saw friend inviting warning', @account.id)
+      
+      buttons.first.click
+      
+      SystemMessage.save_message('good', 'I clicked friend inviting warning', @account.id)
+      
+      @account.update_attribute :friend_invitation_warnings, @account.friend_invitation_warnings + 1
+      
+      wait dev: 3, pro: 10
+      
+    end
     
-    SystemMessage.save_message('good', 'I clicked friend suggestion dialog', @account.id)
+    suggestion_css = '.uiOverlayFooter a.layerCancel'
     
-    @account.update_attribute :friend_suggestion_dialogs, @account.friend_suggestion_dialogs + 1
+    buttons = page.all(suggestion_css)
+     
+    if buttons.length > 0
+      
+      SystemMessage.save_message('good', 'I saw friend suggestion dialog', @account.id)
+      
+      buttons.first.click
+      
+      SystemMessage.save_message('good', 'I clicked friend suggestion dialog', @account.id)
+      
+      @account.update_attribute :friend_suggestion_dialogs, @account.friend_suggestion_dialogs + 1
+      
+      wait dev: 3, pro: 10
+      
+    end
     
-    wait dev: 3, pro: 10
+    wait dev: 1, pro: (1..2)
     
   end
   
