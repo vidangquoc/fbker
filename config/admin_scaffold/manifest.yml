@@ -103,4 +103,15 @@ system_configuration:
       
     form:
       columns:
-        active: value        
+        active: value
+        
+        
+invitation_batch:
+
+  list:
+    columns:
+      order: account_id,invited_people,created_at
+      customize:
+        created_at:
+          filter: "|date:'HH:mm dd/MM/yyyy'"
+        
