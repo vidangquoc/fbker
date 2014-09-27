@@ -112,7 +112,7 @@ class Account < ActiveRecord::Base
     end
     
     #switch_to_target_database
-    target_database = ( Rails.env.production? or Rails.env.test? ) ? 'real' : 'development'
+    target_database = Rails.env.development? ? 'real' : 'development'
     Account.establish_connection(target_database)
     FacebookFriendRequest.establish_connection(target_database)
     
