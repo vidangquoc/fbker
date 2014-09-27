@@ -90,7 +90,7 @@ class Account < ActiveRecord::Base
     email.sub(/^.*@/, '') if !email.nil?
   end
   
-  def move_to_real_database(target_account_id)
+  def move_to_database(target_account_id)
       
     account = Account.new
     account.attributes = attributes
@@ -111,15 +111,15 @@ class Account < ActiveRecord::Base
       
     end
     
-    #switch_to_real_database
-    Account.establish_connection('real')
-    FacebookFriendRequest.establish_connection('real')
+    #switch_to_target_database
+    target_database = ( Rails.env.production? or Rails.env.test? ) ? 'real' : 'development'
+    Account.establish_connection(target_database)
+    FacebookFriendRequest.establish_connection(target_database)
     
     target_account = Account.find_by id: target_account_id
     
     if !target_account.nil?
-      Log.legacy_accounts(target_account.inspect)
-      Log.legacy_accounts('')
+      target_account.archive
       target_account.destroy
     end
     
@@ -130,6 +130,10 @@ class Account < ActiveRecord::Base
     Account.establish_connection("#{Rails.env}")
     FacebookFriendRequest.establish_connection("#{Rails.env}")
     
+  end
+  
+  def archive
+    ArchiveAccount.create email: email, data: to_json(:except => [:id])
   end
     
   private
