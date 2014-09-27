@@ -25,7 +25,7 @@ gem 'jquery-rails'
 #gem 'turbolinks'
 
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
-gem 'jbuilder', '~> 1.2'
+#gem 'jbuilder', '~> 1.2'
 
 #group :doc do
 #  # bundle exec rake doc:rails generates the API under doc/api.
@@ -62,15 +62,15 @@ gem 'selenium-webdriver', '~> 2.43.0'
 #gem "capybara-webkit" # for runing javasript test without opening a browser
 #gem "poltergeist" # for runing javasript test without opening a browser
 #gem 'launchy'
-#gem 'spork-rails'
+gem 'spork-rails'
 gem 'database_cleaner'
 #gem "unicorn-rails"
 gem 'puma'
 
 group :test, :development do
   gem 'bullet'
-  gem 'email_spec' # for testing email
-  gem "action_mailer_cache_delivery" # for testing emails with Selenium
+  #gem 'email_spec' # for testing email
+  #gem "action_mailer_cache_delivery" # for testing emails with Selenium
   #gem 'faker'
   #gem "thin"# fast ruby on rails server
   #gem "method_source" # to view method source code, example: ActiveRecord::Base.instance_method(:destroy).source.display  
