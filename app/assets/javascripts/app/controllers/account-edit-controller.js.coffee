@@ -1,6 +1,6 @@
 app.controller "AccountEditController", ["$scope", "$window", "Account" ,($scope, $window, Account) ->
     
-  $scope.save_and_continue = ->
+  $scope.save_and_continue = ->        
     
     $scope.back_to_list = false
     

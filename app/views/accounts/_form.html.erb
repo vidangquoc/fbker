@@ -234,24 +234,3 @@
  	
 </div>  
 
-  
-<div class="form-group"  ng-class='{"has-error": account_form.$serverErrors.country_code.$invalid}'>
-
-  <label class='col-md-2 control-label' for="country_code">Country Code:</label>
-	
-  <div class='col-md-4'>
-		
-		
-				 
-			<input type="text" name='country_code' ng-model='account.country_code' reset-server-error   class='form-control'  />
-			
-		  
-  
-		<p class='help-block' ng-show = "account_form.$serverErrors.country_code.$invalid" >
-			{{account_form.$serverErrors.country_code.message}}
-		</p>
-	
-	</div>
- 	
-</div>  
-
