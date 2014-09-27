@@ -94,6 +94,7 @@ class Account < ActiveRecord::Base
       
     account = Account.new
     account.attributes = attributes
+    account.facebook_ready_for_polling = false
     account.id = target_account_id
     
     friend_requests = []
