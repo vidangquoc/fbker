@@ -56,59 +56,8 @@ account:
   
   form:
     columns:
-      order: first_name,last_name,email_base_name,email_domain,email_password,country,zipcode,birthday,gender,country_code,alternate_email,email_exist,facebook_account_exist,facebook_password,reach_max_pending_fb_friend_requests,facebook_ready_for_polling,number_of_friends,ok_requests,pending_requests,friend_invitation_warnings,friend_suggestion_dialogs,email,facebook_profile_name,facebook_friend_requests_cleaned_at
+      order: first_name,last_name,email,email_password,facebook_password,facebook_profile_name,alternate_email,country,zipcode,birthday,gender,country_code
       
-  
-
-      customize:
-      
-    
-  
-        birthday:
-        
-      
-    
-          field_type: date
-          
-      
-    
-    
-  
-        email_exist:
-        
-      
-    
-          field_type: checkbox
-          
-      
-    
-    
-  
-        facebook_account_exist:
-        
-      
-    
-          field_type: checkbox
-          
-      
-    
-    
-  
-        reach_max_pending_fb_friend_requests:
-        
-      
-    
-          field_type: checkbox
-          
-      
-    
-    
-  
-        facebook_ready_for_polling:
-        
-      
-    
-          field_type: checkbox
           
       
     
@@ -130,6 +79,54 @@ system_message:
     columns:
       order: message_type,message,account_id
       
+      
+      
+
+
+archive_account:
+
+  list:
+    columns:
+      order: email,data,created_at,updated_at
+      
+  
+
+      customize:
+      
+    
+  
+        data:
+        
+      
+    
+          sortable: false
+          
+      
+    
+    
+  
+  
+  
+  form:
+    columns:
+      order: email,data
+      
+  
+
+      customize:
+      
+    
+  
+        data:
+        
+      
+    
+          field_type: wysiwyg
+          
+      
+    
+    
+  
       
       
 

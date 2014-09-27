@@ -14,11 +14,7 @@ class AccountsController < ApplicationController
         
         result = search(Account, params)        
 
-
-
         render json: "{\"accounts\": #{result[:query].to_json()}, \"total_items\": #{result[:count]} }"
-
-
         
       end
       
@@ -28,35 +24,45 @@ class AccountsController < ApplicationController
   
 
 
-  def new   
+  def new
+    @account = Account.new
   end
   
   def create    
     respond_with Account.create(account_params)    
   end
-  
 
-
-
-
-  def edit    
+  def edit
+    @account = Account.find(params[:id])
   end
 
   def update    
     respond_with Account.update(params[:id], account_params)    
   end
   
-  
-  
   def destroy
     respond_with Account.destroy(params[:id])   
   end
-    
   
   private
   
   def account_params
-    params.require(:account).permit(:email,:email_password,:facebook_password, :number_of_friends,:reach_max_pending_fb_friend_requests, :facebook_ready_for_polling,:email_exist,:facebook_account_exist)
+    params.require(:account).permit([
+                                     :email,
+                                     :email_password,
+                                     :email_exist,
+                                     :facebook_account_exist,
+                                     :facebook_password,
+                                     :facebook_profile_name,
+                                     :first_name,
+                                     :last_name,
+                                     :alternate_email,
+                                     :country,
+                                     :zipcode,
+                                     :birthday,
+                                     :gender,
+                                     :country_code
+                                     ])
   end
     
 end

@@ -1,5 +1,7 @@
 Facebooker::Application.routes.draw do
 
+  resources :accounts
+
   resources :invitation_batches
 
   resources :system_configurations

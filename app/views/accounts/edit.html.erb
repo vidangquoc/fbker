@@ -1,0 +1,22 @@
+<form name='account_form' server-errors='errors' class="well form-horizontal" ng-controller='AccountEditController' >
+
+  <input type='hidden' ng-init='original_account= <%= @account.to_json %>' />
+  
+  <fieldset>
+    
+    <legend>Edit Account</legend>
+    
+    <%= render 'form' %>
+    
+    <div class="form-group">      
+      <div class='col-md-offset-2 col-md-10'>
+        <fbutton class='btn btn-primary' ready-text='Save & Continue editing' busy-text='Saving...' ng-click='save_and_continue()' ng-model='saving' ></fbutton>
+        <fbutton class='btn btn-primary' ready-text='Save & Back to list' busy-text='Saving...' ng-click='save_and_back_to_list()' ng-model='saving' ></fbutton>
+        <button class='btn btn-warning' ng-click='reset()'>Reset</button>
+        <a class="btn" href='/accounts'>Back to list</a>
+      </div>
+    </div>
+    
+  </fieldset>
+  
+</form>

@@ -45,7 +45,10 @@ account:
           facebook_account_exist:
             field_type: boolean
             title: F-exist?
-
+  
+  form:
+    columns:
+      order: first_name,last_name,email,email_password,facebook_password,facebook_profile_name,alternate_email,country,zipcode,birthday,gender,country_code
 
 system_message:
   list:
