@@ -57,7 +57,7 @@ gem 'language_detector', path: '/home/vidaica/personal/projects/things/language_
 gem 'cucumber', '1.2.5'
 gem 'cucumber-rails', :require => false
 gem 'capybara'
-gem 'selenium-webdriver'
+gem 'selenium-webdriver', '~> 2.43.0'
 #gem "capybara-webkit" # for runing javasript test without opening a browser
 #gem "poltergeist" # for runing javasript test without opening a browser
 gem 'launchy'

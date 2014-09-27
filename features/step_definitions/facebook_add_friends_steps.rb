@@ -55,12 +55,12 @@ end
 def invite_facebook_people(requests, max_number_of_people_to_invite)
 
   invited_people = 0
-
+  
   requests.each do |request|
 
     if request.is_invitable? && @account.is_facebook_account_invitable?(request.facebook_account_id)
 
-      scroll_to_and_click( find("#friendBrowserActionId_#{request.facebook_account_id} .FriendRequestAdd") )
+      click_add_friend(request.facebook_account_id)
       
       request.attributes = {account_id: @account.id, request_type: 'outgoing'}
       
@@ -82,11 +82,7 @@ rescue Exception => e
   
   SystemConfiguration.write(:facebook_adding_friends_disabled, 1)
     
-  SystemMessage.save_message('fatal', "Exception encountered while inviting facebook friends, session: #{@session.id}", @account.id)
-  
-  Log.send("#{@session.id}.add_friends", page.html, 'cucumber')
-  
-  page.save_screenshot( Rails.root.join('log','cucumber',"#{@session.id}.add_friends.png") )
+  log_adding_friend_error
     
   #TODO send email
     
@@ -94,6 +90,47 @@ rescue Exception => e
     
 end
 
+def click_add_friend(facebook_account_id)
+  
+  already_retried = false
+  
+  begin
+    
+    scroll_to_and_click( find("#friendBrowserActionId_#{facebook_account_id} .FriendRequestAdd") )
+  
+  rescue Selenium::WebDriver::Error::UnknownError => e
+    
+    if !already_retried
+      
+      confirm_facebook_friend_inviting_warning_if_shown(dev: (2..2), pro: (2..2))
+      
+      already_retried = true
+      
+      log_adding_friend_error
+      
+      Log.send("#{@session.id}.add_friends.retry", "Retry click_add_friend, session_id #{@session.id}", 'cucumber')
+      
+      retry
+    
+    else
+      
+      raise e
+
+    end
+      
+  end
+  
+end
+
+def log_adding_friend_error
+  
+  SystemMessage.save_message('fatal', "Exception encountered while inviting facebook friends, session: #{@session.id}", @account.id)
+  
+  Log.send("#{@session.id}.add_friends", page.html, 'cucumber')
+  
+  page.save_screenshot( Rails.root.join('log','cucumber',"#{@session.id}.add_friends.png") )
+  
+end
 
 def parse_facebook_people_list_on_facebook_friends_page()
     

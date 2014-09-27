@@ -45,11 +45,11 @@ Spork.prefork do
     Capybara::Selenium::Driver.new(app, :browser => :chrome)
   end
   
-  #Capybara.register_driver :firefox do |app|
-  #  profile = Selenium::WebDriver::Firefox::Profile.new
-  #  profile['webdriver.load.strategy'] = 'unstable'
-  #  Capybara::Selenium::Driver.new(app, :browser => :firefox, profile: profile)
-  #end
+  Capybara.register_driver :firefox do |app|
+    profile = Selenium::WebDriver::Firefox::Profile.new
+    #profile['webdriver.load.strategy'] = 'unstable'
+    Capybara::Selenium::Driver.new(app, :browser => :firefox, profile: profile)
+  end
   
   ActionController::Base.allow_rescue = false
   #Cucumber::Rails::Database.javascript_strategy = :truncation
