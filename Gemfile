@@ -67,8 +67,8 @@ gem 'database_cleaner'
 #gem "unicorn-rails"
 gem 'puma'
 
-group :test, :development do
-  gem 'bullet'
+group :development do
+  #gem 'bullet'
   #gem 'email_spec' # for testing email
   #gem "action_mailer_cache_delivery" # for testing emails with Selenium
   #gem 'faker'
@@ -78,7 +78,7 @@ group :test, :development do
   #gem 'better_errors'
   #gem 'binding_of_caller'
   #gem 'rack-mini-profiler'
-  gem 'brakeman' #check for security holes  
+  #gem 'brakeman' #check for security holes  
   gem 'capistrano', '~> 3.1.0'
   gem 'capistrano-rails', '~> 1.1.0'
   gem 'capistrano-bundler', '~> 1.1.2'
