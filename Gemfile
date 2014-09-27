@@ -22,15 +22,15 @@ gem 'coffee-rails', '~> 4.0.0'
 gem 'jquery-rails'
 
 # Turbolinks makes following links in your web application faster. Read more: https://github.com/rails/turbolinks
-gem 'turbolinks'
+#gem 'turbolinks'
 
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 1.2'
 
-group :doc do
-  # bundle exec rake doc:rails generates the API under doc/api.
-  gem 'sdoc', require: false
-end
+#group :doc do
+#  # bundle exec rake doc:rails generates the API under doc/api.
+#  gem 'sdoc', require: false
+#end
 
 # Use ActiveModel has_secure_password
 # gem 'bcrypt', '~> 3.1.7'
@@ -52,6 +52,7 @@ gem 'angular-ui-bootstrap-rails', '0.10.0'
 gem 'bootstrap-sass', '~> 3.1.1'
 gem 'bootstrap-sass-extras'
 gem 'language_detector', path: '/home/vidaica/personal/projects/things/language_detector'
+gem 'activerecord-import' # for bulk database insertion
 
 
 gem 'cucumber', '1.2.5'
@@ -60,8 +61,8 @@ gem 'capybara'
 gem 'selenium-webdriver', '~> 2.43.0'
 #gem "capybara-webkit" # for runing javasript test without opening a browser
 #gem "poltergeist" # for runing javasript test without opening a browser
-gem 'launchy'
-gem 'spork-rails'
+#gem 'launchy'
+#gem 'spork-rails'
 gem 'database_cleaner'
 #gem "unicorn-rails"
 gem 'puma'
