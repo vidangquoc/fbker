@@ -175,15 +175,18 @@ def confirm_facebook_friend_inviting_warning_if_shown(options)
   
   while Time.now - start_time < wait_seconds
   
-    warning_css = '.confirm_dialog .dialog_buttons .uiButtonConfirm input[name=confirm]'
+    warning_css = '#pop_content .dialog_buttons .uiButtonConfirm input[name=confirm]'
+    warning_css2 = '#pop_content .dialog_buttons .uiButtonConfirm input[name=close]'
     
     buttons = page.all(warning_css)
+    buttons2 = page.all(warning_css2)
     
-    if buttons.length > 0
+    if buttons.length > 0 || buttons2.length > 0
       
       SystemMessage.save_message('good', 'I saw friend inviting warning', @account.id)
       
-      buttons.first.click
+      buttons.first.click if buttons.length > 0
+      buttons2.first.click if buttons2.length > 0
       
       SystemMessage.save_message('good', 'I clicked friend inviting warning', @account.id)
       
