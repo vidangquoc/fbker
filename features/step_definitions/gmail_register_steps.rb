@@ -10,7 +10,7 @@ def gmail_register
   
     visit 'https://accounts.google.com/SignUp'
     
-    @account.choose_an_alternate_email_randomly
+    #@account.choose_an_alternate_email_randomly
     
     fillin 'FirstName', @account.first_name
     fillin 'LastName', @account.last_name

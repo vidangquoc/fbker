@@ -17,7 +17,7 @@ def hotmail_register
     visit 'http://hotmail.com'
     page.all('#idA_SignUp', :visible => true).first.click
     
-    @account.choose_an_alternate_email_randomly
+    #@account.choose_an_alternate_email_randomly
     
     fillin 'iFirstName', @account.first_name
     fillin 'iLastName', @account.last_name
