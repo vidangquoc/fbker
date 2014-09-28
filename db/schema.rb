@@ -11,13 +11,11 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20140927065109) do
+ActiveRecord::Schema.define(version: 20140928035732) do
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"
     t.string   "last_name"
-    t.string   "email_base_name"
-    t.string   "email_domain"
     t.string   "email_password"
     t.string   "country"
     t.integer  "zipcode"
@@ -40,6 +38,7 @@ ActiveRecord::Schema.define(version: 20140927065109) do
     t.string   "email"
     t.string   "facebook_profile_name"
     t.datetime "facebook_friend_requests_cleaned_at"
+    t.integer  "overdue_requests",                     default: 0
   end
 
   create_table "archive_accounts", force: true do |t|

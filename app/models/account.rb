@@ -33,6 +33,8 @@ class Account < ActiveRecord::Base
     
     self.ok_requests = facebook_friend_requests.ok.count
     
+    self.overdue_requests = facebook_friend_requests.pending.overdue.count
+    
     if number_of_allowable_facebook_friend_requests == 0
       self.reach_max_pending_fb_friend_requests = true
       #TODO: send notification email
@@ -58,12 +60,8 @@ class Account < ActiveRecord::Base
   
   def update_facebook_friend_requests_cleaned_at
     update_attribute :facebook_friend_requests_cleaned_at, DateTime.now
-  end
+  end    
     
-  def number_of_ok_requests
-    facebook_friend_requests.where(status: ['accepted', 'confirmed']).count
-  end
-  
   def suitable_for_friend_invitation_activities
     is_facebook_friend_requests_auto_cleanable || ! reach_max_pending_requests
   end

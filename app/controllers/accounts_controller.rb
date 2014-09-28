@@ -54,6 +54,7 @@ class AccountsController < ApplicationController
                                      :facebook_account_exist,
                                      :facebook_password,
                                      :facebook_profile_name,
+                                     :facebook_ready_for_polling,
                                      :first_name,
                                      :last_name,
                                      :alternate_email,

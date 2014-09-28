@@ -33,7 +33,8 @@
         <th ng-model="params.sorting" sortable-header="" sorted_column="friend_invitation_warnings" sorting_handler="sort">Ws</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="number_of_friends" sorting_handler="sort"><%= number_with_delimiter(Account.total_friends) %> Fs</th>
         <th>ORs</th>
-        <th>PRs</th>        
+        <th>PRs</th>
+        <th>ODRs</th>  
         <th>FR?</th>        
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_exist" sorting_handler="sort">Email</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_account_exist" sorting_handler="sort" style='width:16%'>
@@ -80,7 +81,10 @@
         </td>
         <td>
           {{active_account.pending_requests}}
-        </td>        
+        </td>
+        <td>
+          {{active_account.overdue_requests}}
+        </td>
         <td>
           <input error-message="account_errors.facebook_ready_for_polling" ng-model="active_account.facebook_ready_for_polling" type="checkbox"/>
         </td>
@@ -123,7 +127,10 @@
         </td>
         <td>
           {{account.pending_requests}}
-        </td>        
+        </td>
+        <td>
+          {{account.overdue_requests}}
+        </td>
         <td>
           <input type='checkbox' disabled='disabled' ng-model='account.facebook_ready_for_polling' />
         </td>
