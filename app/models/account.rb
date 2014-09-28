@@ -92,6 +92,15 @@ class Account < ActiveRecord::Base
     email.sub(/^.*@/, '') if !email.nil?
   end
   
+  def email_type
+    case email_domain
+    when 'gmail.com' then :gmail
+    when 'hotmail.com', 'outlook.com' then :hotmail
+    else
+      :unknown
+    end
+  end
+  
   def move_to_database(target_account_id)
       
     account = Account.new

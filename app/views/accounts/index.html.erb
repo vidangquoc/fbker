@@ -39,7 +39,6 @@
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_exist" sorting_handler="sort">Email</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_account_exist" sorting_handler="sort" style='width:16%'>
           Facebook
-          
         </th>
         <th>
           
@@ -149,8 +148,8 @@
           </div>
           
           <div ng-show="!account.email_exist">
-            <a ng-show="!account['hotmail_register']" ng-click="start_session(account,'hotmail_register')" href="" >Register</a>
-            <div ng-show="account['hotmail_register']">
+            <a ng-show="!account['email_register']" ng-click="start_session(account,'email_register')" href="" >Register</a>
+            <div ng-show="account['email_register']">
               <img src='<%= image_path('loader.gif') %>' /> &nbsp;
               <a href="" ng-click="stop_registering_email(account, true)">OK</a>
               &nbsp;&nbsp;

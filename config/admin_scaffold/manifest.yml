@@ -48,7 +48,7 @@ account:
   
   form:
     columns:
-      order: first_name,last_name,email,email_password,facebook_password,facebook_profile_name,alternate_email,country,zipcode,birthday,gender
+      order: first_name,last_name,phone,email,email_password,facebook_password,facebook_profile_name,alternate_email,country,zipcode,birthday,gender
 
 system_message:
   list:

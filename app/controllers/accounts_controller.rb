@@ -57,6 +57,7 @@ class AccountsController < ApplicationController
                                      :facebook_ready_for_polling,
                                      :first_name,
                                      :last_name,
+                                     :phone,
                                      :alternate_email,
                                      :country,
                                      :zipcode,

@@ -5,14 +5,20 @@ end
 
 Then(/^The program registers a hotmail for the account$/) do
    
+  hotmail_register
+    
+end
+
+def hotmail_register
+  
+  
   if ! @account.email_exist?
+    
+    visit 'http://hotmail.com'
+    page.all('#idA_SignUp', :visible => true).first.click
     
     @account.choose_an_alternate_email_randomly
     
-    visit 'http://hotmail.com'
-         
-    page.all('#idA_SignUp', :visible => true).first.click
-      
     fillin 'iFirstName', @account.first_name
     fillin 'iLastName', @account.last_name
     fillin 'imembernamelive', @account.email_base_name
@@ -27,11 +33,11 @@ Then(/^The program registers a hotmail for the account$/) do
     select_by_value 'iGender', @account.gender
     select_by_value 'iSMSCountry', @account.country
     fillin 'iAltEmail', @account.alternate_email
-    
+  
   else
     
     SystemMessage.save_message('warning', "Registering hotmail account for an account that already has a hotmail account, account_id: #{@account_id}")
     
-  end    
-    
+  end 
+
 end
