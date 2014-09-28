@@ -159,11 +159,11 @@ app.controller "AccountIndexController", ["$scope", "$window", "$http", "storage
   
   $scope.stop_registering_email = (account, success) ->
     
-    jQuery.get '/web_sessions/' + account['hotmail_register'] + '/stop_registering_email?success=' + success
+    jQuery.get '/web_sessions/' + account['email_register'] + '/stop_registering_email?success=' + success
     
     .success (response)->
       
-      account['hotmail_register'] = null
+      account['email_register'] = null
       
       for acc, index in $scope.accounts when acc.id == account.id
         
