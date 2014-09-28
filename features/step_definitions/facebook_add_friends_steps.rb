@@ -128,6 +128,10 @@ def log_adding_friend_error
   
   Log.send("#{@session.id}.add_friends", page.html, 'cucumber')
   
+  if page.all('.dialog_buttons').length > 0
+    Log.send("#{@session.id}.add_friends.dialog", page.all('.dialog_buttons').first['innerHTML'], 'cucumber')
+  end
+  
   page.save_screenshot( Rails.root.join('log','cucumber',"#{@session.id}.add_friends.png") )
   
 end
