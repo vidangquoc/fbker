@@ -64,6 +64,10 @@ class Account < ActiveRecord::Base
     facebook_friend_requests.where(status: ['accepted', 'confirmed']).count
   end
   
+  def suitable_for_friend_invitation_activities
+    is_facebook_friend_requests_auto_cleanable || ! reach_max_pending_requests
+  end
+  
   def populate_with_sample_data
     
     self.gender               = ['m','f'].sample
@@ -138,6 +142,10 @@ class Account < ActiveRecord::Base
   end
     
   private
+  
+  def reach_max_pending_requests
+    MAX_PENDING_FB_FRIEND_REQUESTS <= facebook_friend_requests.pending.count
+  end
   
   def random_a_password
     ( ('A'..'Z').to_a.sample(3) + ('a'..'z').to_a.sample(3) + (0..9).to_a.sample(2) + ';.,[];.,[]'.scan(/./).sample(2)  ).shuffle.join()

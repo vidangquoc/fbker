@@ -21,8 +21,10 @@ Then(/^The program polls for web sessions$/) do
       number_of_running_sessions = WebSession.number_of_running_sessions
   
       if number_of_running_sessions < WebSession::MAX_CONCURRENT_SESSIONS
-  
-        accounts = Account.most_idle(WebSession::MAX_CONCURRENT_SESSIONS - number_of_running_sessions)
+          
+        accounts = Account.most_idle
+                  .select(&:suitable_for_friend_invitation_activities)
+                  .first(WebSession::MAX_CONCURRENT_SESSIONS - number_of_running_sessions)
   
         accounts.each do |account|
   

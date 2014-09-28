@@ -25,8 +25,8 @@ Spork.prefork do
   Capybara.server_port = Rails.application.routes.default_url_options[:port]
   Capybara.default_wait_time = 300 #When we testing AJAX, we can set a default wait time
   Capybara.ignore_hidden_elements = true #Ignore hidden elements when testing, make helpful when you hide or show elements using javascript
-  Capybara.javascript_driver = :selenium #default driver when you using @javascript tag
-  Capybara.current_driver = :selenium
+  Capybara.javascript_driver = :chrome #default driver when you using @javascript tag
+  Capybara.current_driver = :chrome
   
   #Capybara.javascript_driver = :poltergeist
   #Capybara.current_driver = :poltergeist  
@@ -41,14 +41,24 @@ Spork.prefork do
   #  Capybara::Poltergeist::Driver.new(app, options)
   #end
   
-  Capybara.register_driver :selenium do |app|
-    Capybara::Selenium::Driver.new(app, :browser => :chrome)
+  Capybara.register_driver :chrome do |app|
+    client = Selenium::WebDriver::Remote::Http::Default.new
+    client.timeout = 300
+    Capybara::Selenium::Driver.new(app, browser: :chrome, http_client: client)
   end
   
+  #Capybara.register_driver :firefox do |app|
+  #  profile = Selenium::WebDriver::Firefox::Profile.new
+  #  #profile['webdriver.load.strategy'] = 'unstable'
+  #  Capybara::Selenium::Driver.new(app, :browser => :firefox, profile: profile)
+  #end
+  
   Capybara.register_driver :firefox do |app|
+    client = Selenium::WebDriver::Remote::Http::Default.new
+    client.timeout = 300
     profile = Selenium::WebDriver::Firefox::Profile.new
-    #profile['webdriver.load.strategy'] = 'unstable'
-    Capybara::Selenium::Driver.new(app, :browser => :firefox, profile: profile)
+    profile['webdriver.load.strategy'] = 'unstable'
+    Capybara::Selenium::Driver.new(app, browser: :firefox, http_client: client, profile: profile)
   end
   
   ActionController::Base.allow_rescue = false
@@ -60,7 +70,7 @@ Spork.prefork do
     # executed.
     browser = SystemConfiguration.read(:browser)
     SystemConfiguration.write(:browser, 'chrome') if browser.nil?
-    Capybara.current_driver = browser == 'firefox' ? :firefox : :selenium
+    Capybara.current_driver = browser == 'firefox' ? :firefox : :chrome
     
     #if driver == :poltergeist
     #  page.driver.headers = { "USER_AGENT" => "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Ubuntu Chromium/37.0.2062.94 Chrome/37.0.2062.94 Safari/537.36" }
