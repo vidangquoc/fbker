@@ -17,7 +17,7 @@ def gmail_register
     fillin 'GmailAddress', @account.email_base_name
     fillin 'Passwd', @account.email_password
     fillin 'PasswdAgain', @account.email_password
-    fillin 'BirthDay', @account.birthday.month
+    fillin 'BirthDay', @account.birthday.day
     fillin 'BirthYear', @account.birthday.year
     fillin 'RecoveryPhoneNumber', @account.phone
     fillin 'RecoveryEmailAddress', @account.alternate_email
