@@ -136,10 +136,10 @@
         <td>
 
           <div ng-show="account.email_exist">
-              <a ng-show="! account['hotmail_login']" ng-click="start_session(account, 'hotmail_login')" href="">
+              <a ng-show="! account['email_login']" ng-click="start_session(account, 'email_login')" href="">
                 Log In
               </a>
-              <a ng-show="account['hotmail_login']" ng-click="stop_session(account, 'hotmail_login')" href="">
+              <a ng-show="account['email_login']" ng-click="stop_session(account, 'email_login')" href="">
                 Log Out &nbsp;
                 <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />
