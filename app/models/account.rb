@@ -8,12 +8,8 @@ class Account < ActiveRecord::Base
   
   has_many :invitation_batches, dependent: :nullify
   
-  MAX_PENDING_FB_FRIEND_REQUESTS = 80
-
-  MAX_IDLE_MINUTES = 30
-
   def number_of_allowable_facebook_friend_requests
-    MAX_PENDING_FB_FRIEND_REQUESTS - facebook_friend_requests.pending.count
+    max_pending_fb_friend_requests - facebook_friend_requests.pending.count
   end
   
   def number_of_friend_requests_to_send_each_session
@@ -151,7 +147,7 @@ class Account < ActiveRecord::Base
   private
   
   def reach_max_pending_requests
-    MAX_PENDING_FB_FRIEND_REQUESTS <= facebook_friend_requests.pending.count
+    max_pending_fb_friend_requests  <= facebook_friend_requests.pending.count
   end
   
   def random_a_password
@@ -193,6 +189,10 @@ class Account < ActiveRecord::Base
     
   end
   
+  def max_pending_fb_friend_requests
+    SystemConfiguration.read(:max_pending_fb_friend_requests, 80).to_i
+  end
+  
   class << self
   
     def most_idle(number_of_accounts = -1)
@@ -214,7 +214,7 @@ class Account < ActiveRecord::Base
   
         WHERE accounts.facebook_ready_for_polling = '1'
   
-              #AND DATE_ADD(stopped_at, INTERVAL #{MAX_IDLE_MINUTES} MINUTE ) < '#{DateTime.now.getutc.to_formatted_s(:db)}'
+              #AND DATE_ADD(stopped_at, INTERVAL #{max_idle_minutes} MINUTE ) < '#{DateTime.now.getutc.to_formatted_s(:db)}'
   
               AND accounts.id NOT IN ( SELECT account_id FROM web_sessions WHERE status='running' )
   
@@ -236,6 +236,10 @@ class Account < ActiveRecord::Base
     
     def total_friends
       sum(:number_of_friends)
+    end
+    
+    def max_idle_minutes
+      SystemConfiguration.read(:max_idle_minutes, 30)
     end
        
   end

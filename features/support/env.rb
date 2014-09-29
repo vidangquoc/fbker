@@ -68,8 +68,7 @@ Spork.prefork do
     # The +scenario+ argument is optional, but if you use it, you can get the title,
     # description, or name (title + description) of the scenario that is about to be
     # executed.
-    browser = SystemConfiguration.read(:browser)
-    SystemConfiguration.write(:browser, 'chrome') if browser.nil?
+    browser = SystemConfiguration.read(:browser, 'chrome')
     Capybara.current_driver = browser == 'firefox' ? :firefox : :chrome
     
     #if driver == :poltergeist

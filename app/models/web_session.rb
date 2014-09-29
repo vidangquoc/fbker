@@ -8,8 +8,6 @@ class WebSession < ActiveRecord::Base
   
   belongs_to :account
 
-  MAX_CONCURRENT_SESSIONS = 2
-
   def stop
     update_attribute :stopped, true
   end
@@ -62,6 +60,10 @@ class WebSession < ActiveRecord::Base
       
       status('running').where(['session_type <> ?', 'session_poller']).count
        
+    end
+    
+    def max_concurent_sessions
+      SystemConfiguration.read(:max_concurent_sessions, 2).to_i
     end
     
     private
