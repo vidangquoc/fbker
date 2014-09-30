@@ -165,6 +165,8 @@ def extract_number_of_mutual_friends(friends_string)
     friends_string.scan(/\d+/)[0].to_i + 1
   elsif friends_string =~ /(and)|(và)/
     2
+  elsif friends_string =~ /(is)|(là)/
+    1
   else
     0
   end
