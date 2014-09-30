@@ -61,11 +61,7 @@ class WebSession < ActiveRecord::Base
       status('running').where(['session_type <> ?', 'session_poller']).count
        
     end
-    
-    def max_concurent_sessions
-      SystemConfiguration.read(:max_concurent_sessions, 2).to_i
-    end
-    
+       
     private
        
     def before_starting_a_poller

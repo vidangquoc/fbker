@@ -20,11 +20,11 @@ Then(/^The program polls for web sessions$/) do
 
       number_of_running_sessions = WebSession.number_of_running_sessions
   
-      if number_of_running_sessions < WebSession.max_concurent_sessions
+      if number_of_running_sessions < SystemConfiguration.max_concurent_sessions
           
         accounts = Account.most_idle
                   .select(&:suitable_for_friend_invitation_activities)
-                  .first(WebSession.max_concurent_sessions - number_of_running_sessions)
+                  .first(SystemConfiguration.max_concurent_sessions - number_of_running_sessions)
   
         accounts.each do |account|
   
@@ -32,7 +32,7 @@ Then(/^The program polls for web sessions$/) do
                                               account_id: account.id,
                                               session_type: 'facebook_browse',
                                               parent_session_id: @session.id,
-                                              lifetime_minutes: rand(20..40)
+                                              lifetime_minutes: rand( SystemConfiguration.session_lifetime_minutes )
                                             )
           
           child_sessions.push(session)

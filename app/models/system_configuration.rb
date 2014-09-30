@@ -2,20 +2,63 @@ class SystemConfiguration < ActiveRecord::Base
   
   class << self
     
-    def read(key, default = nil)
-      config = find_by(key: key.to_s)
-      if config.nil?
-        write key, default
-        default
-      else
-        config.value
-      end
+    def browser
+      read(:browser, :symbol, 'chrome')
     end
+    
+    def facebook_adding_friends_disabled
+      read(:facebook_adding_friends_disabled, :string, 0)
+    end
+    
+    def facebook_adding_friends_disabled=(value)
+      write :facebook_adding_friends_disabled, value
+    end
+    
+    def session_max_idle_minutes
+      read(:max_idle_minutes, :integer, 30)
+    end
+    
+    def max_concurent_sessions
+      read(:max_concurent_sessions, :integer, 2)
+    end
+    
+    def max_pending_fb_friend_requests
+      read(:max_pending_fb_friend_requests, :integer, 80)
+    end
+    
+    def session_lifetime_minutes
+      read(:session_lifetime_minutes, :range, '5..35')
+    end
+    
+    private
     
     def write(key, value)
       config = find_or_initialize_by(key: key.to_s)
       config.value = value
       config.save
+    end
+    
+    def read(key, datatype = :string, default = nil)
+      
+      value = default
+      
+      config = find_by(key: key.to_s)
+      
+      if config.nil?
+        write key, default
+      else
+        value = config.value
+      end
+      
+      case datatype
+      when :string  then String(value)
+      when :integer then Integer(value)
+      when :range   then eval(value)
+      when :symbol  then value.to_sym
+      else
+        raise ArgumentError, "unknown data type #{datatype.inspect}"
+      end
+      
     end
     
   end
