@@ -42,7 +42,7 @@ class ApplicationController < ActionController::Base
     
     count = query.count
     
-    query = query.order("#{params[:sorted_column]} #{ params[:sorting_order].to_i == 1 ? 'ASC' : 'DESC' }") if ! params[:sorted_column].blank?    
+    query = query.order("`#{params[:sorted_column]}` #{ params[:sorting_order].to_i == 1 ? 'ASC' : 'DESC' }") if ! params[:sorted_column].blank?    
     
     query = query.offset( params[:per_page].to_i*(params[:page].to_i - 1) ).limit( params[:per_page].to_i ) if ! params[:per_page].blank?
     
