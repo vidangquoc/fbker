@@ -82,7 +82,7 @@ web_session:
 
   list:
     columns:
-      order: id, account_id,session_type, status, stopped,pid,error_type,created_at,stopped_at, lifetime_minutes
+      order: id, account_id,session_type, status, stopped,pid,error_type,lifetime_minutes,created_at,stopped_at
       customize:
         created_at:
           filter: "|date:'HH:mm dd/MM/yyyy'"

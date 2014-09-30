@@ -16,7 +16,7 @@ class WebSessionsController < ApplicationController
 
       
 
-        render json: "{\"web_sessions\": #{ result[:query].includes(:account).to_json( :include=>{ :account => { :only => [:id] } } , :methods => [:lifetime_minutes] ) }, \"total_items\": #{result[:count]}}"    
+        render json: "{\"web_sessions\": #{ result[:query].includes(:account).to_json( :include=>{ :account => { :only => [:id] } }  ) }, \"total_items\": #{result[:count]}}"    
 
 
         
@@ -49,11 +49,53 @@ class WebSessionsController < ApplicationController
   
   
   def destroy
-    respond_with WebSession.destroy(params[:id])   
+    respond_with WebSession.destroy(params[:id])
+  end
+  
+  def start
+    
+    session = WebSession.start_session(account_id: params[:account_id], session_type: params[:session_type])
+    
+    render json: {session_id: session.id}
+    
+  end
+  
+  def stop
+    
+    WebSession.find(params[:id]).stop
+    
+    render json: {status: 'ok'}
+    
+  end
+  
+  def stop_registering_facebook
+    
+    session = WebSession.find(params[:id])
+    
+    session.stop
+    
+    if params[:success] == 'true'
+      session.account.update_attribute :facebook_account_exist, true
+    end
+    
+    render json: session.account
+    
+  end
+  
+  def stop_registering_email
+    
+    session = WebSession.find(params[:id])
+    
+    session.stop
+    
+    if params[:success] == 'true'
+      session.account.update_attribute :email_exist, true
+    end
+    
+    render json: session.account
+    
   end
 
-  
-  
   private
   
   def web_session_params
