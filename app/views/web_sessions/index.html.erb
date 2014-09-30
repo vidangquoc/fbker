@@ -69,6 +69,8 @@
         <th sortable-header sorting_handler='sort' sorted_column='created_at' ng-model='params.sorting' >Created At</th>
 
         <th sortable-header sorting_handler='sort' sorted_column='stopped_at' ng-model='params.sorting' >Stopped At</th>
+
+        <th  >Lifetime Minutes</th>
         
         <th>
 
@@ -141,6 +143,12 @@
           {{active_web_session.stopped_at}}
   
         </td>
+  
+        <td>
+    
+          {{active_web_session.lifetime_minutes}}
+  
+        </td>
       
         <td>
           <span ng-show='edited_web_session_id==-1' ><a href="" ng-click='create()'>Create</a> |</span>
@@ -203,6 +211,12 @@
         <td>
   
           {{web_session.stopped_at|date:'HH:mm dd/MM/yyyy'}}
+  
+        </td>
+
+        <td>
+  
+          {{web_session.lifetime_minutes}}
   
         </td>
                           

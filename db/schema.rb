@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20140928065133) do
+ActiveRecord::Schema.define(version: 20140930035315) do
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"
@@ -99,6 +99,7 @@ ActiveRecord::Schema.define(version: 20140928065133) do
     t.integer  "pid"
     t.string   "error_type"
     t.integer  "parent_session_id"
+    t.integer  "lifetime_minutes"
   end
 
 end

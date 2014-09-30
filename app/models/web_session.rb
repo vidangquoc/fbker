@@ -1,7 +1,5 @@
 class WebSession < ActiveRecord::Base
   
-  attr_accessor :lifetime_minutes
-
   scope :status, ->(status){where status: status}
 
   scope :running, ->{where status: 'running'}
