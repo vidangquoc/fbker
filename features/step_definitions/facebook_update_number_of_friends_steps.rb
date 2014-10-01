@@ -10,7 +10,7 @@ def facebook_update_number_of_friends
   
   facebook_to_page :profile
   
-  number_of_friends = find('#fbTimelineHeadline a[href*=friends] span:first-child').text.strip.gsub(/,\./,'').to_i
+  number_of_friends = find('#fbTimelineHeadline a[href*=friends] span:first-child').text.strip.gsub(/[,\.]/,'').to_i
   
   @account.update_attribute :number_of_friends, number_of_friends
   
