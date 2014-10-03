@@ -186,6 +186,17 @@ app.controller "AccountIndexController", ["$scope", "$window", "$http", "storage
       
       $scope.$digest()
   
+  
+  $scope.stop_facebook_clean_outgoing_friend_requests_manually = (account, success) ->
+    
+    jQuery.get '/web_sessions/' + account['facebook_clean_outgoing_friend_requests_manually'] + '/stop_facebook_clean_outgoing_friend_requests_manually?success=' + success
+    
+    .success (response)->
+      
+      account['facebook_clean_outgoing_friend_requests_manually'] = null
+      
+      $scope.$digest()
+  
   $scope.poller = {account_id: 0}
       
 ]

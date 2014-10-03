@@ -28,6 +28,7 @@ Facebooker::Application.routes.draw do
       get :stop
       get :stop_registering_facebook
       get :stop_registering_email
+      get :stop_facebook_clean_outgoing_friend_requests_manually
     end
   end
   

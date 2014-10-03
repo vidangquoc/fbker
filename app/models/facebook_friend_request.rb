@@ -2,15 +2,11 @@ class FacebookFriendRequest < ActiveRecord::Base
   
   belongs_to :account
   
-  REQUEST_MAX_HOURS = 48
-  
   scope :with_facebook_account_id_in, ->(ids){ where(facebook_account_id: ids) }
   
   scope :with_facebook_account_id_not_in, ->(ids){ where(['facebook_account_id NOT IN (?)', ids]) }
   
-  scope :overdue, ->{ where(['created_at <= ?', DateTime.now - REQUEST_MAX_HOURS.hours]) }
-  
-  scope :not_overdue, ->{ where(['created_at > ?', DateTime.now - REQUEST_MAX_HOURS.hours]) }
+  scope :older_than_hours, ->(hours){ where(['created_at <= ?', DateTime.now - hours.hours]) }
   
   scope :not_confirmed, ->{ where ['status <> "confirmed"'] }
   

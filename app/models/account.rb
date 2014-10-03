@@ -29,7 +29,10 @@ class Account < ActiveRecord::Base
     
     self.ok_requests = facebook_friend_requests.ok.count
     
-    self.overdue_requests = facebook_friend_requests.pending.overdue.count
+    self.requests_older_than_6_hours = facebook_friend_requests.pending.older_than_hours(6).count
+    self.requests_older_than_12_hours = facebook_friend_requests.pending.older_than_hours(12).count
+    self.requests_older_than_24_hours = facebook_friend_requests.pending.older_than_hours(24).count
+    self.requests_older_than_48_hours = facebook_friend_requests.pending.older_than_hours(48).count
     
     if number_of_allowable_facebook_friend_requests == 0
       self.reach_max_pending_fb_friend_requests = true

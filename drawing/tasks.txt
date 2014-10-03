@@ -1,5 +1,4 @@
 + Add slight overdue requests ( 6 - 12 - 24 )
-+ move REQUEST_MAX_HOURS to system_configurations
 + reuse sessions for cpu optimization
 + cleanup old data ( messages, sessions, invitation_batches, requests )
 + Limit the number of daily friend requests

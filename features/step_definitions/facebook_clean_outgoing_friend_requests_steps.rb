@@ -12,17 +12,33 @@ def facebook_clean_outgoing_friend_requests(manual=false)
   
   with_internet_access_lock{ click_more_link_on_facebook_pending_request_page_until_it_disappear }
   
-  inject_jquery_on_page if manual
+  if manual
+    
+    inject_jquery_on_page
   
-  inject_wait_button_on_page if manual
+    inject_control_panel_and_wait_for_execution_permission
+    
+  end
   
   pending_request_facebook_account_ids = parse_facebook_outgoing_requests
   
-  mark_overdue_requests(pending_request_facebook_account_ids) if manual
+  canceled_request_facebook_account_ids = []
   
-  wait_for_session_to_stop if manual
+  if manual
+    
+    cleaning_schema = page.all('#cleaning_schema').first['value']
+    
+    canceled_request_facebook_account_ids = get_canceled_request_facebook_account_ids(cleaning_schema) & pending_request_facebook_account_ids
+    
+    mark_canceled_requests(canceled_request_facebook_account_ids)
   
-  update_requests_status(pending_request_facebook_account_ids, manual)
+    wait_for_session_to_stop
+      
+    return if @session.status == 'stop_abnormally'
+    
+  end
+  
+  update_requests_status(pending_request_facebook_account_ids, canceled_request_facebook_account_ids)
   
   @account.update_fb_friend_requests_statistics
   @account.update_facebook_friend_requests_cleaned_at
@@ -66,15 +82,10 @@ def click_more_link_on_facebook_pending_request_page_until_it_disappear
   
 end
 
-def update_requests_status(pending_request_facebook_account_ids, manual)
+def update_requests_status(pending_request_facebook_account_ids, canceled_request_facebook_account_ids)
   
-  if manual
-    @account.facebook_friend_requests.with_facebook_account_id_in(pending_request_facebook_account_ids).overdue.update_all(status: 'canceled')
-    @account.facebook_friend_requests.with_facebook_account_id_in(pending_request_facebook_account_ids).not_overdue.update_all(status: 'pending')
-  else
-    @account.facebook_friend_requests.with_facebook_account_id_in(pending_request_facebook_account_ids).update_all(status: 'pending')
-  end
-  
+  @account.facebook_friend_requests.with_facebook_account_id_in(canceled_request_facebook_account_ids).update_all(status: 'canceled')
+  @account.facebook_friend_requests.with_facebook_account_id_in(pending_request_facebook_account_ids - canceled_request_facebook_account_ids).update_all(status: 'pending')
   @account.facebook_friend_requests.with_facebook_account_id_not_in(pending_request_facebook_account_ids).pending.update_all(status: 'confirmed')
   
   pending_request_facebook_account_ids.each do |facebook_account_id|
@@ -88,11 +99,11 @@ def update_requests_status(pending_request_facebook_account_ids, manual)
  
 end
 
-def mark_overdue_requests(pending_request_facebook_account_ids)
+def mark_canceled_requests(canceled_request_facebook_account_ids)
   
-  overdueRequests = @account.facebook_friend_requests.with_facebook_account_id_in(pending_request_facebook_account_ids).overdue
+  canceled_requests = @account.facebook_friend_requests.with_facebook_account_id_in(canceled_request_facebook_account_ids)
   
-  overdueRequests.each do |request|
+  canceled_requests.each do |request|
 
     page.execute_script <<-SCRIP
     
@@ -100,6 +111,50 @@ def mark_overdue_requests(pending_request_facebook_account_ids)
       
     SCRIP
     
+  end
+  
+end
+
+def inject_control_panel_and_wait_for_execution_permission
+  
+  
+  div_html = File.read(Rails.root.join('features/support/html/manually_clean_outgoing_friend_requests.html')).gsub(/\n/,'')
+    
+  page.execute_script <<-SCRIPT
+    
+    (function($){
+    
+      $('body').append("#{div_html}")
+    
+      $('.clearing_schemas').mouseenter(function(){
+        $('#cleaning_schema').val( $(this).val() )
+      })
+      
+      $('#handleOrderButton').mouseenter(function(){
+        $('#handle_requests_order').show()
+      })
+      
+    })(jQuery)
+  
+  SCRIPT
+  
+  while page.all('#handle_requests_order').length == 0
+    sleep 2
+  end
+  
+end
+
+def get_canceled_request_facebook_account_ids(cleaning_schema)
+  
+  cleaning_schema = 'all' if cleaning_schema.blank?
+  splits = cleaning_schema.split('-')
+  scheme = splits[0].strip.to_sym
+  value  = splits[1].to_i
+  
+  case scheme
+  when :all then @account.facebook_friend_requests.pending.map(&:facebook_account_id)
+  when :rand then @account.facebook_friend_requests.pending.map(&:facebook_account_id).sample(value)
+  when :over then @account.facebook_friend_requests.pending.older_than_hours(value).map(&:facebook_account_id)
   end
   
 end

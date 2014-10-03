@@ -34,7 +34,7 @@
         <th ng-model="params.sorting" sortable-header="" sorted_column="number_of_friends" sorting_handler="sort"><%= number_with_delimiter(Account.total_friends) %> Fs</th>
         <th>ORs</th>
         <th>PRs</th>
-        <th>ODRs</th>  
+        <th>OLRs</th>  
         <th>FR?</th>        
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_exist" sorting_handler="sort">Email</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_account_exist" sorting_handler="sort" style='width:16%'>
@@ -82,7 +82,10 @@
           {{active_account.pending_requests}}
         </td>
         <td>
-          {{active_account.overdue_requests}}
+          {{active_account.requests_older_than_6_hours}} - 
+          {{active_account.requests_older_than_12_hours}} - 
+          {{active_account.requests_older_than_24_hours}} - 
+          {{active_account.requests_older_than_48_hours}}
         </td>
         <td>
           <input error-message="account_errors.facebook_ready_for_polling" ng-model="active_account.facebook_ready_for_polling" type="checkbox"/>
@@ -128,7 +131,10 @@
           {{account.pending_requests}}
         </td>
         <td>
-          {{account.overdue_requests}}
+          {{account.requests_older_than_6_hours}} - 
+          {{account.requests_older_than_12_hours}} - 
+          {{account.requests_older_than_24_hours}} - 
+          {{account.requests_older_than_48_hours}}
         </td>
         <td>
           <input type='checkbox' disabled='disabled' ng-model='account.facebook_ready_for_polling' />
@@ -203,13 +209,21 @@
               
               <a ng-show="! account['facebook_clean_outgoing_friend_requests_manually']" ng-click="start_session(account, 'facebook_clean_outgoing_friend_requests_manually')" class="list-group-item" href="">
                 M Clean Requests
-              </a>              
-              <a ng-show="account['facebook_clean_outgoing_friend_requests_manually']" ng-click="stop_session(account, 'facebook_clean_outgoing_friend_requests_manually')" class="list-group-item" href="">
+              </a>
+              <span ng-show="account['facebook_clean_outgoing_friend_requests_manually']" >
+                M Clean Requests
+                <img src='<%= image_path('loader.gif') %>' /> &nbsp;
+                <a href="" ng-click="stop_facebook_clean_outgoing_friend_requests_manually(account, true)">OK</a>
+                &nbsp;&nbsp;
+                <a href="" ng-click="stop_facebook_clean_outgoing_friend_requests_manually(account, false)">Abort</a>
+              </span>
+              
+              <!--<a ng-show="account['facebook_clean_outgoing_friend_requests_manually']" ng-click="stop_session(account, 'facebook_clean_outgoing_friend_requests_manually')" class="list-group-item" href="">
                 M Clean Requests
                 <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>
-              </a>
+              </a>-->
 
               <a ng-show = "!account['facebook_handle_incomming_friend_requests']" ng-click="start_session(account, 'facebook_handle_incomming_friend_requests')" class="list-group-item" href="">
                 Accept Requests

@@ -95,6 +95,20 @@ class WebSessionsController < ApplicationController
     render json: session.account
     
   end
+  
+  def stop_facebook_clean_outgoing_friend_requests_manually
+    
+    session = WebSession.find(params[:id])
+    
+    if params[:success] == 'false'
+      session.update_attribute :status, 'stop_abnormally'
+    end
+    
+    session.stop
+    
+    render json: {status: 'ok'}
+    
+  end
 
   private
   
