@@ -94,29 +94,27 @@ Spork.prefork do
                         stopped: true,
                         status:'failed',
                         stopped_at: DateTime.now,
-                        error_type: scenario.exception.class.name
-      }) if ! @session.nil?
+                        error_type: scenario.exception.class.name                      
+      })
+      
+      @session.account.update_attribute(:facebook_ready_for_polling, false) if ! scenario.exception.is_a?(Net::ReadTimeout)
       
     else
       
-      if ! @session.nil?
-      
-        while @session.running?
-          sleep 1
-        end
-        
-        @session.update status:'passed', stopped_at: DateTime.now
-        
-        case @session.session_type
-      
-        when /^facebook/
-          facebook_logout if @session.session_type != 'facebook_register'
-        when /^hotmail/
-          #logout_hotmail
-        end if ! @session.nil?
-      
+      while @session.running?
+        sleep 1
       end
-        
+      
+      @session.update status:'passed', stopped_at: DateTime.now
+      
+      case @session.session_type
+    
+      when /^facebook/
+        facebook_logout if @session.session_type != 'facebook_register'
+      when /^hotmail/
+        #logout_hotmail
+      end
+     
     end
       
   end
