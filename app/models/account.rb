@@ -236,6 +236,10 @@ class Account < ActiveRecord::Base
     def total_friends
       sum(:number_of_friends)
     end
+    
+    def total_invitation_warnings
+      sum(:friend_invitation_warnings)
+    end
        
   end
   
