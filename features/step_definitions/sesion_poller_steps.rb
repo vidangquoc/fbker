@@ -13,7 +13,6 @@ Then(/^The program polls for web sessions$/) do
     
     ended_sessions.each do |session|
       session.stop
-      Log.session_poller("Session #{session.id} ended, lifetime: #{session.lifetime_minutes}\n")
     end
     
     if !(1..6).include?  DateTime.now.hour
@@ -37,8 +36,6 @@ Then(/^The program polls for web sessions$/) do
           
           child_sessions.push(session)
           
-          Log.session_poller("Start session #{session.id}\n")
-  
           wait dev: 5, pro: 60
           
           break if ! @session.running?
@@ -57,7 +54,6 @@ Then(/^The program polls for web sessions$/) do
   
   child_sessions.each do |session|
     session.stop
-    Log.session_poller("Session #{session.id} ended early, lifetime: #{session.lifetime_minutes}\n")
   end
 
 end

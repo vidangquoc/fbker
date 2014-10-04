@@ -1,6 +1,6 @@
 + Add total_number_of_warning on account listing page
 + Add number_of_requests, friends_per_100_requests to accounts
-+ Add requests_per_session to system_configurations
++ Add requests_per_session, request_auto_clean_minutes to system_configurations
 + reuse sessions for cpu optimization
 + cleanup old data ( messages, sessions, invitation_batches, requests? )
 + Limit the number of daily friend requests
