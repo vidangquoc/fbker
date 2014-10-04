@@ -33,6 +33,8 @@ class Account < ActiveRecord::Base
     self.requests_older_than_12_hours = facebook_friend_requests.pending.older_than_hours(12).count
     self.requests_older_than_24_hours = facebook_friend_requests.pending.older_than_hours(24).count
     self.requests_older_than_48_hours = facebook_friend_requests.pending.older_than_hours(48).count
+    self.requests_total               = facebook_friend_requests.count
+    self.friends_per_100_requests     = requests_total == 0 ? 0 : (number_of_friends.to_i/requests_total.to_f).round(2)*100
     
     if number_of_allowable_facebook_friend_requests == 0
       self.reach_max_pending_fb_friend_requests = true
