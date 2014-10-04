@@ -14,7 +14,7 @@ class Account < ActiveRecord::Base
   
   def number_of_friend_requests_to_send_each_session
     avaiable_number = number_of_allowable_facebook_friend_requests
-    random_number = rand(8..12)
+    random_number = rand( SystemConfiguration.number_of_fb_friend_requests_per_session )
     if avaiable_number <= random_number
       avaiable_number
     else
@@ -56,7 +56,7 @@ class Account < ActiveRecord::Base
   end
   
   def is_facebook_friend_requests_auto_cleanable
-    facebook_friend_requests_cleaned_at.nil? || facebook_friend_requests_cleaned_at < DateTime.now - 2.hours
+    facebook_friend_requests_cleaned_at.nil? || facebook_friend_requests_cleaned_at < DateTime.now - SystemConfiguration.facebook_friend_requests_min_auto_clean_minutes.minutes
   end
   
   def update_facebook_friend_requests_cleaned_at

@@ -30,6 +30,14 @@ class SystemConfiguration < ActiveRecord::Base
       read(:session_lifetime_minutes, :range, '5..35')
     end
     
+    def number_of_fb_friend_requests_per_session
+      read(:number_of_fb_friend_requests_per_session, :range, '8..12')
+    end
+    
+    def facebook_friend_requests_min_auto_clean_minutes
+      read(:facebook_friend_requests_min_auto_clean_minutes, :integer, 120)
+    end
+    
     private
     
     def write(key, value)

@@ -1,4 +1,3 @@
-+ Add number_of_requests, friends_per_100_requests to accounts
 + Add requests_per_session, request_auto_clean_minutes to system_configurations
 + reuse sessions for cpu optimization
 + cleanup old data ( messages, sessions, invitation_batches, requests? )
