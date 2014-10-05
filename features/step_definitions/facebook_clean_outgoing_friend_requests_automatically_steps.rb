@@ -14,7 +14,7 @@ def facebook_clean_outgoing_friend_requests_automatically
   
   pending_request_facebook_account_ids = parse_facebook_outgoing_requests
   
-  canceled_request_facebook_account_ids = get_canceled_request_facebook_account_ids('over-24') & pending_request_facebook_account_ids
+  canceled_request_facebook_account_ids = @account.overdue_pending_facebook_friend_requests.map(&:facebook_account_id) & pending_request_facebook_account_ids
     
   inject_jquery_on_page
   
@@ -62,6 +62,8 @@ def facebook_click_cancel_request(facebook_account_id)
   page.execute_script <<-SCRIPT
     jQuery('input[data-profileid=#{facebook_account_id}]').get(0).click();
   SCRIPT
+  
+  sleep 0.5 # wait for menu to be shown
   
   find('#friendFlyoutContent .FriendListCancel a', wait: 10).click
   

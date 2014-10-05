@@ -38,6 +38,14 @@ class SystemConfiguration < ActiveRecord::Base
       read(:facebook_friend_requests_min_auto_clean_minutes, :integer, 120)
     end
     
+    def facebook_friend_requests_max_hours
+      read(:facebook_friend_requests_max_hours, :integer, 24)
+    end
+    
+    def min_number_of_overdue_requests_for_auto_clean
+      read(:min_number_of_overdue_requests_for_auto_clean, :integer, 20)
+    end
+    
     private
     
     def write(key, value)

@@ -36,7 +36,7 @@ Then(/^The program polls for web sessions$/) do
           
           child_sessions.push(session)
           
-          wait dev: 5, pro: 60
+          wait dev: 5, pro: rand(10..180)
           
           break if ! @session.running?
   
