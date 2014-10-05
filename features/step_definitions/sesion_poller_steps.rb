@@ -5,50 +5,54 @@ end
 Then(/^The program polls for web sessions$/) do
   
   child_sessions = []
-  
-  SystemConfiguration.max_concurent_sessions.times do
-  
-    session = WebSession.start_session(
-                                        account_id: 0,
-                                        session_type: 'facebook_browse_multi',
-                                        parent_session_id: @session.id
-                                      )
-            
-    child_sessions.push(session)
-  
-  end
-  
+    
   while @session.running?
     
-    idle_sessions = child_sessions.select{|session| session.current_child_lifetime_ended? }
+    ended_sessions = child_sessions.select{|session| session.lifetime_ended? }
+    child_sessions = child_sessions - ended_sessions
+    
+    ended_sessions.each do |session|
+      session.stop
+    end
     
     if !(1..6).include?  DateTime.now.hour
-      
-      if idle_sessions.length > 0
-        
+
+      number_of_running_sessions = WebSession.number_of_running_sessions
+  
+      if number_of_running_sessions < SystemConfiguration.max_concurent_sessions
+          
         accounts = Account.most_idle
                   .select(&:suitable_for_friend_invitation_activities)
-                  .first(idle_sessions.length)
-        
-        idle_sessions.first(accounts.length).zip(accounts).each do |idle_session, account|
+                  .first(SystemConfiguration.max_concurent_sessions - number_of_running_sessions)
+  
+        accounts.each do |account|
+  
+          session = WebSession.start_session(
+                                              account_id: account.id,
+                                              session_type: 'facebook_browse',
+                                              parent_session_id: @session.id,
+                                              lifetime_minutes: rand( SystemConfiguration.session_lifetime_minutes )
+                                            )
           
-          idle_session.replace_account(account)
+          child_sessions.push(session)
           
-          wait dev: 1, pro: 60
+          wait dev: 5, pro: 60
           
+          break if ! @session.running?
+  
         end
-        
+  
       end
-          
+  
     end
     
     break if ! @session.running?
     
-    wait dev: 1, pro: 60
+    wait dev: 5, pro: 60
 
   end
   
-  child_sessions.each do |session|    
+  child_sessions.each do |session|
     session.stop
   end
 
