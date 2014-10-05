@@ -57,10 +57,8 @@ class Account < ActiveRecord::Base
   
   def is_facebook_friend_requests_auto_cleanable
     facebook_friend_requests_cleaned_at.nil? ||
-    (
-      facebook_friend_requests_cleaned_at < DateTime.now - SystemConfiguration.facebook_friend_requests_min_auto_clean_minutes.minutes &&
-      overdue_pending_facebook_friend_requests.count > SystemConfiguration.min_number_of_overdue_requests_for_auto_clean
-    )
+    facebook_friend_requests_cleaned_at <= DateTime.now - SystemConfiguration.facebook_friend_requests_min_auto_clean_minutes.minutes ||
+    overdue_pending_facebook_friend_requests.count > SystemConfiguration.min_number_of_overdue_requests_for_auto_clean
   end
   
   def overdue_pending_facebook_friend_requests
