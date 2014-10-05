@@ -1,4 +1,3 @@
-+ reuse sessions for cpu optimization
 + Posting
 + Limit the number of daily friend requests
 + Add priority to internet access lock

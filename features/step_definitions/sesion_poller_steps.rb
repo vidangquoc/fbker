@@ -38,6 +38,8 @@ Then(/^The program polls for web sessions$/) do
           
           idle_session.replace_account(account)
           
+          wait dev: 1, pro: 60
+          
         end
         
       end
