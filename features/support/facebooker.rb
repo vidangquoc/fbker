@@ -32,6 +32,10 @@ module FacebookerActions
     page.execute_script("window.scrollTo(#{element.native.location.x}, #{element.native.location.y - 200})")
     element.click
   end
+  
+  def scroll_to_element(element, offset_top = 200)
+    page.execute_script("window.scrollTo(#{element.native.location.x}, #{element.native.location.y - offset_top})")
+  end
 
   private
   
