@@ -1,5 +1,8 @@
 class MasterAccount
   def id
-    -1
+    0
+  end
+  def is_master?
+    true
   end
 end

@@ -1,10 +1,12 @@
-class WebSession < ActiveRecord::Base
+class WebSession < ActiveRecord::Base  
   
   scope :status, ->(status){where status: status}
 
   scope :running, ->{where status: 'running'}
   
   belongs_to :account
+  
+  belongs_to :current_child_session, class_name: 'WebSession', foreign_key: :current_child_session_id
 
   def stop
     update_attribute :stopped, true
@@ -16,7 +18,33 @@ class WebSession < ActiveRecord::Base
   
   def lifetime_ended?
     created_at + lifetime_minutes.minutes < DateTime.now
-  end  
+  end
+  
+  def current_child_lifetime_ended?
+    reload.current_child_session.nil? || current_child_session.lifetime_ended?
+  end
+  
+  def stop_current_child(status)
+    if !reload.current_child_session.nil?
+      current_child_session.update_attributes stopped: true, status: status
+    end
+  end
+  
+  def replace_account(account)
+    update_attribute :account, account
+  end
+  
+  def not_current_account?(account)
+    reload.account_id != account.id
+  end
+  
+  def current_account
+    reload.account
+  end
+  
+  def is_ready?
+    reload.ready
+  end
   
   class << self
     

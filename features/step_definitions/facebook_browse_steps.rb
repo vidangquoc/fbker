@@ -12,15 +12,11 @@ def facebook_do_browse_action(actions)
     
     if @session.running?
       
-      Log.facebook_browse("Account ##{@account.id} starts action #{action}")
-    
       if action == :facebook_handle_incomming_friend_requests
         with_element_not_found_handler{ facebook_handle_incomming_friend_requests }
       else
         send action
       end
-      
-      Log.facebook_browse("Account ##{@account.id} ends action #{action}")
       
     end
     

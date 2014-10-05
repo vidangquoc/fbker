@@ -1,6 +1,5 @@
-+ Add requests_per_session, request_auto_clean_minutes to system_configurations
 + reuse sessions for cpu optimization
-+ cleanup old data ( messages, sessions, invitation_batches, requests? )
++ Posting
 + Limit the number of daily friend requests
 + Add priority to internet access lock
-+ Posting
++ cleanup old data ( messages, sessions, invitation_batches, requests? )

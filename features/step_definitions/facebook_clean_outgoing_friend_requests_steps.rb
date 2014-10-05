@@ -89,7 +89,7 @@ def update_requests_status(pending_request_facebook_account_ids, canceled_reques
   @account.facebook_friend_requests.with_facebook_account_id_not_in(pending_request_facebook_account_ids).pending.update_all(status: 'confirmed')
   
   pending_request_facebook_account_ids.each do |facebook_account_id|
-    request = FacebookFriendRequest.find_or_initialize_by facebook_account_id: facebook_account_id
+    request = FacebookFriendRequest.find_or_initialize_by account_id: @account.id, facebook_account_id: facebook_account_id
     if request.new_record?
       request.account_id = @account.id
       request.request_type = 'outgoing'

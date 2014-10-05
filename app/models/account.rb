@@ -148,6 +148,10 @@ class Account < ActiveRecord::Base
   def archive
     ArchiveAccount.create email: email, data: to_json(:except => [:id])
   end
+  
+  def is_master?
+    false
+  end
     
   private
   
@@ -215,9 +219,9 @@ class Account < ActiveRecord::Base
   
         WHERE accounts.facebook_ready_for_polling = '1'
   
-              AND DATE_ADD(stopped_at, INTERVAL #{SystemConfiguration.session_max_idle_minutes} MINUTE ) < '#{DateTime.now.getutc.to_formatted_s(:db)}'
+              #AND DATE_ADD(stopped_at, INTERVAL #{SystemConfiguration.session_max_idle_minutes} MINUTE ) < '#{DateTime.now.getutc.to_formatted_s(:db)}'
   
-              AND accounts.id NOT IN ( SELECT account_id FROM web_sessions WHERE status='running' )
+              AND accounts.id NOT IN ( SELECT account_id FROM web_sessions WHERE status='running' AND account_id IS NOT NULL )
   
         ORDER BY stopped_at
   

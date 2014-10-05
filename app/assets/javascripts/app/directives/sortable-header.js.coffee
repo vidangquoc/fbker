@@ -39,7 +39,7 @@ app.directive 'sortableHeader', ->
         
       else
         
-        elm.addClass 'sorting_asc'
+        elm.addClass 'sorting_desc'
                     
       scope.$apply ->            
         
