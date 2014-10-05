@@ -22,10 +22,6 @@ Then(/^The program polls for web sessions$/) do
     
     idle_sessions = child_sessions.select{|session| session.current_child_lifetime_ended? }
     
-    idle_sessions.each do |session|
-      session.stop_current_child('passed')
-    end      
-    
     if !(1..6).include?  DateTime.now.hour
       
       if idle_sessions.length > 0
@@ -52,8 +48,7 @@ Then(/^The program polls for web sessions$/) do
 
   end
   
-  child_sessions.each do |session|
-    session.stop_current_child('passed')
+  child_sessions.each do |session|    
     session.stop
   end
 

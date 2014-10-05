@@ -23,6 +23,8 @@ Then(/^The program waits for accounts being passed and browse facebook with the 
     wait dev: 1, pro: 60
     
   end
+  
+  @session.stop_current_child('passed')
 
 end
 
