@@ -50,7 +50,7 @@ namespace :db do
 
       hostcmd = host.nil? ? '' : "-h #{host}"
       
-      updating_query = "UPDATE facebook_friend_requests SET name=null, works_at=null WHERE DATE_ADD(created_at, INTERVAL 5 DAY) <= '#{Time.now.utc.strftime("%Y-%m-%d %H:%M:%S")}'"
+      updating_query = "UPDATE facebook_friend_requests SET name=null, works_at=null WHERE name IS NOT NULL AND works_at IS NOT NULL AND DATE_ADD(created_at, INTERVAL 3 DAY) <= '#{Time.now.utc.strftime("%Y-%m-%d %H:%M:%S")}'"
       
       puts updating_query
       
