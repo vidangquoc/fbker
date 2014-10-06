@@ -48,7 +48,7 @@ class Account < ActiveRecord::Base
   end
   
   def is_facebook_account_invitable?(facebook_account_id)
-    existed = FacebookFriendRequest.find_by(facebook_account_id: facebook_account_id, status: ['pending','confirmed', 'accepted'])
+    existed = FacebookFriendRequest.find_by(facebook_account_id: facebook_account_id, status: FacebookFriendRequest::STATUSES.slice(:pending,:confirmed,:accepted).values)
     if existed.nil?
       existed = facebook_friend_requests.find_by(facebook_account_id: facebook_account_id)
     end

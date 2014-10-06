@@ -22,7 +22,7 @@ def facebook_clean_outgoing_friend_requests_automatically
     
     facebook_cancel_outgoing_request(facebook_account_id)
     
-    @account.facebook_friend_requests.find_by(facebook_account_id: facebook_account_id).update_attribute(:status, 'canceled')
+    @account.facebook_friend_requests.find_by(facebook_account_id: facebook_account_id).update_attribute(:status, FacebookFriendRequest::STATUSES[:canceled])
     
     wait dev: 1, pro: 2
     

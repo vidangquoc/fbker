@@ -1,6 +1,7 @@
 <div ng-controller='FacebookFriendRequestIndexController' >
-
-
+<input type='hidden' ng-init='accounts=<%= Account.all.to_json(:only => [:id, :id]) %>' />
+<input type='hidden' ng-init='statuses=<%= FacebookFriendRequest::STATUSES_TEXT.to_json %>' />
+<input type='hidden' ng-init='request_types=<%= FacebookFriendRequest::TYPES_TEXT.to_json %>' />
 
   
   <form class="well form-inline" id='search_form'>
@@ -8,7 +9,13 @@
       
     
       <div class='form-group'>
-        <input type='text' ng-model='search_params.account_id' placeholder='Account' class='form-control' />
+        <select ng-model='search_params.account_id' class='form-control'>
+  <option value='' ng-selected='!params.search.account_id'> -- Account -- </option>
+  <option ng-repeat='account in accounts | orderBy:"id"'
+          value='{{account.id}}'
+          ng-selected='account.id==params.search.account_id' >{{account.id}}
+  </option>
+</select>
       </div>
     
       
@@ -38,7 +45,7 @@
     <thead>
       <tr>
 
-        <th sortable-header sorting_handler='sort' sorted_column='account_id' ng-model='params.sorting' >Account</th>
+        <th  >Account</th>
 
         <th sortable-header sorting_handler='sort' sorted_column='facebook_account_id' ng-model='params.sorting' >Facebook Account</th>
 
@@ -89,13 +96,13 @@
 
         <td>
   
-          {{facebook_friend_request.status}}
+            {{statuses[facebook_friend_request.status]}}
   
         </td>
 
         <td>
   
-          {{facebook_friend_request.request_type}}
+            {{request_types[facebook_friend_request.request_type]}}
   
         </td>
 

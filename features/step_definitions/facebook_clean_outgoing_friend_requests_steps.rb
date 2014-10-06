@@ -84,9 +84,9 @@ end
 
 def update_requests_status(pending_request_facebook_account_ids, canceled_request_facebook_account_ids)
   
-  @account.facebook_friend_requests.with_facebook_account_id_in(canceled_request_facebook_account_ids).update_all(status: 'canceled')
-  @account.facebook_friend_requests.with_facebook_account_id_in(pending_request_facebook_account_ids - canceled_request_facebook_account_ids).update_all(status: 'pending')
-  @account.facebook_friend_requests.with_facebook_account_id_not_in(pending_request_facebook_account_ids).pending.update_all(status: 'confirmed')
+  @account.facebook_friend_requests.with_facebook_account_id_in(canceled_request_facebook_account_ids).update_all(status: FacebookFriendRequest::STATUSES[:canceled])
+  @account.facebook_friend_requests.with_facebook_account_id_in(pending_request_facebook_account_ids - canceled_request_facebook_account_ids).update_all(status: FacebookFriendRequest::STATUSES[:pending])
+  @account.facebook_friend_requests.with_facebook_account_id_not_in(pending_request_facebook_account_ids).pending.update_all(status: FacebookFriendRequest::STATUSES[:confirmed])
   
   pending_request_facebook_account_ids.each do |facebook_account_id|
     request = FacebookFriendRequest.find_or_initialize_by account_id: @account.id, facebook_account_id: facebook_account_id

@@ -71,6 +71,12 @@ facebook_friend_request:
       customize:
         created_at:
           filter: "|date:'HH:mm dd/MM/yyyy'"
+        status:
+          value_type: group
+          value_group_expression: FacebookFriendRequest::STATUSES_TEXT
+        request_type:
+          value_type: group
+          value_group_expression: FacebookFriendRequest::TYPES_TEXT  
       
     
     search:

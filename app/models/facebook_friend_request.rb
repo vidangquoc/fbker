@@ -1,5 +1,31 @@
 class FacebookFriendRequest < ActiveRecord::Base
   
+  STATUSES = {
+    pending:    0,
+    confirmed:  1,
+    canceled:   2,
+    accepted:   3,
+    rejected:   4
+  }
+  
+  STATUSES_TEXT = {
+    0 => 'pending',
+    1 => 'confirmed',
+    2 => 'canceled',
+    3 => 'accepted',
+    4 => 'rejected'
+  }
+  
+  TYPES = {
+    outgoing: 0,
+    incomming: 1
+  }
+  
+  TYPES_TEXT = {
+    0 => 'outgoing',
+    1 => 'incomming'
+  }
+  
   belongs_to :account
   
   scope :with_facebook_account_id_in, ->(ids){ where(facebook_account_id: ids) }
@@ -8,11 +34,11 @@ class FacebookFriendRequest < ActiveRecord::Base
   
   scope :older_than_hours, ->(hours){ where(['created_at <= ?', DateTime.now - hours.hours]) }
   
-  scope :not_confirmed, ->{ where ['status <> "confirmed"'] }
+  scope :not_confirmed, ->{ where ["status <> #{STATUSES[:confirmed]}"] }
   
-  scope :pending, ->{ where ['status = "pending"'] }
+  scope :pending, ->{ where ["status = #{STATUSES[:pending]}"] }
   
-  scope :ok, ->{where status: ['confirmed', 'accepted']}
+  scope :ok, ->{where status: [ STATUSES[:confirmed], STATUSES[:accepted] ]}
 
   def <=>(other)
     self.number_of_mutual_friends <=> other.number_of_mutual_friends

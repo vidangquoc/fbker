@@ -48,9 +48,15 @@ namespace :db do
       filename = "#{basename}_#{fetch(:stage)}_#{database}_#{Time.now.strftime '%Y-%m-%d_%H:%M:%S'}.sql.bz2"
       debug "We will backup to file: #{backup_path}/#{filename}"
 
-      hostcmd = host.nil? ? '' : "-h #{host}" 
+      hostcmd = host.nil? ? '' : "-h #{host}"
       
-      execute :mysqldump, "-u #{username} --password='#{password}' --databases #{database} #{hostcmd} | bzip2 -9 > #{backup_path}/#{filename}"
+      updating_query = "UPDATE facebook_friend_requests SET name=null, works_at=null WHERE DATE_ADD(created_at, INTERVAL 5 DAY) <= '#{Time.now.utc.strftime("%Y-%m-%d %H:%M:%S")}'"
+      
+      puts updating_query
+      
+      execute :mysql, %Q{-u #{username} --password='#{password}' #{hostcmd} #{database} -e "#{updating_query}"}
+      
+      execute :mysqldump, "-u #{username} --password='#{password}' #{hostcmd} #{database} accounts facebook_friend_requests schema_migrations | bzip2 -9 > #{backup_path}/#{filename}"
       
       bk_git_path = '/home/vidaica/personal/projects/things/bks'
       execute <<-BASHSCRIPT
