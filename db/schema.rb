@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20141006101321) do
+ActiveRecord::Schema.define(version: 20141006092331) do
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"
@@ -21,7 +21,6 @@ ActiveRecord::Schema.define(version: 20141006101321) do
     t.integer  "zipcode"
     t.date     "birthday"
     t.string   "gender"
-    t.string   "country_code"
     t.string   "alternate_email"
     t.boolean  "email_exist",                          default: false
     t.boolean  "facebook_account_exist",               default: false
@@ -55,7 +54,7 @@ ActiveRecord::Schema.define(version: 20141006101321) do
   end
 
   create_table "facebook_friend_requests", force: true do |t|
-    t.integer  "account_id",               limit: 2
+    t.integer  "account_id"
     t.string   "facebook_account_id"
     t.integer  "status",                   limit: 1, default: 0
     t.integer  "request_type",             limit: 1
