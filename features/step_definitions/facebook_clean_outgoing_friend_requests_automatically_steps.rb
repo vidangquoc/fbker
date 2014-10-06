@@ -50,6 +50,8 @@ def facebook_cancel_outgoing_request(facebook_account_id)
     retry
   
   end
+
+  sleep 1 # wait for popup to be shown
   
   find('button.layerConfirm').click
   
