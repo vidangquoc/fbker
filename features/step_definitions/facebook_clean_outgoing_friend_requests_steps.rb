@@ -76,7 +76,7 @@ def click_more_link_on_facebook_pending_request_page_until_it_disappear
      
     scroll_to_and_click find(link_css)
     
-    wait dev: 2, pro: 10
+    wait dev: 2, pro: 4
   
   end
   
