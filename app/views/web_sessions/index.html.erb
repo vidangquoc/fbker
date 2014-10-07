@@ -37,6 +37,16 @@
         <input type='text' ng-model='search_params.stopped' placeholder='Stopped' class='form-control' />
       </div>
     
+      
+    
+      <div class='form-group'>
+        <select ng-model='search_params.error_handled' class='form-control'>
+  <option value='' ng-selected='!params.search.error_handled'> -- Error Handled -- </option>
+  <option value='0' ng-selected='params.search.error_handled=="0"' >False</option>
+  <option value='1' ng-selected='params.search.error_handled==1' >True</option>
+</select>
+      </div>
+    
   
     <fbutton class="btn btn-primary" ready-text='Search' busy-text='Loading...' ng-model='busy' ng-click='search()'></fbutton>
 
@@ -71,6 +81,8 @@
         <th sortable-header sorting_handler='sort' sorted_column='created_at' ng-model='params.sorting' >Created At</th>
 
         <th sortable-header sorting_handler='sort' sorted_column='stopped_at' ng-model='params.sorting' >Stopped At</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='error_handled' ng-model='params.sorting' >Error Handled</th>
         
         <th>
 
@@ -149,6 +161,12 @@
           {{active_web_session.stopped_at}}
   
         </td>
+  
+        <td>
+        
+          <input type='checkbox' ng-model='active_web_session.error_handled'  ng-checked='active_web_session.error_handled' />
+    
+        </td>
       
         <td>
           <span ng-show='edited_web_session_id==-1' ><a href="" ng-click='create()'>Create</a> |</span>
@@ -217,6 +235,12 @@
         <td>
   
           {{web_session.stopped_at|date:'HH:mm dd/MM/yyyy'}}
+  
+        </td>
+
+        <td>
+  
+          <input type='checkbox' disabled='disabled' ng-checked='web_session.error_handled'/>
   
         </td>
                           

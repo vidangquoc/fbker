@@ -46,6 +46,10 @@ class WebSession < ActiveRecord::Base
     reload.ready
   end
   
+  def is_error_handled?
+    reload.error_handled?
+  end
+  
   class << self
     
     def start_session(options)

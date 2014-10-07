@@ -113,7 +113,7 @@ class WebSessionsController < ApplicationController
   private
   
   def web_session_params
-    params.require(:web_session).permit(:status,:stopped)
+    params.require(:web_session).permit(:status,:stopped, :error_handled)
   end
     
 end

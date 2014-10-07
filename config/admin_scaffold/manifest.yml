@@ -88,20 +88,25 @@ web_session:
 
   list:
     columns:
-      order: id, account_id,session_type, status, stopped,pid,error_type,lifetime_minutes,created_at,stopped_at
+      order: id, account_id,session_type, status, stopped,pid,error_type,lifetime_minutes,created_at,stopped_at, error_handled
       customize:
         created_at:
           filter: "|date:'HH:mm dd/MM/yyyy'"
         stopped_at:
           filter: "|date:'HH:mm dd/MM/yyyy'"
+        error_handled:
+          value_type: boolean
       
     search:
       columns:
-        order: account_id, session_type, status, stopped
+        order: account_id, session_type, status, stopped, error_handled
+        customize:
+          error_handled:
+            field_type: boolean
         
     form:
       columns:
-        active: status, stopped
+        active: status, stopped, error_handled
         
         
 system_configuration:
