@@ -22,6 +22,8 @@ def facebook_clean_outgoing_friend_requests(manual=false)
   
   pending_request_facebook_account_ids = parse_facebook_outgoing_requests
   
+  puts pending_request_facebook_account_ids.inspect
+  
   canceled_request_facebook_account_ids = []
   
   if manual
@@ -31,6 +33,18 @@ def facebook_clean_outgoing_friend_requests(manual=false)
     canceled_request_facebook_account_ids = get_canceled_request_facebook_account_ids(cleaning_schema) & pending_request_facebook_account_ids
     
     mark_canceled_requests(canceled_request_facebook_account_ids)
+    
+    puts canceled_request_facebook_account_ids.inspect
+    
+    canceled_request_facebook_account_ids.each do |facebook_account_id|
+    
+      facebook_cancel_outgoing_request(facebook_account_id)
+      
+      @account.facebook_friend_requests.find_by(facebook_account_id: facebook_account_id).update_attribute(:status, FacebookFriendRequest::STATUSES[:canceled])
+      
+      wait dev: 1, pro: 2
+      
+    end
   
     wait_for_session_to_stop
       
@@ -55,7 +69,7 @@ def parse_facebook_outgoing_requests
 
   requests_container.css('.ruUserBox').each do |div|
 
-    facebook_account_id  = div.css('.FriendRequestOutgoing input[type=button]').first['data-profileid'].strip rescue ''
+    facebook_account_id  = div.css('button.FriendRequestOutgoing').first['data-profileid'].strip rescue ''
 
     facebook_account_ids << facebook_account_id if facebook_account_id != ''
 

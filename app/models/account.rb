@@ -126,6 +126,7 @@ class Account < ActiveRecord::Base
       new_request = FacebookFriendRequest.new
       new_request.attributes = attributes
       new_request.account_id = target_account_id
+      new_request.created_at = request.created_at
       friend_requests.push(new_request)
       
     end
