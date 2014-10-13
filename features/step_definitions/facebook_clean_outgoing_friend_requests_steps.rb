@@ -73,10 +73,10 @@ def click_more_link_on_facebook_pending_request_page_until_it_disappear
   find(link_css)
      
   while page.all(link_css).length > 0 || page.all(loader_css).length > 0
-     
-    scroll_to_and_click find(link_css)
     
-    wait dev: 2, pro: 4
+    scroll_to_and_click find(link_css) if page.all(link_css).length > 0
+    
+    wait dev: 2, pro: 3..6
   
   end
   
