@@ -261,6 +261,16 @@
                   <img src='<%= image_path('loader.gif') %>' />
                 </span>
               </a>
+              
+              <a ng-show = "!account['facebook_add_internal_friends']" ng-click="start_session(account, 'facebook_add_internal_friends')" class="list-group-item" href="">
+                Add I Friends
+              </a>
+              <a ng-show="account['facebook_add_internal_friends']" ng-click="stop_session(account, 'facebook_add_internal_friends')" class="list-group-item" href="">
+                Add I Friends
+                <span class='badge'>
+                  <img src='<%= image_path('loader.gif') %>' />
+                </span>
+              </a>
                 
               <a ng-show = "!account['facebook_like_stories']" ng-click="start_session(account, 'facebook_like_stories')" class="list-group-item" href="">
                 Like Stories

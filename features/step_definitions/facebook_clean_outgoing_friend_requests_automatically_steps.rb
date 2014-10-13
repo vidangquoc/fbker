@@ -65,7 +65,7 @@ def facebook_click_cancel_request(facebook_account_id)
     jQuery('input[data-profileid=#{facebook_account_id}]').get(0).click();
   SCRIPT
   
-  sleep 0.5 # wait for menu to be shown
+  sleep 1 # wait for menu to be shown
   
   find('#friendFlyoutContent .FriendListCancel a', wait: 10).click
   
