@@ -14,19 +14,23 @@ def facebook_clean_outgoing_friend_requests_automatically
   
   pending_request_facebook_account_ids = parse_facebook_outgoing_requests
   
-  puts pending_request_facebook_account_ids.inspect
+  canceled_request_facebook_account_ids = pending_request_facebook_account_ids.sample rand(SystemConfiguration.number_of_requests_for_auto_clean)
   
-  canceled_request_facebook_account_ids = @account.overdue_pending_facebook_friend_requests.map(&:facebook_account_id) & pending_request_facebook_account_ids
-  
-  puts canceled_request_facebook_account_ids.inspect
-    
   inject_jquery_on_page
   
   canceled_request_facebook_account_ids.each do |facebook_account_id|
     
     facebook_cancel_outgoing_request(facebook_account_id)
     
-    @account.facebook_friend_requests.find_by(facebook_account_id: facebook_account_id).update_attribute(:status, FacebookFriendRequest::STATUSES[:canceled])
+    request = @account.facebook_friend_requests.find_or_initialize_by(facebook_account_id: facebook_account_id)
+    
+    if request.new_record?
+      request.request_type = FacebookFriendRequest::TYPES[:outgoing]
+      request.status =  FacebookFriendRequest::STATUSES[:canceled]
+      request.save
+    else
+      request.update_attribute :status, FacebookFriendRequest::STATUSES[:canceled]
+    end
     
     wait dev: 1, pro: 2
     
@@ -55,7 +59,7 @@ def facebook_cancel_outgoing_request(facebook_account_id)
   
   end
 
-  sleep 1 # wait for popup to be shown
+  wait dev: 1, pro: 1..3 # wait for popup to be shown
   
   find('button.layerConfirm').click
   
@@ -63,15 +67,13 @@ end
 
 def facebook_click_cancel_request(facebook_account_id)
   
-  scroll_to_element find("input[data-profileid='#{facebook_account_id}']"), 300
+  scroll_to_element find("button[data-profileid='#{facebook_account_id}']"), 300
   
   page.execute_script <<-SCRIPT
-    jQuery('input[data-profileid=#{facebook_account_id}]').get(0).click();
+    jQuery('button[data-profileid=#{facebook_account_id}]').get(0).click();
   SCRIPT
   
-  #jQuery('button[data-profileid=#{facebook_account_id}]').get(0).click()
-  
-  sleep 1 # wait for menu to be shown
+  wait dev: 1, pro: 1..3 # wait for menu to be shown
   
   find('#friendFlyoutContent .FriendListCancel a', wait: 10).click
   

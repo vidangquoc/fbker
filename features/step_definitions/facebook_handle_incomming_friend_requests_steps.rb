@@ -42,7 +42,7 @@ def facebook_handle_incomming_friend_requests(manually=false)
       end
 
       request.account_id = @account.id
-      request.request_type = 'incomming'
+      request.request_type = FacebookFriendRequest::TYPES[:incomming]
       request.status = request.has_a_good_vietnamese_name? ? FacebookFriendRequest::STATUSES[:accepted] : FacebookFriendRequest::STATUSES[:rejected]
       request.save
 

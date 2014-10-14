@@ -23,7 +23,7 @@ class SystemConfiguration < ActiveRecord::Base
     end
     
     def max_pending_fb_friend_requests
-      read(:max_pending_fb_friend_requests, :integer, 80)
+      read(:max_pending_fb_friend_requests, :range, '60..80')
     end
     
     def session_lifetime_minutes
@@ -38,13 +38,17 @@ class SystemConfiguration < ActiveRecord::Base
       read(:facebook_friend_requests_min_auto_clean_minutes, :integer, 120)
     end
     
-    def facebook_friend_requests_max_hours
-      read(:facebook_friend_requests_max_hours, :integer, 24)
+    def number_of_requests_for_auto_clean
+      read(:number_of_requests_for_auto_clean, :range, '30..40')
     end
     
-    def min_number_of_overdue_requests_for_auto_clean
-      read(:min_number_of_overdue_requests_for_auto_clean, :integer, 20)
-    end
+    #def facebook_friend_requests_max_hours
+    #  read(:facebook_friend_requests_max_hours, :integer, 24)
+    #end
+    
+    #def min_number_of_overdue_requests_for_auto_clean
+    #  read(:min_number_of_overdue_requests_for_auto_clean, :integer, 20)
+    #end
     
     private
     

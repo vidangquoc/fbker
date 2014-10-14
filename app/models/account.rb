@@ -8,9 +8,6 @@ class Account < ActiveRecord::Base
   
   has_many :invitation_batches, dependent: :nullify
   
-  def number_of_allowable_facebook_friend_requests
-    SystemConfiguration.max_pending_fb_friend_requests - facebook_friend_requests.pending.count
-  end
   
   def number_of_friend_requests_to_send_each_session
     avaiable_number = number_of_allowable_facebook_friend_requests
@@ -33,16 +30,9 @@ class Account < ActiveRecord::Base
     self.requests_older_than_12_hours = facebook_friend_requests.pending.older_than_hours(12).count
     self.requests_older_than_24_hours = facebook_friend_requests.pending.older_than_hours(24).count
     self.requests_older_than_48_hours = facebook_friend_requests.pending.older_than_hours(48).count
-    self.requests_total               = facebook_friend_requests.where(request_type: 'outgoing').count
+    self.requests_total               = facebook_friend_requests.where(request_type: FacebookFriendRequest::TYPES[:outgoing]).count
     self.friends_per_100_requests     = requests_total == 0 ? 0 : (number_of_friends.to_i/requests_total.to_f).round(2)*100
-    
-    if number_of_allowable_facebook_friend_requests == 0
-      self.reach_max_pending_fb_friend_requests = true
-      #TODO: send notification email
-    else
-      self.reach_max_pending_fb_friend_requests = false
-    end
-    
+        
     save
     
   end
@@ -57,13 +47,13 @@ class Account < ActiveRecord::Base
   
   def is_facebook_friend_requests_auto_cleanable
     facebook_friend_requests_cleaned_at.nil? ||
-    facebook_friend_requests_cleaned_at <= DateTime.now - SystemConfiguration.facebook_friend_requests_min_auto_clean_minutes.minutes ||
-    overdue_pending_facebook_friend_requests.count > SystemConfiguration.min_number_of_overdue_requests_for_auto_clean
+    facebook_friend_requests_cleaned_at <= DateTime.now - SystemConfiguration.facebook_friend_requests_min_auto_clean_minutes.minutes #||
+    #overdue_pending_facebook_friend_requests.count > SystemConfiguration.min_number_of_overdue_requests_for_auto_clean
   end
   
-  def overdue_pending_facebook_friend_requests
-    facebook_friend_requests.pending.older_than_hours(SystemConfiguration.facebook_friend_requests_max_hours)
-  end
+  #def overdue_pending_facebook_friend_requests
+  #  facebook_friend_requests.pending.older_than_hours(SystemConfiguration.facebook_friend_requests_max_hours)
+  #end
   
   def update_facebook_friend_requests_cleaned_at
     update_attribute :facebook_friend_requests_cleaned_at, DateTime.now
@@ -162,8 +152,12 @@ class Account < ActiveRecord::Base
     
   private
   
+  def number_of_allowable_facebook_friend_requests
+    rand(SystemConfiguration.max_pending_fb_friend_requests) - facebook_friend_requests.pending.count
+  end  
+  
   def reach_max_pending_requests
-    SystemConfiguration.max_pending_fb_friend_requests  <= facebook_friend_requests.pending.count
+    SystemConfiguration.max_pending_fb_friend_requests.max  <= facebook_friend_requests.pending.count
   end
   
   def random_a_password

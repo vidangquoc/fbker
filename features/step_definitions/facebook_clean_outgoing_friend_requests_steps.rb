@@ -22,8 +22,6 @@ def facebook_clean_outgoing_friend_requests(manual=false)
   
   pending_request_facebook_account_ids = parse_facebook_outgoing_requests
   
-  puts pending_request_facebook_account_ids.inspect
-  
   canceled_request_facebook_account_ids = []
   
   if manual
@@ -33,8 +31,6 @@ def facebook_clean_outgoing_friend_requests(manual=false)
     canceled_request_facebook_account_ids = get_canceled_request_facebook_account_ids(cleaning_schema) & pending_request_facebook_account_ids
     
     mark_canceled_requests(canceled_request_facebook_account_ids)
-    
-    puts canceled_request_facebook_account_ids.inspect
     
     canceled_request_facebook_account_ids.each do |facebook_account_id|
     
@@ -102,15 +98,15 @@ def update_requests_status(pending_request_facebook_account_ids, canceled_reques
   @account.facebook_friend_requests.with_facebook_account_id_in(pending_request_facebook_account_ids - canceled_request_facebook_account_ids).update_all(status: FacebookFriendRequest::STATUSES[:pending])
   @account.facebook_friend_requests.with_facebook_account_id_not_in(pending_request_facebook_account_ids).pending.update_all(status: FacebookFriendRequest::STATUSES[:confirmed])
   
-  pending_request_facebook_account_ids.each do |facebook_account_id|
+  (pending_request_facebook_account_ids - canceled_request_facebook_account_ids).each do |facebook_account_id|
     request = FacebookFriendRequest.find_or_initialize_by account_id: @account.id, facebook_account_id: facebook_account_id
     if request.new_record?
       request.account_id = @account.id
-      request.request_type = 'outgoing'
+      request.request_type = FacebookFriendRequest::TYPES[:outgoing]
       request.save
     end
   end
- 
+    
 end
 
 def mark_canceled_requests(canceled_request_facebook_account_ids)
@@ -121,7 +117,7 @@ def mark_canceled_requests(canceled_request_facebook_account_ids)
 
     page.execute_script <<-SCRIP
     
-      jQuery("input[data-profileid='#{request.facebook_account_id}']").closest("label").css({border: 'solid red 1px'})
+      jQuery("button[data-profileid='#{request.facebook_account_id}']").css({border: 'solid red 1px'})
       
     SCRIP
     

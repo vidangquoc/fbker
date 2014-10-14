@@ -204,10 +204,10 @@
                 </span>
               </a>
               
-              <a ng-show="! account['facebook_clean_outgoing_friend_requests']" ng-click="start_session(account, 'facebook_clean_outgoing_friend_requests')" class="list-group-item" href="">
+              <a ng-show="! account['facebook_clean_outgoing_friend_requests_automatically']" ng-click="start_session(account, 'facebook_clean_outgoing_friend_requests_automatically')" class="list-group-item" href="">
                 Clean Requests
               </a>              
-              <a ng-show="account['facebook_clean_outgoing_friend_requests']" ng-click="stop_session(account, 'facebook_clean_outgoing_friend_requests')" class="list-group-item" href="">
+              <a ng-show="account['facebook_clean_outgoing_friend_requests_automatically']" ng-click="stop_session(account, 'facebook_clean_outgoing_friend_requests_automatically')" class="list-group-item" href="">
                 Clean Requests
                 <span class='badge'>
                   <img src='<%= image_path('loader.gif') %>' />

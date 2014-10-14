@@ -65,7 +65,7 @@ def invite_facebook_people(requests, max_number_of_people_to_invite)
 
       click_add_friend(request.facebook_account_id)
       
-      request.attributes = {account_id: @account.id, request_type: 'outgoing'}
+      request.attributes = {account_id: @account.id, request_type: FacebookFriendRequest::TYPES[:outgoing]}
       
       request.save
 
