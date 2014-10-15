@@ -241,7 +241,7 @@ class Account < ActiveRecord::Base
     end
     
     def total_friends
-      sum(:number_of_friends)
+      where(facebook_ready_for_polling:true).sum(:number_of_friends)
     end
     
     def total_invitation_warnings
