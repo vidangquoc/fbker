@@ -80,7 +80,7 @@ def click_more_link_on_facebook_pending_request_page_until_it_disappear
   link_css    = "div[id^=outgoing_reqs_pager] a.uiMorePagerPrimary"
   loader_css  = "div[id^=outgoing_reqs_pager] span.uiMorePagerLoader"
   
-  find(link_css)
+  find(link_css, wait: 30) rescue nil
      
   while page.all(link_css).length > 0 || page.all(loader_css).length > 0
     
