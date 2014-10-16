@@ -226,7 +226,7 @@ class Account < ActiveRecord::Base
   
         ORDER BY stopped_at
   
-        {number_of_accounts == -1 ? '' : "LIMIT #{number_of_accounts}"}
+        #{number_of_accounts == -1 ? '' : "LIMIT #{number_of_accounts}"}
   
       SQL
         
