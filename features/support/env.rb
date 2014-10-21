@@ -61,6 +61,8 @@ Spork.prefork do
     Capybara::Selenium::Driver.new(app, browser: :firefox, http_client: client, profile: profile)
   end
   
+  #ShowMeTheCookies.register_adapter(:chrome, ShowMeTheCookies::Selenium)
+  
   ActionController::Base.allow_rescue = false
   #Cucumber::Rails::Database.javascript_strategy = :truncation
   
@@ -73,6 +75,8 @@ Spork.prefork do
     #if driver == :poltergeist
     #  page.driver.headers = { "USER_AGENT" => "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Ubuntu Chromium/37.0.2062.94 Chrome/37.0.2062.94 Safari/537.36" }
     #end
+    
+    page.driver.browser.manage.window.maximize if page.driver.browser.respond_to? :manage
     
     if ! ENV['SESSION_ID'].nil?
       @session = WebSession.find(ENV['SESSION_ID'])
