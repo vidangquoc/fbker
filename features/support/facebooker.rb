@@ -236,6 +236,7 @@ module FacebookerGroupActions
     
 end
 
+#World(ShowMeTheCookies)
 World(FacebookerActions)
 World(FacebookerHelpers)
 World(FacebookerFunctions)

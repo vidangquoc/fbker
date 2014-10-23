@@ -1,0 +1,7 @@
++ Add other type of auto clean requests, only delete requests if number of old request reach a threshold
++ Limit the number of daily friend requests
++ Limit the numher of login times for each accounts
++ Add max sessions per day
++ Posting
++ Add priority to internet access lock
++ cleanup old data ( messages, sessions, invitation_batches, requests? )
