@@ -76,6 +76,7 @@ class WebSessionsController < ApplicationController
     
     if params[:success] == 'true'
       session.account.update_attribute :facebook_account_exist, true
+      session.account.update_attribute :facebook_registered_at, DateTime.now
     end
     
     render json: session.account

@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20141006234910) do
+ActiveRecord::Schema.define(version: 20141023105129) do
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"
@@ -44,6 +44,7 @@ ActiveRecord::Schema.define(version: 20141006234910) do
     t.integer  "requests_older_than_24_hours",         default: 0
     t.integer  "requests_total",                       default: 0
     t.integer  "friends_per_100_requests",             default: 0
+    t.datetime "facebook_registered_at"
   end
 
   create_table "archive_accounts", force: true do |t|

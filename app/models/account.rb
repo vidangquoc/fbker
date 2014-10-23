@@ -152,7 +152,9 @@ class Account < ActiveRecord::Base
   
   def new_friends_per_day
     
-    days = (Date.today - created_at.to_date).to_i
+    time_point = facebook_registered_at.nil? ? created_at : facebook_registered_at
+    
+    days = (Date.today - time_point.to_date).to_i
     
     if days == 0
       number_of_friends
