@@ -32,7 +32,7 @@
         <th ng-model="params.sorting" sortable-header="" sorted_column="friend_suggestion_dialogs" sorting_handler="sort">FSDs</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="friend_invitation_warnings" sorting_handler="sort"><%= number_with_delimiter(Account.total_invitation_warnings) %> Ws</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="number_of_friends" sorting_handler="sort"><%= number_with_delimiter(Account.total_friends) %> Fs</th>
-        <th>ORs</th>
+        <th>FsPD</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="friends_per_100_requests" sorting_handler="sort" >F100Rs</th>
         <th>PRs</th>
         <th>OLRs</th>  
@@ -77,7 +77,7 @@
           <input error-message="account_errors.number_of_friends" ng-model="active_account.number_of_friends" />
         </td>
         <td>
-          {{active_account.ok_requests}}
+          {{active_account.new_friends_per_day}}
         </td>
         <td>
           {{active_account.friends_per_100_requests}}
@@ -129,7 +129,7 @@
           {{account.number_of_friends}}
         </td>
         <td>
-          {{account.ok_requests}}
+          {{account.new_friends_per_day}}
         </td>
         <td>
           {{account.friends_per_100_requests}}

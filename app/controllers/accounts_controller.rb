@@ -14,7 +14,7 @@ class AccountsController < ApplicationController
         
         result = search(Account, params)        
 
-        render json: "{\"accounts\": #{result[:query].to_json()}, \"total_items\": #{result[:count]} }"
+        render json: "{\"accounts\": #{result[:query].to_json(methods: [:new_friends_per_day])}, \"total_items\": #{result[:count]} }"
         
       end
       

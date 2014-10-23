@@ -149,6 +149,18 @@ class Account < ActiveRecord::Base
   def is_master?
     false
   end
+  
+  def new_friends_per_day
+    
+    days = (Date.today - created_at.to_date).to_i
+    
+    if days == 0
+      number_of_friends
+    else
+      (number_of_friends/days).to_i
+    end
+    
+  end
     
   private
   
