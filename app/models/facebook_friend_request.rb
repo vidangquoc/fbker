@@ -30,7 +30,7 @@ class FacebookFriendRequest < ActiveRecord::Base
   
   scope :with_facebook_account_id_in, ->(ids){ where(facebook_account_id: ids) }
   
-  scope :with_facebook_account_id_not_in, ->(ids){ where(['facebook_account_id NOT IN (?)', ids]) }
+  scope :with_facebook_account_id_not_in, ->(ids){ where(['facebook_account_id NOT IN (?)', ids]) if ids.any? }
   
   scope :older_than_hours, ->(hours){ where(['created_at <= ?', DateTime.now - hours.hours]) }
   
