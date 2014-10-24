@@ -1,4 +1,4 @@
-+ Add friend per day
++ Store facebook sessions
 + Limit the number of daily friend requests
 + Limit the number of login times for each accounts
 + Add other type of auto clean requests, only delete requests if number of old request reach a threshold
