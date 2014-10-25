@@ -207,16 +207,37 @@ module FacebookerGroupActions
     
     with_internet_access_lock do
     
-      visit 'https://facebook.com'
-    
-      fillin 'email', @account.email
-      fillin 'pass', @account.facebook_password
+      visit 'https://facebook.com' if ! is_on_facebook?
       
-      within('#loginbutton') do
-        find('input[type=submit]').click
+      if !@account.get_facebook_cookies.empty?
+     
+        expire_cookies
+        
+        @account.get_facebook_cookies.each do |cookie|
+          create_cookie cookie['name'], cookie['value'], cookie.except('name', 'value')
+        end
+        
+        visit 'https://facebook.com'
+        
       end
       
-      page.has_selector?('ul[role=navigation]') # wait for home page to be loaded
+      page_loaded?
+      
+      if is_on_facebook_login?
+      
+        fillin 'email', @account.email
+        fillin 'pass', @account.facebook_password
+        check 'persist_box'
+        
+        within('#loginbutton') do
+          find('input[type=submit]').click
+        end
+    
+      end
+                  
+      page_loaded?
+      
+      @account.set_facebook_cookies(get_me_the_cookies)
       
     end
     
@@ -232,11 +253,13 @@ module FacebookerGroupActions
       end
     end
     
+    is_facebook_login_loaded # wait for logging out to be completed
+    
   end  
     
 end
 
-#World(ShowMeTheCookies)
+World(ShowMeTheCookies)
 World(FacebookerActions)
 World(FacebookerHelpers)
 World(FacebookerFunctions)

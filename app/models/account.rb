@@ -163,6 +163,30 @@ class Account < ActiveRecord::Base
     end
     
   end
+  
+  def set_facebook_cookies(cookies)
+    
+    cookies = cookies.select{|cookie| cookie[:domain] =~ /facebook\.com$/ && !cookie[:expires].nil? }
+    
+    cookies.each do |cookie|
+      cookie[:expires] = cookie[:expires].strftime('%Y-%m-%d %H:%M:%S %z')
+    end
+    
+    update_attribute :facebook_cookies, ActiveSupport::JSON.encode(cookies)
+    
+  end
+  
+  def get_facebook_cookies
+    
+    return [] if facebook_cookies.nil?
+    
+    cookies = ActiveSupport::JSON.decode(facebook_cookies).map{ |cookie| cookie.symbolize_keys }
+    
+    cookies.each do |cookie|
+      cookie[:expires] = DateTime.strptime(cookie[:expires], '%Y-%m-%d %H:%M:%S %z')
+    end
+    
+  end
     
   private
   

@@ -59,7 +59,7 @@ gem 'cucumber', '1.2.5'
 gem 'cucumber-rails', :require => false
 gem 'capybara'
 gem 'selenium-webdriver', '~> 2.43.0'
-#gem "show_me_the_cookies"
+gem "show_me_the_cookies"
 #gem "capybara-webkit" # for runing javasript test without opening a browser
 #gem "poltergeist" # for runing javasript test without opening a browser
 #gem 'launchy'

@@ -90,6 +90,22 @@ module FacebookNavigator
     page.has_selector?('#fbNotificationsFlyout .uiScrollableArea')
   end
   
+  def is_on_facebook?
+    !!(current_url =~ /facebook.com/)
+  end
+  
+  def is_on_facebook_login?
+    page.all('#email').length > 0 && page.all('#pass').length > 0 && page.all('#persist_box').length > 0
+  end
+  
+  def is_facebook_login_loaded?
+    page.has_selector?('#email') && page.has_selector?('#pass')
+  end
+  
+  def page_loaded?
+    page.has_selector?('body') 
+  end
+  
   private
   
   def facebook_is_page?(page_name)

@@ -47,10 +47,10 @@
             Add new
           </a>
           |
-          <a ng-show="! poller['session_poller']" ng-click="start_session(poller, 'session_poller')" href="">
+          <a ng-show="! poller['session_poller_multi']" ng-click="start_session(poller, 'session_poller_multi')" href="">
             Poller
           </a>
-          <a ng-show="poller['session_poller']" ng-click="stop_session(poller, 'session_poller')" href="">
+          <a ng-show="poller['session_poller_multi']" ng-click="stop_session(poller, 'session_poller_multi')" href="">
             <span class='badge'>
               <img src='<%= image_path('loader.gif') %>' />
             </span>
