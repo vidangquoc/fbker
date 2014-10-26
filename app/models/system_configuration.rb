@@ -42,6 +42,10 @@ class SystemConfiguration < ActiveRecord::Base
       read(:number_of_requests_for_auto_clean, :range, '30..40')
     end
     
+    def max_facebook_friend_requests_per_day
+      read(:max_facebook_friend_requests_per_day, :integer, 50)
+    end
+    
     #def facebook_friend_requests_max_hours
     #  read(:facebook_friend_requests_max_hours, :integer, 24)
     #end

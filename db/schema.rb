@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20141024075645) do
+ActiveRecord::Schema.define(version: 20141026033009) do
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"
@@ -72,7 +72,10 @@ ActiveRecord::Schema.define(version: 20141024075645) do
     t.integer  "account_id"
     t.integer  "invited_people"
     t.datetime "created_at"
+    t.date     "created_date"
   end
+
+  add_index "invitation_batches", ["account_id", "created_date"], name: "index_invitation_batches_on_account_id_and_created_date", using: :btree
 
   create_table "system_configurations", force: true do |t|
     t.string "key"

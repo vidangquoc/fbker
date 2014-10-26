@@ -60,7 +60,7 @@ class Account < ActiveRecord::Base
   end    
     
   def suitable_for_friend_invitation_activities
-    is_facebook_friend_requests_auto_cleanable || ! reach_max_pending_requests
+    is_facebook_friend_requests_auto_cleanable || (!reach_max_pending_requests && !reach_max_facebook_friend_requests_per_day)
   end
   
   def populate_with_sample_data
@@ -191,11 +191,22 @@ class Account < ActiveRecord::Base
   private
   
   def number_of_allowable_facebook_friend_requests
-    rand(SystemConfiguration.max_pending_fb_friend_requests) - facebook_friend_requests.pending.count
-  end  
+    [
+      rand(SystemConfiguration.max_pending_fb_friend_requests) - facebook_friend_requests.pending.count,
+      SystemConfiguration.max_facebook_friend_requests_per_day - facebook_friend_requests_sent_today
+    ].max
+  end
+  
+  def facebook_friend_requests_sent_today
+    invitation_batches.today_batches.count
+  end
   
   def reach_max_pending_requests
-    SystemConfiguration.max_pending_fb_friend_requests.max  <= facebook_friend_requests.pending.count
+    facebook_friend_requests.pending.count >= SystemConfiguration.max_pending_fb_friend_requests.max
+  end
+  
+  def reach_max_facebook_friend_requests_per_day
+    facebook_friend_requests_sent_today >= SystemConfiguration.max_facebook_friend_requests_per_day
   end
   
   def random_a_password
