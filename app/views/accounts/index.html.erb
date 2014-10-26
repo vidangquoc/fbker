@@ -16,6 +16,13 @@
         <option ng-selected="params.search.facebook_account_exist==1" value="1">True</option>
       </select>
     </div>
+    <div class="form-group">
+      <select class="form-control" ng-model="search_params.facebook_ready_for_polling">
+        <option ng-selected="!params.search.facebook_ready_for_polling" value="">-- F-ready? --</option>
+        <option ng-selected='params.search.facebook_ready_for_polling=="0"' value="0">False</option>
+        <option ng-selected="params.search.facebook_ready_for_polling==1" value="1">True</option>
+      </select>
+    </div>
     <fbutton busy-text="Loading..." class="btn btn-primary" ng-click="search()" ng-model="busy" ready-text="Search"></fbutton>
     <div class="form-group pull-right">
       <select class="per_page form-control" ng-change="list()" ng-model="params.perPage">
