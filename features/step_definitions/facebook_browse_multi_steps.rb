@@ -5,6 +5,8 @@ Then(/^The program waits for accounts being passed and browse facebook with the 
     if ! @session.current_account.nil? && @session.not_current_account?(@account)
       
       @session.stop_current_child('passed')
+      
+      @account.set_facebook_cookies(get_me_the_cookies) if !@account.is_master?
       @account = @session.current_account
       
       child_session = WebSession.create(
