@@ -124,8 +124,10 @@ invitation_batch:
 
   list:
     columns:
-      order: account_id,invited_people,created_at
+      order: account_id,invited_people,created_at, created_date
       customize:
         created_at:
           filter: "|date:'HH:mm dd/MM/yyyy'"
+        created_date:
+          filter: "|date:'dd/MM/yyyy'"
         

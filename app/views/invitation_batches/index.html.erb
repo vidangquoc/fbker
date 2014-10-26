@@ -22,6 +22,8 @@
         <th sortable-header sorting_handler='sort' sorted_column='invited_people' ng-model='params.sorting' >Invited People</th>
 
         <th sortable-header sorting_handler='sort' sorted_column='created_at' ng-model='params.sorting' >Created At</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='created_date' ng-model='params.sorting' >Created Date</th>
         
         <th>
 
@@ -53,6 +55,12 @@
         <td>
   
           {{invitation_batch.created_at|date:'HH:mm dd/MM/yyyy'}}
+  
+        </td>
+
+        <td>
+  
+          {{invitation_batch.created_date|date:'dd/MM/yyyy'}}
   
         </td>
                           

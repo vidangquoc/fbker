@@ -34,7 +34,7 @@ def facebook_add_friends
         
       end
       
-      InvitationBatch.create(account_id: @account.id, invited_people: invited_people)
+      InvitationBatch.create(account_id: @account.id, invited_people: invited_people, created_date: Date.today)
         
       @account.update_fb_friend_requests_statistics
     

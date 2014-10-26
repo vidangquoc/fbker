@@ -202,7 +202,7 @@ class Account < ActiveRecord::Base
   end
   
   def facebook_friend_requests_sent_today
-    invitation_batches.today_batches.count
+    invitation_batches.today_batches.sum('invited_people')
   end
   
   def reach_max_pending_requests
