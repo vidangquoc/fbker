@@ -194,7 +194,7 @@ class Account < ActiveRecord::Base
     [
       rand(SystemConfiguration.max_pending_fb_friend_requests) - facebook_friend_requests.pending.count,
       SystemConfiguration.max_facebook_friend_requests_per_day - facebook_friend_requests_sent_today
-    ].max
+    ].min
   end
   
   def facebook_friend_requests_sent_today
