@@ -198,6 +198,21 @@ module FacebookerFunctions
     end
     
   end
+  
+  def clear_all_cookies
+    
+    browser = Capybara.current_session.driver.browser
+    if browser.respond_to?(:clear_cookies)
+      # Rack::MockSession
+      browser.clear_cookies
+    elsif browser.respond_to?(:manage) and browser.manage.respond_to?(:delete_all_cookies)
+      # Selenium::WebDriver
+      browser.manage.delete_all_cookies
+    else
+      raise "Don't know how to clear cookies. Weird driver?"
+    end
+    
+  end
 
 end
 
@@ -206,12 +221,22 @@ module FacebookerGroupActions
   def facebook_login
     
     with_internet_access_lock do
-    
-      visit 'https://facebook.com' if ! is_on_facebook?
       
-      if !@account.get_facebook_cookies.empty?
-     
-        expire_cookies
+      already_visited = false
+      
+      if ! is_on_facebook?
+        
+        visit 'https://facebook.com'
+        
+        already_visited = true
+        
+        wait dev: 3, pro: 5
+        
+      end
+      
+      if !@account.get_facebook_cookies.empty? || !already_visited
+        
+        clear_all_cookies
         
         @account.get_facebook_cookies.each do |cookie|
           create_cookie cookie['name'], cookie['value'], cookie.except('name', 'value')
@@ -221,7 +246,7 @@ module FacebookerGroupActions
         
       end
       
-      page_loaded?
+      login_page_loaded?(30)
       
       if is_on_facebook_login?
       
@@ -235,7 +260,9 @@ module FacebookerGroupActions
     
       end
                   
-      page_loaded?
+      login_page_loaded?(30)
+      
+      raise "Log into another account, my id: #{@account.id}" if ! @account.is_my_name?( page.all('.fbxWelcomeBoxName').first.text )
       
       @account.set_facebook_cookies(get_me_the_cookies)
       
@@ -255,7 +282,33 @@ module FacebookerGroupActions
     
     is_facebook_login_loaded # wait for logging out to be completed
     
-  end  
+  end
+  
+  def debug_login_cookies
+    
+    Log.cookies("Cookies after expiring: ")
+    Log.cookies(get_me_the_cookies)
+    
+    sleep(2)
+    
+    Log.cookies("Cookies after expiring 2 seconds: ")
+    Log.cookies(get_me_the_cookies)
+    
+  end
+  
+  def login_page_loaded?(max_seconds)
+    
+    start_time = Time.now.to_i
+    
+    while !( is_on_facebook_login? || page.all('.fbxWelcomeBoxName').length > 0) && Time.now.to_i - start_time > max_seconds
+      sleep 2
+    end
+    
+    if (Time.now.to_i - start_time > max_seconds)
+      raise "Wait to long for page to load while login in"
+    end
+      
+  end
     
 end
 

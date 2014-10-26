@@ -106,6 +106,7 @@ module FacebookNavigator
     page.has_selector?('body') 
   end
   
+  
   private
   
   def facebook_is_page?(page_name)

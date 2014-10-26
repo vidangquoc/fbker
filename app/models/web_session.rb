@@ -26,7 +26,7 @@ class WebSession < ActiveRecord::Base
   
   def stop_current_child(status)
     if !reload.current_child_session.nil?
-      current_child_session.update_attributes stopped: true, status: status
+      current_child_session.update_attributes stopped: true, status: status, stopped_at: DateTime.now
     end
   end
   
@@ -58,7 +58,7 @@ class WebSession < ActiveRecord::Base
       session_type = options.fetch(:session_type)
       parent_session_id = options[:parent_session_id]
       
-      before_starting_a_poller if session_type == 'session_poller'
+      before_starting_a_poller if session_type =~ /^session_poller/
       
       session = WebSession.create!(
                                    account_id: account_id,

@@ -33,6 +33,12 @@ def facebook_browse_with_new_account
   
   facebook_login   
   
-  facebook_do_browse_action(facebook_browse_schemas.sample) 
-
+  facebook_do_browse_action(facebook_browse_schemas.sample)
+  
+rescue Exception => e
+  
+  @session.stop_current_child('failed')
+  
+  raise e
+  
 end

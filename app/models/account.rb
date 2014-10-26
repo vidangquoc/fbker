@@ -187,6 +187,10 @@ class Account < ActiveRecord::Base
     end
     
   end
+  
+  def is_my_name?(full_name)
+    !!( full_name =~ /#{first_name}/ && full_name =~/#{last_name}/ )
+  end
     
   private
   
@@ -247,6 +251,10 @@ class Account < ActiveRecord::Base
     end
     
   end
+    
+       
+   
+   
    
   class << self
   
@@ -296,7 +304,7 @@ class Account < ActiveRecord::Base
     def total_invitation_warnings
       sum(:friend_invitation_warnings)
     end
-       
+    
   end
   
 end
