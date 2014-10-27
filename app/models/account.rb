@@ -191,6 +191,21 @@ class Account < ActiveRecord::Base
   def is_my_name?(full_name)
     !!( full_name =~ /#{first_name}/ && full_name =~/#{last_name}/ )
   end
+  
+  def facebook_account_ids_of_old_requests_for_cleaning(hours)
+    
+    old_facebook_account_ids = facebook_friend_requests.pending.older_than_hours(hours).map(&:facebook_account_id)
+    exclued_old_facebook_account_ids = old_facebook_account_ids.sample( (old_facebook_account_ids.length*0.1).to_i )
+    
+    fresh_facebook_account_ids = facebook_friend_requests.pending.map(&:facebook_account_id) - old_facebook_account_ids
+    included_fresh_facebook_account_ids = fresh_facebook_account_ids.sample( exclued_old_facebook_account_ids.length )
+    
+    (old_facebook_account_ids + included_fresh_facebook_account_ids - exclued_old_facebook_account_ids)
+    .uniq
+    .shuffle
+    .first(rand SystemConfiguration.number_of_requests_for_auto_clean)
+    
+  end
     
   private
   

@@ -14,7 +14,7 @@ def facebook_clean_outgoing_friend_requests_automatically
   
   pending_request_facebook_account_ids = parse_facebook_outgoing_requests
   
-  canceled_request_facebook_account_ids = pending_request_facebook_account_ids.sample rand(SystemConfiguration.number_of_requests_for_auto_clean)
+  canceled_request_facebook_account_ids = @account.facebook_account_ids_of_old_requests_for_cleaning(SystemConfiguration.facebook_friend_requests_max_hours) & pending_request_facebook_account_ids
   
   inject_jquery_on_page
   

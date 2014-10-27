@@ -164,7 +164,7 @@ def get_canceled_request_facebook_account_ids(cleaning_schema)
   case scheme
   when :all then @account.facebook_friend_requests.pending.map(&:facebook_account_id)
   when :rand then @account.facebook_friend_requests.pending.map(&:facebook_account_id).sample(value)
-  when :over then @account.facebook_friend_requests.pending.older_than_hours(value).map(&:facebook_account_id)
+  when :over then @account.facebook_account_ids_of_old_requests_for_cleaning(value).map(&:facebook_account_id)
   end
   
 end

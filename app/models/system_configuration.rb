@@ -46,9 +46,9 @@ class SystemConfiguration < ActiveRecord::Base
       read(:max_facebook_friend_requests_per_day, :integer, 50)
     end
     
-    #def facebook_friend_requests_max_hours
-    #  read(:facebook_friend_requests_max_hours, :integer, 24)
-    #end
+    def facebook_friend_requests_max_hours
+      read(:facebook_friend_requests_max_hours, :integer, 24)
+    end
     
     #def min_number_of_overdue_requests_for_auto_clean
     #  read(:min_number_of_overdue_requests_for_auto_clean, :integer, 20)
