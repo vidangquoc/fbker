@@ -275,6 +275,10 @@ module FacebookerFunctions
     end
     
   end
+  
+  def get_html_seed_content(seed_file_name)
+    File.read Rails.root.join('seed_html', "#{seed_file_name}.html")
+  end
 
 end
 

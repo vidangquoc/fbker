@@ -58,20 +58,18 @@ end
 def parse_facebook_outgoing_requests
     
   doc = Nokogiri::HTML.parse(find('#content')['innerHTML'])
-
-  requests_container = doc.at_css('.ruUserBox').parent rescue nil
-
+  
   facebook_account_ids = []
 
-  requests_container.css('.ruUserBox').each do |div|
+  doc.css('.ruUserBox').each do |div|
 
     facebook_account_id  = div.css('button.FriendRequestOutgoing').first['data-profileid'].strip rescue ''
 
     facebook_account_ids << facebook_account_id if facebook_account_id != ''
 
-  end if ! requests_container.nil?
+  end
 
-  facebook_account_ids
+  facebook_account_ids.uniq
 
 end
 

@@ -1,6 +1,6 @@
 When(/^I visit a web page to test driver$/) do
   
-  @account = Account.find(4)
+  #@account = Account.find(4)
   
   #visit 'http://localhost:3000/drivers/test'
   
@@ -9,7 +9,7 @@ When(/^I visit a web page to test driver$/) do
   #create_cookie('vidaica', 'AAAAAAAAAAAAA')
   
   #create_cookie('camconuong', 'AAAAAAAAAAAAA')
-  facebook_login
+  #facebook_login
   
   #cookies =   [
   #              {:name=>"datr", :value=>"aR1KVB_2cHa8tvnnPeLgjGs7", :path=>"/", :domain=>".facebook.com", :expires=>'Sun, 23 Oct 2016 09:35:38 +0000', :secure=>false},
@@ -24,5 +24,6 @@ When(/^I visit a web page to test driver$/) do
   #@account.set_facebook_cookies(cookies)
   #puts @account.get_facebook_cookies
   #puts get_me_the_cookies
+  puts parse_facebook_outgoing_requests.count
   
 end
