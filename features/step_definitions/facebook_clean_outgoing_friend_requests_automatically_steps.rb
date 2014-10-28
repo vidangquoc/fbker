@@ -67,6 +67,8 @@ end
 
 def facebook_click_cancel_request(facebook_account_id)
   
+  return if page.all("button[data-profileid='#{facebook_account_id}']").length == 0
+  
   scroll_to_element find("button[data-profileid='#{facebook_account_id}']"), 300
   
   page.execute_script <<-SCRIPT
