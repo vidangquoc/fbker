@@ -1,16 +1,17 @@
 class InternetLock
   
-  attr_accessor :lock_id
+  attr_accessor :lock_id, :concurences
   
-  def initialize(lock_id)
+  def initialize(lock_id, concurences = 1)
     @lock_id = lock_id
+    @concurences = concurences
   end
     
   def get_lock(requester_id)
     
     queue_requestor(requester_id)
     
-    while current_lock_owner_id != requester_id
+    while ! current_lock_owner_ids.include?(requester_id)
       
       sleep 2
       
@@ -20,13 +21,13 @@ class InternetLock
   
   def release_lock(requester_id)
     
-    if requester_id == current_lock_owner_id
+    if current_lock_owner_ids.include?(requester_id)
       
       dequeue_requestor(requester_id)
       
     else
       
-      puts "#{requester_id} currently does not hold lock. #{current_lock_owner_id} is holding lock!"
+      Log.internet_lock("#{requester_id} currently does not hold lock. #{current_lock_owner_ids} is holding lock!")
       
     end
     
@@ -50,14 +51,14 @@ class InternetLock
     
     queue = load_queue
     
-    queue.shift
+    queue.delete_at( queue.index(requester_id) || queue.length )
     
     save_queue(queue)
     
   end
   
-  def current_lock_owner_id
-    load_queue.first
+  def current_lock_owner_ids
+    load_queue.first(concurences)
   end
   
   def load_queue

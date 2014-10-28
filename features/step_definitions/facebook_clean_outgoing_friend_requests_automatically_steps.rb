@@ -18,21 +18,25 @@ def facebook_clean_outgoing_friend_requests_automatically
   
   inject_jquery_on_page
   
-  canceled_request_facebook_account_ids.each do |facebook_account_id|
-    
-    facebook_cancel_outgoing_request(facebook_account_id)
-    
-    request = @account.facebook_friend_requests.find_or_initialize_by(facebook_account_id: facebook_account_id)
-    
-    if request.new_record?
-      request.request_type = FacebookFriendRequest::TYPES[:outgoing]
-      request.status =  FacebookFriendRequest::STATUSES[:canceled]
-      request.save
-    else
-      request.update_attribute :status, FacebookFriendRequest::STATUSES[:canceled]
+  with_canceling_friend_requests_lock do
+  
+    canceled_request_facebook_account_ids.each do |facebook_account_id|
+      
+      facebook_cancel_outgoing_request(facebook_account_id)
+      
+      request = @account.facebook_friend_requests.find_or_initialize_by(facebook_account_id: facebook_account_id)
+      
+      if request.new_record?
+        request.request_type = FacebookFriendRequest::TYPES[:outgoing]
+        request.status =  FacebookFriendRequest::STATUSES[:canceled]
+        request.save
+      else
+        request.update_attribute :status, FacebookFriendRequest::STATUSES[:canceled]
+      end
+      
+      wait dev: 1, pro: 2
+      
     end
-    
-    wait dev: 1, pro: 2
     
   end
   

@@ -115,7 +115,10 @@ module FacebookerFunctions
     
     if !@session.nil? && !@session.parent_session_id.nil?
       
-      lock = InternetLock.new(@session.parent_session_id)
+      lock = InternetLock.new(
+                              @session.parent_session_id,
+                              SystemConfiguration.max_concurrent_internet_loading_sessions
+                            )
       
       lock.get_lock(@session.id)
       
@@ -136,6 +139,36 @@ module FacebookerFunctions
     end
     
   end
+  
+  def with_canceling_friend_requests_lock
+    
+    if !@session.nil? && !@session.parent_session_id.nil?
+      
+      lock = InternetLock.new(
+                              @session.parent_session_id + '_canceling_requests',
+                              SystemConfiguration.max_concurrent_canceling_friend_requests_sessions
+                            )
+      
+      lock.get_lock(@session.id)
+      
+      begin
+        
+        yield
+        
+      ensure
+        
+        lock.release_lock(@session.id)
+        
+      end
+      
+    else
+      
+      yield
+
+    end
+    
+  end
+  
   
   def with_element_not_found_handler
     

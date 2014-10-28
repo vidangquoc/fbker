@@ -50,6 +50,17 @@ class SystemConfiguration < ActiveRecord::Base
       read(:facebook_friend_requests_max_hours, :integer, 24)
     end
     
+    def canceling_friend_requests_max_concurrent_sessions
+      read(:max_facebook_friend_requests_per_day, :integer, 50)
+    end
+    
+    def max_concurrent_canceling_friend_requests_sessions
+      read(:max_concurrent_canceling_friend_requests_sessions, :integer, 2)
+    end
+    
+    def max_concurrent_internet_loading_sessions
+      read(:max_concurrent_internet_loading_sessions, :integer, 1)
+    end
     #def min_number_of_overdue_requests_for_auto_clean
     #  read(:min_number_of_overdue_requests_for_auto_clean, :integer, 20)
     #end
