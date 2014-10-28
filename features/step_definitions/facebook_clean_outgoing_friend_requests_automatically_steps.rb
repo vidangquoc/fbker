@@ -50,10 +50,11 @@ end
 def facebook_cancel_outgoing_request(facebook_account_id)
   
   retried_times = 0
+  clicked_cancel = false
   
   begin
     
-    facebook_click_cancel_request(facebook_account_id)
+    clicked_cancel = facebook_click_cancel_request(facebook_account_id)
     
   rescue Capybara::ElementNotFound  => e
     
@@ -65,13 +66,13 @@ def facebook_cancel_outgoing_request(facebook_account_id)
 
   wait dev: 1, pro: 1..3 # wait for popup to be shown
   
-  find('button.layerConfirm').click
+  find('button.layerConfirm').click if clicked_cancel
   
 end
 
 def facebook_click_cancel_request(facebook_account_id)
   
-  return if page.all("button[data-profileid='#{facebook_account_id}']").length == 0
+  return false if page.all("button[data-profileid='#{facebook_account_id}']").length == 0
   
   scroll_to_element find("button[data-profileid='#{facebook_account_id}']"), 300
   
@@ -82,5 +83,7 @@ def facebook_click_cancel_request(facebook_account_id)
   wait dev: 1, pro: 1..3 # wait for menu to be shown
   
   find('#friendFlyoutContent .FriendListCancel a', wait: 10).click
+  
+  true
   
 end
