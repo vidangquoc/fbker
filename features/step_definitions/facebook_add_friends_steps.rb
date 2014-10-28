@@ -59,24 +59,28 @@ def invite_facebook_people(requests, max_number_of_people_to_invite)
 
   invited_people = 0
   
-  requests.each do |request|
-
-    if request.is_invitable? && @account.is_facebook_account_invitable?(request.facebook_account_id)
-
-      click_add_friend(request.facebook_account_id)
-      
-      request.attributes = {account_id: @account.id, request_type: FacebookFriendRequest::TYPES[:outgoing]}
-      
-      request.save
-
-      invited_people += 1
-
-      confirm_facebook_friend_inviting_warning_if_shown(dev: (3..5), pro: (7..15))
-
+  with_adding_friend_requests_lock do
+  
+    requests.each do |request|
+  
+      if request.is_invitable? && @account.is_facebook_account_invitable?(request.facebook_account_id)
+  
+        click_add_friend(request.facebook_account_id)
+        
+        request.attributes = {account_id: @account.id, request_type: FacebookFriendRequest::TYPES[:outgoing]}
+        
+        request.save
+  
+        invited_people += 1
+  
+        confirm_facebook_friend_inviting_warning_if_shown(dev: (3..5), pro: (7..15))
+  
+      end
+  
+      break if invited_people >= max_number_of_people_to_invite
+  
     end
-
-    break if invited_people >= max_number_of_people_to_invite
-
+    
   end
   
   invited_people

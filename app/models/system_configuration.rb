@@ -58,12 +58,17 @@ class SystemConfiguration < ActiveRecord::Base
       read(:max_concurrent_canceling_friend_requests_sessions, :integer, 2)
     end
     
+    def max_concurrent_adding_friend_requests_sessions
+      read(:max_concurrent_adding_friend_requests_sessions, :integer, 2)
+    end
+    
     def max_concurrent_internet_loading_sessions
       read(:max_concurrent_internet_loading_sessions, :integer, 1)
     end
     #def min_number_of_overdue_requests_for_auto_clean
     #  read(:min_number_of_overdue_requests_for_auto_clean, :integer, 20)
     #end
+    
     
     private
     
