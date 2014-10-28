@@ -275,7 +275,7 @@ class Account < ActiveRecord::Base
   
     def most_idle(number_of_accounts = -1)
   
-      find_by_sql <<-SQL
+      sql = <<-SQL
   
         SELECT accounts.*, IFNULL( web_sessions.stopped_at, DATE_SUB(NOW(), INTERVAL CEIL(RAND() * 100) YEAR ) ) as stopped_at
   
@@ -290,17 +290,19 @@ class Account < ActiveRecord::Base
   
         ON accounts.id = web_sessions.account_id
   
-        WHERE accounts.facebook_ready_for_polling = '1'
+        WHERE accounts.facebook_ready_for_polling = '1'              
   
-              AND DATE_ADD(stopped_at, INTERVAL #{SystemConfiguration.session_max_idle_minutes} MINUTE ) < '#{DateTime.now.getutc.to_formatted_s(:db)}'
-  
-              AND accounts.id NOT IN ( SELECT account_id FROM web_sessions WHERE status='running' AND account_id IS NOT NULL )
+          AND accounts.id NOT IN ( SELECT account_id FROM web_sessions WHERE status='running' AND account_id IS NOT NULL )
+            
+          HAVING DATE_ADD(stopped_at, INTERVAL #{SystemConfiguration.session_max_idle_minutes} MINUTE ) < '#{DateTime.now.getutc.to_formatted_s(:db)}'
   
         ORDER BY stopped_at
   
         #{number_of_accounts == -1 ? '' : "LIMIT #{number_of_accounts}"}
   
       SQL
+      
+      find_by_sql sql
         
     end
     
