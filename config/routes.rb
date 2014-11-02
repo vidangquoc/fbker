@@ -6,10 +6,13 @@ Facebooker::Application.routes.draw do
 
   resources :system_configurations
 
-  get "drivers/test"
   resources :web_sessions
 
-  resources :facebook_friend_requests
+  resources :facebook_friend_requests do
+    collection do
+      get :sent_today
+    end
+  end
 
   resources :system_messages
 
@@ -31,6 +34,10 @@ Facebooker::Application.routes.draw do
       get :stop_facebook_clean_outgoing_friend_requests_manually
     end
   end
+  
+  get "drivers/test"
+  
+  get "requests_sent_today" => "facebook_friend_requests#sent_today"
   
   root :to => 'accounts#index'
   

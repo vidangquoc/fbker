@@ -57,16 +57,19 @@
 						<%= nav_item "SESSIONS", web_sessions_path, WebSession %>						
 					</ul>
 					<ul class="nav navbar-nav">						
+						<%= nav_item "CONFIGURATIONS", system_configurations_path, SystemMessage %>						
+					</ul>
+					<ul class="nav navbar-nav">
+						<li><%= link_to "REQUESTS SUM", requests_sent_today_path %></li>
+					</ul>
+					<ul class="nav navbar-nav">						
 						<%= nav_item "REQUESTS", facebook_friend_requests_path, FacebookFriendRequest %>						
 					</ul>
 					<ul class="nav navbar-nav">						
+						<%= nav_item "I BATCHES", invitation_batches_path, InvitationBatch %>			
+					</ul>
+					<ul class="nav navbar-nav">						
 						<%= nav_item "MESSAGES", system_messages_path, SystemMessage %>						
-					</ul>
-					<ul class="nav navbar-nav">						
-						<%= nav_item "CONFIGURATIONS", system_configurations_path, SystemMessage %>						
-					</ul>
-					<ul class="nav navbar-nav">						
-						<%= nav_item "I BATCHES", invitation_batches_path, InvitationBatch %>						
 					</ul>
 					<ul class="nav navbar-nav navbar-right">
 						<li><%#= link_to "Sign out", signout_path, class: 'signout' %></li>

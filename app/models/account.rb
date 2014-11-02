@@ -342,9 +342,12 @@ class Account < ActiveRecord::Base
     end
     
     def facebook_friend_requests_sent_today
-      where(facebook_ready_for_polling:true).each do |account|
-        puts "#{account.id}: #{account.send :facebook_friend_requests_sent_today}"
+      where(facebook_ready_for_polling:true).map do |account|
+        {account_id: account.id, requests: account.send(:facebook_friend_requests_sent_today) }
       end
+    end
+    
+    def total_number_of_facebook_friend_requests_sent_today
       where(facebook_ready_for_polling:true).map{|a| a.send :facebook_friend_requests_sent_today}.sum
     end
     
