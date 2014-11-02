@@ -11,7 +11,13 @@ class Account < ActiveRecord::Base
   
   def number_of_friend_requests_to_send_each_session
     avaiable_number = number_of_allowable_facebook_friend_requests
-    random_number = rand( SystemConfiguration.number_of_fb_friend_requests_per_session )
+    random_number = rand( if new_to_facebook? then
+                            SystemConfiguration.number_of_fb_friend_requests_per_session_for_new_account
+                          else
+                            SystemConfiguration.number_of_fb_friend_requests_per_session
+                          end                  
+                        )
+    
     if avaiable_number <= random_number
       avaiable_number
     else
@@ -212,8 +218,16 @@ class Account < ActiveRecord::Base
   def number_of_allowable_facebook_friend_requests
     [
       rand(SystemConfiguration.max_pending_fb_friend_requests) - facebook_friend_requests.pending.count,
-      SystemConfiguration.max_facebook_friend_requests_per_day - facebook_friend_requests_sent_today
+      max_facebook_friend_requests_per_day - facebook_friend_requests_sent_today
     ].min
+  end
+  
+  def max_facebook_friend_requests_per_day
+    if new_to_facebook?
+      SystemConfiguration.max_facebook_friend_requests_per_day_for_new_account
+    else
+      SystemConfiguration.max_facebook_friend_requests_per_day
+    end
   end
   
   def facebook_friend_requests_sent_today
@@ -225,7 +239,12 @@ class Account < ActiveRecord::Base
   end
   
   def reach_max_facebook_friend_requests_per_day
-    facebook_friend_requests_sent_today >= SystemConfiguration.max_facebook_friend_requests_per_day
+    facebook_friend_requests_sent_today >= (  if new_to_facebook? then
+                                                SystemConfiguration.max_facebook_friend_requests_per_day_for_new_account
+                                              else
+                                                SystemConfiguration.max_facebook_friend_requests_per_day
+                                              end
+                                            )
   end
   
   def random_a_password

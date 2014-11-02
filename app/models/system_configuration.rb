@@ -34,6 +34,10 @@ class SystemConfiguration < ActiveRecord::Base
       read(:number_of_fb_friend_requests_per_session, :range, '8..12')
     end
     
+    def number_of_fb_friend_requests_per_session_for_new_account
+      read(:number_of_fb_friend_requests_per_session_for_new_account, :range, '8..12')
+    end
+    
     def facebook_friend_requests_min_auto_clean_minutes
       read(:facebook_friend_requests_min_auto_clean_minutes, :integer, 120)
     end
@@ -46,13 +50,13 @@ class SystemConfiguration < ActiveRecord::Base
       read(:max_facebook_friend_requests_per_day, :integer, 50)
     end
     
-    def facebook_friend_requests_max_hours
-      read(:facebook_friend_requests_max_hours, :integer, 24)
+    def max_facebook_friend_requests_per_day_for_new_account
+      read(:max_facebook_friend_requests_per_day_for_new_account, :integer, 25)
     end
     
-    def canceling_friend_requests_max_concurrent_sessions
-      read(:max_facebook_friend_requests_per_day, :integer, 50)
-    end
+    def facebook_friend_requests_max_hours
+      read(:facebook_friend_requests_max_hours, :integer, 24)
+    end      
     
     def max_concurrent_canceling_friend_requests_sessions
       read(:max_concurrent_canceling_friend_requests_sessions, :integer, 2)

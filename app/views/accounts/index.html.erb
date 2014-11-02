@@ -45,7 +45,8 @@
         <th ng-model="params.sorting" sortable-header="" sorted_column="friends_per_100_requests" sorting_handler="sort" >F100Rs</th>
         <th>PRs</th>
         <th>OLRs</th>  
-        <th>FR?</th>        
+        <th>FR?</th>
+        <th>N?</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_exist" sorting_handler="sort">Email</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_account_exist" sorting_handler="sort" style='width:16%'>
           Facebook
@@ -104,6 +105,9 @@
           <input error-message="account_errors.facebook_ready_for_polling" ng-model="active_account.facebook_ready_for_polling" type="checkbox"/>
         </td>
         <td>
+          <input error-message="account_errors.new_to_facebook" ng-model="active_account.new_to_facebook" type="checkbox"/>
+        </td>
+        <td>
           <input ng-checked="active_account.email_exist" ng-model="active_account.email_exist" type="checkbox" />
         </td>
         <td>
@@ -154,6 +158,9 @@
         </td>
         <td>
           <input type='checkbox' disabled='disabled' ng-model='account.facebook_ready_for_polling' />
+        </td>
+        <td>
+          <input type='checkbox' disabled='disabled' ng-model='account.new_to_facebook' />
         </td>
         <td>
 
