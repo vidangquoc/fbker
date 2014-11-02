@@ -341,6 +341,12 @@ class Account < ActiveRecord::Base
       where(facebook_ready_for_polling:true).sum(:friend_invitation_warnings)
     end
     
+    def facebook_friend_requests_sent_today
+      where(facebook_ready_for_polling:true).each do |account|
+        puts "#{account.id}: #{account.send :facebook_friend_requests_sent_today}"
+      end.count
+    end
+    
   end
   
 end
