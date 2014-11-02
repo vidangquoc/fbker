@@ -1,0 +1,108 @@
+<div ng-controller='FriendRequestQuotaIndexController' >
+<input type='hidden' ng-init='accounts=<%= Account.all.to_json(:only => [:id, :id]) %>' />
+
+
+  
+  <form class="well form-inline" id='search_form'>
+
+      
+    
+      <div class='form-group'>
+        <select ng-model='search_params.account_id' class='form-control'>
+  <option value='' ng-selected='!params.search.account_id'> -- Account -- </option>
+  <option ng-repeat='account in accounts | orderBy:"id"'
+          value='{{account.id}}'
+          ng-selected='account.id==params.search.account_id' >{{account.id}}
+  </option>
+</select>
+      </div>
+    
+      
+    
+      <div class='form-group'>
+        <input type='text' ng-model='search_params.date' placeholder='Date' date-picker='yy-mm-dd' class='form-control' />
+      </div>
+    
+  
+    <fbutton class="btn btn-primary" ready-text='Search' busy-text='Loading...' ng-model='busy' ng-click='search()'></fbutton>
+
+    <div class='form-group pull-right' >
+      <select ng-model='params.perPage' ng-change='list()' class='per_page form-control'>
+        <option ng-repeat='num in [5, 10, 15, 20, 30, 40, 50, 60, 80, 100]' value='{{num}}' ng-selected='num==params.perPage'>{{num}}</option>        
+      </select>
+      <span class='help-inline'>items / page</span>
+    </div>    
+  </form>
+  
+  <table class='table table-bordered table-striped table-hover table-responsive'>
+    <thead>
+      <tr>
+
+        <th  >Account</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='number_of_requests' ng-model='params.sorting' >Number Of Requests</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='date' ng-model='params.sorting' >Date</th>
+        
+        <th>
+
+  
+  
+  
+
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      
+
+      
+      <tr ng-repeat="friend_request_quota in friend_request_quota" identity='{{friend_request_quota.id}}' ng-show='friend_request_quota.id!=edited_friend_request_quota_id' >        
+
+        <td>
+  
+          {{friend_request_quota.account_id}}
+  
+        </td>
+
+        <td>
+  
+          {{friend_request_quota.number_of_requests}}
+  
+        </td>
+
+        <td>
+  
+          {{friend_request_quota.date|date:'dd/MM/yyyy'}}
+  
+        </td>
+                          
+        <td>
+          
+
+  
+            
+          <a href="" ng-click="destroy(friend_request_quota.id)">Destroy</a>
+
+
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <div style='display: inline-block'>
+    <pagination
+      items-per-page = 'params.perPage'
+      total-items="totalItems"
+      page="selectedPage"
+      max-size="10"
+      class="pagination-small"
+      boundary-links="true"
+      rotate="false"
+      num-pages="numPages"
+      on-select-page="changePage(page)"
+    >      
+    </pagination>
+  </div>
+
+</div>

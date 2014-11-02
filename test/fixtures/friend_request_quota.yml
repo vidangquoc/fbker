@@ -1,0 +1,11 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  account_id: 1
+  number_of_requests: 1
+  date: 2014-11-02
+
+two:
+  account_id: 1
+  number_of_requests: 1
+  date: 2014-11-02
