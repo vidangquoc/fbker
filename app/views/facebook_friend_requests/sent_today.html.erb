@@ -8,7 +8,7 @@
     </th>
   </thead>
   <tbody>
-    <% Account.facebook_friend_requests_sent_today.sort_by{|item| item[:request] }.each do |item| %>
+    <% Account.facebook_friend_requests_sent_today.sort_by{|item| item[:request] }.reverse.each do |item| %>
       <tr>
         <td>
           <%= item[:account_id] %>
