@@ -130,4 +130,23 @@ invitation_batch:
           filter: "|date:'HH:mm dd/MM/yyyy'"
         created_date:
           filter: "|date:'dd/MM/yyyy'"
+          
+
+
+friend_request_quota:
+
+  list:
+    columns:
+      order: account_id,number_of_requests,date
+      customize:
+        date:
+          filter: "|date:'dd/MM/yyyy'"
+          
+    search:
+      columns:
+        order: account_id, date
+        customize:
+          date:
+            field_type: date
+            date_format: yy-mm-dd
         

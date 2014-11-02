@@ -63,10 +63,13 @@
 						<li><%= link_to "REQUESTS SUM", requests_sent_today_path %></li>
 					</ul>
 					<ul class="nav navbar-nav">						
+						<%= nav_item "R BATCHES", invitation_batches_path, InvitationBatch %>			
+					</ul>
+					<ul class="nav navbar-nav">						
 						<%= nav_item "REQUESTS", facebook_friend_requests_path, FacebookFriendRequest %>						
 					</ul>
 					<ul class="nav navbar-nav">						
-						<%= nav_item "I BATCHES", invitation_batches_path, InvitationBatch %>			
+						<%= nav_item "REQUESTS QUOTA", friend_request_quota_path, FriendRequestQuota %>						
 					</ul>
 					<ul class="nav navbar-nav">						
 						<%= nav_item "MESSAGES", system_messages_path, SystemMessage %>						

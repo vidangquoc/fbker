@@ -11,6 +11,7 @@
 // GO AFTER THE REQUIRES BELOW.
 //
 //= require jquery
+//= require jquery-ui
 //= require bootstrap/alert
 //= require bootstrap/tooltip
 //= require angular/angular

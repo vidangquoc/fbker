@@ -4,7 +4,7 @@ account:
 
   list:
     columns:
-      order: first_name,last_name,email_base_name,email_domain,email_password,country,zipcode,birthday,gender,country_code,alternate_email,email_exist,facebook_account_exist,facebook_password,created_at,updated_at,reach_max_pending_fb_friend_requests,facebook_ready_for_polling,number_of_friends,ok_requests,pending_requests,friend_invitation_warnings,friend_suggestion_dialogs,email,facebook_profile_name,facebook_friend_requests_cleaned_at
+      order: first_name,last_name,email_password,country,zipcode,birthday,gender,alternate_email,email_exist,facebook_account_exist,facebook_password,created_at,updated_at,reach_max_pending_fb_friend_requests,facebook_ready_for_polling,number_of_friends,ok_requests,pending_requests,friend_invitation_warnings,friend_suggestion_dialogs,email,facebook_profile_name,facebook_friend_requests_cleaned_at,requests_older_than_48_hours,phone,requests_older_than_6_hours,requests_older_than_12_hours,requests_older_than_24_hours,requests_total,friends_per_100_requests,facebook_registered_at,facebook_cookies,new_to_facebook
       
   
 
@@ -52,12 +52,103 @@ account:
     
     
   
+        facebook_cookies:
+        
+      
+    
+          sortable: false
+          
+      
+    
+    
+  
+        new_to_facebook:
+        
+      
+    
+          value_type: boolean
+          
+      
+    
+    
+  
   
   
   form:
     columns:
-      order: first_name,last_name,email,email_password,facebook_password,facebook_profile_name,alternate_email,country,zipcode,birthday,gender,country_code
+      order: first_name,last_name,email_password,country,zipcode,birthday,gender,alternate_email,email_exist,facebook_account_exist,facebook_password,reach_max_pending_fb_friend_requests,facebook_ready_for_polling,number_of_friends,ok_requests,pending_requests,friend_invitation_warnings,friend_suggestion_dialogs,email,facebook_profile_name,facebook_friend_requests_cleaned_at,requests_older_than_48_hours,phone,requests_older_than_6_hours,requests_older_than_12_hours,requests_older_than_24_hours,requests_total,friends_per_100_requests,facebook_registered_at,facebook_cookies,new_to_facebook
       
+  
+
+      customize:
+      
+    
+  
+        birthday:
+        
+      
+    
+          field_type: date
+          
+      
+    
+    
+  
+        email_exist:
+        
+      
+    
+          field_type: checkbox
+          
+      
+    
+    
+  
+        facebook_account_exist:
+        
+      
+    
+          field_type: checkbox
+          
+      
+    
+    
+  
+        reach_max_pending_fb_friend_requests:
+        
+      
+    
+          field_type: checkbox
+          
+      
+    
+    
+  
+        facebook_ready_for_polling:
+        
+      
+    
+          field_type: checkbox
+          
+      
+    
+    
+  
+        facebook_cookies:
+        
+      
+    
+          field_type: wysiwyg
+          
+      
+    
+    
+  
+        new_to_facebook:
+        
+      
+    
+          field_type: checkbox
           
       
     
@@ -79,6 +170,38 @@ system_message:
     columns:
       order: message_type,message,account_id
       
+      
+      
+
+
+friend_request_quota:
+
+  list:
+    columns:
+      order: account_id,number_of_requests,date
+      
+  
+  
+  form:
+    columns:
+      order: account_id,number_of_requests,date
+      
+  
+
+      customize:
+      
+    
+  
+        date:
+        
+      
+    
+          field_type: date
+          
+      
+    
+    
+  
       
       
 
@@ -135,14 +258,30 @@ invitation_batch:
 
   list:
     columns:
-      order: account_id,invited_people,created_at
+      order: account_id,invited_people,created_at,created_date
       
   
   
   form:
     columns:
-      order: account_id,invited_people
+      order: account_id,invited_people,created_date
       
+  
+
+      customize:
+      
+    
+  
+        created_date:
+        
+      
+    
+          field_type: date
+          
+      
+    
+    
+  
       
       
 
@@ -183,7 +322,7 @@ web_session:
 
   list:
     columns:
-      order: account_id,session_type,stopped,status,created_at,stopped_at,pid,error_type,parent_session_id
+      order: account_id,session_type,stopped,status,created_at,stopped_at,pid,error_type,parent_session_id,lifetime_minutes,current_child_session_id,error_handled
       
   
 
@@ -201,11 +340,21 @@ web_session:
     
     
   
+        error_handled:
+        
+      
+    
+          value_type: boolean
+          
+      
+    
+    
+  
   
   
   form:
     columns:
-      order: account_id,session_type,stopped,stopped_at,pid,error_type,parent_session_id,lifetime_minutes
+      order: account_id,session_type,stopped,stopped_at,pid,error_type,parent_session_id,lifetime_minutes,current_child_session_id,error_handled
       
   
 
@@ -214,6 +363,16 @@ web_session:
     
   
         stopped:
+        
+      
+    
+          field_type: checkbox
+          
+      
+    
+    
+  
+        error_handled:
         
       
     

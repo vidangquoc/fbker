@@ -8,6 +8,7 @@ class Account < ActiveRecord::Base
   
   has_many :invitation_batches, dependent: :nullify
   
+  has_one :friend_request_quota_today, -> {where date: Date.today}, class_name: 'FriendRequestQuota'
   
   def number_of_friend_requests_to_send_each_session
     avaiable_number = number_of_allowable_facebook_friend_requests
@@ -54,19 +55,14 @@ class Account < ActiveRecord::Base
   def is_facebook_friend_requests_auto_cleanable
     facebook_friend_requests_cleaned_at.nil? ||
     facebook_friend_requests_cleaned_at <= DateTime.now - SystemConfiguration.facebook_friend_requests_min_auto_clean_minutes.minutes #||
-    #overdue_pending_facebook_friend_requests.count > SystemConfiguration.min_number_of_overdue_requests_for_auto_clean
   end
-  
-  #def overdue_pending_facebook_friend_requests
-  #  facebook_friend_requests.pending.older_than_hours(SystemConfiguration.facebook_friend_requests_max_hours)
-  #end
-  
+    
   def update_facebook_friend_requests_cleaned_at
     update_attribute :facebook_friend_requests_cleaned_at, DateTime.now
   end    
     
   def suitable_for_friend_invitation_activities
-    is_facebook_friend_requests_auto_cleanable || (!reach_max_pending_requests && !reach_max_facebook_friend_requests_per_day)
+    is_facebook_friend_requests_auto_cleanable || (!reach_max_pending_requests && !reach_friend_request_quota_today)
   end
   
   def populate_with_sample_data
@@ -218,15 +214,21 @@ class Account < ActiveRecord::Base
   def number_of_allowable_facebook_friend_requests
     [
       rand(SystemConfiguration.max_pending_fb_friend_requests) - facebook_friend_requests.pending.count,
-      max_facebook_friend_requests_per_day - facebook_friend_requests_sent_today
+      number_of_friend_request_quota_today - facebook_friend_requests_sent_today
     ].min
-  end
+  end  
   
-  def max_facebook_friend_requests_per_day
-    if new_to_facebook?
-      SystemConfiguration.max_facebook_friend_requests_per_day_for_new_account
+  def number_of_friend_request_quota_today
+    if friend_request_quota_today.nil?
+      number_of_requests = if new_to_facebook? then
+        rand SystemConfiguration.friend_request_quota_per_day_for_new_account
+      else
+        rand SystemConfiguration.friend_request_quota_per_day
+      end
+      FriendRequestQuota.create(account_id: id, number_of_requests: number_of_requests, date: Date.today)
+      number_of_requests
     else
-      SystemConfiguration.max_facebook_friend_requests_per_day
+      friend_request_quota_today.number_of_requests
     end
   end
   
@@ -238,13 +240,8 @@ class Account < ActiveRecord::Base
     facebook_friend_requests.pending.count >= SystemConfiguration.max_pending_fb_friend_requests.max
   end
   
-  def reach_max_facebook_friend_requests_per_day
-    facebook_friend_requests_sent_today >= (  if new_to_facebook? then
-                                                SystemConfiguration.max_facebook_friend_requests_per_day_for_new_account
-                                              else
-                                                SystemConfiguration.max_facebook_friend_requests_per_day
-                                              end
-                                            )
+  def reach_friend_request_quota_today
+    facebook_friend_requests_sent_today >= number_of_friend_request_quota_today
   end
   
   def random_a_password

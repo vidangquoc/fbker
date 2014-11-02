@@ -31,7 +31,7 @@ class SystemConfiguration < ActiveRecord::Base
     end
     
     def number_of_fb_friend_requests_per_session
-      read(:number_of_fb_friend_requests_per_session, :range, '8..12')
+      read(:number_of_fb_friend_requests_per_session, :range, '20..30')
     end
     
     def number_of_fb_friend_requests_per_session_for_new_account
@@ -46,12 +46,12 @@ class SystemConfiguration < ActiveRecord::Base
       read(:number_of_requests_for_auto_clean, :range, '30..40')
     end
     
-    def max_facebook_friend_requests_per_day
-      read(:max_facebook_friend_requests_per_day, :integer, 50)
+    def friend_request_quota_per_day
+      read(:friend_request_quota_per_day, :range, '45..55')
     end
     
-    def max_facebook_friend_requests_per_day_for_new_account
-      read(:max_facebook_friend_requests_per_day_for_new_account, :integer, 25)
+    def friend_request_quota_per_day_for_new_account
+      read(:friend_request_quota_per_day_for_new_account, :range, '15..25')
     end
     
     def facebook_friend_requests_max_hours
@@ -69,11 +69,7 @@ class SystemConfiguration < ActiveRecord::Base
     def max_concurrent_internet_loading_sessions
       read(:max_concurrent_internet_loading_sessions, :integer, 1)
     end
-    #def min_number_of_overdue_requests_for_auto_clean
-    #  read(:min_number_of_overdue_requests_for_auto_clean, :integer, 20)
-    #end
-    
-    
+   
     private
     
     def write(key, value)
