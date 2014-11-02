@@ -33,14 +33,19 @@
     </div>
   </form>
   
+  <div style='margin: 0px 0px 2px 10px'>
+    <strong>Friends: </strong><%= number_with_delimiter(Account.total_friends) %>
+    <strong>Warnings: </strong><%= number_with_delimiter(Account.total_invitation_warnings) %>
+  </div>
+  
   <table class="table table-bordered table-striped table-hover table-responsive">
     <thead>
       <tr>
         <th ng-model="params.sorting" sortable-header="" sorted_column="id" sorting_handler="sort">Id</th>       
         <th ng-model="params.sorting" sortable-header="" sorted_column="email" sorting_handler="sort">Email </th>            
         <th ng-model="params.sorting" sortable-header="" sorted_column="friend_suggestion_dialogs" sorting_handler="sort">FSDs</th>
-        <th ng-model="params.sorting" sortable-header="" sorted_column="friend_invitation_warnings" sorting_handler="sort"><%= number_with_delimiter(Account.total_invitation_warnings) %> Ws</th>
-        <th ng-model="params.sorting" sortable-header="" sorted_column="number_of_friends" sorting_handler="sort"><%= number_with_delimiter(Account.total_friends) %> Fs</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="friend_invitation_warnings" sorting_handler="sort">Ws</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="number_of_friends" sorting_handler="sort">Fs</th>
         <th>FsPD</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="friends_per_100_requests" sorting_handler="sort" >F100Rs</th>
         <th>PRs</th>

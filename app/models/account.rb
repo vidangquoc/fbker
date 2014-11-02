@@ -338,7 +338,7 @@ class Account < ActiveRecord::Base
     end
     
     def total_invitation_warnings
-      sum(:friend_invitation_warnings)
+      where(facebook_ready_for_polling:true).sum(:friend_invitation_warnings)
     end
     
   end
