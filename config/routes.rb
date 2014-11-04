@@ -1,5 +1,7 @@
 Facebooker::Application.routes.draw do
 
+  resources :stories
+
   resources :friend_request_quota
 
   resources :accounts

@@ -2,7 +2,7 @@ When(/^I visit a web page to test driver$/) do
   
   #@account = Account.find(4)
   
-  #visit 'http://localhost:3000/drivers/test'
+  visit 'http://localhost:3000/drivers/test'
   
   #sleep 10
   
@@ -24,6 +24,16 @@ When(/^I visit a web page to test driver$/) do
   #@account.set_facebook_cookies(cookies)
   #puts @account.get_facebook_cookies
   #puts get_me_the_cookies
-  puts parse_facebook_outgoing_requests.count
+  #puts parse_facebook_outgoing_requests.count
+  
+  #puts( page.all("input[name^=composer_unpublished_photo]").length > 0 )
+  
+  post_form_css = %Q{form[action*="ajax/updatestatus.php"]}
+  file_field_mask_css = %Q{#{post_form_css} div[aria-label*="Add photos"]}
+  file_field_mask_css2 = %Q{#{post_form_css} div[aria-label*="Thêm ảnh"]}
+  
+  #wait_for [file_field_mask_css, file_field_mask_css2], 300
+  
+  page.all file_field_mask_css
   
 end

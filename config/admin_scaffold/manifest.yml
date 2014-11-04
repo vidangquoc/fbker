@@ -149,4 +149,27 @@ friend_request_quota:
           date:
             field_type: date
             date_format: yy-mm-dd
-        
+
+
+story:
+
+  list:
+    columns:
+      order: id, title,story_type,purpose,url,expected_posted_times,posted_times,priority,active,created_at
+      customize:
+        story_type:
+          value_type: group
+          value_group_expression: Story::TYPES
+        purpose:
+          value_type: group
+          value_group_expression: Story::PURPOSES
+        active:
+          value_type: boolean
+        created_at:
+          filter: "|date:'dd/MM/yyyy HH:mm'"
+  
+    form:
+      columns:
+        active: title,story_type,purpose,url,expected_posted_times,priority,active
+            
+                

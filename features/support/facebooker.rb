@@ -366,7 +366,7 @@ module FacebookerGroupActions
     
     start_time = Time.now.to_i
     
-    while !( is_on_facebook_login? || page.all('.fbxWelcomeBoxName').length > 0) && Time.now.to_i - start_time > max_seconds
+    while !( is_on_facebook_login? || page.all('.fbxWelcomeBoxName').length > 0) && (Time.now.to_i - start_time < max_seconds)
       sleep 2
     end
     
@@ -374,6 +374,22 @@ module FacebookerGroupActions
       raise "Wait to long for page to load while login in"
     end
       
+  end
+  
+  def wait_for(css_selectors, max_seconds = Capybara.default_wait_time)
+    
+    css_selectors = [css_selectors].flatten
+    
+    start_time = Time.now.to_i
+    
+    while css_selectors.all?{|selector| page.all(selector).length < 0 } && Time.now.to_i - start_time <= max_seconds
+      sleep 2
+    end
+    
+    if (Time.now.to_i - start_time > max_seconds)
+      raise "Wait to long for css selectors :#{css_selectors}"
+    end
+    
   end
     
 end

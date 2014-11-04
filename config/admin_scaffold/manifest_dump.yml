@@ -158,6 +158,54 @@ account:
       
 
 
+story:
+
+  list:
+    columns:
+      order: title,story_type,url,expected_posted_times,posted_times,priority,active,created_at
+      
+  
+
+      customize:
+      
+    
+  
+        active:
+        
+      
+    
+          value_type: boolean
+          
+      
+    
+    
+  
+  
+  
+  form:
+    columns:
+      order: title,story_type,url,expected_posted_times,posted_times,priority,active
+      
+  
+
+      customize:
+      
+    
+  
+        active:
+        
+      
+    
+          field_type: checkbox
+          
+      
+    
+    
+  
+      
+      
+
+
 system_message:
 
   list:
@@ -382,5 +430,21 @@ web_session:
     
     
   
+      
+      
+
+
+post:
+
+  list:
+    columns:
+      order: account_id,story_id
+      
+  
+  
+  form:
+    columns:
+      order: account_id,story_id
+      
       
       

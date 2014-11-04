@@ -8,6 +8,8 @@ class Account < ActiveRecord::Base
   
   has_many :invitation_batches, dependent: :nullify
   
+  has_many :posts, dependent: :destroy
+  
   has_one :friend_request_quota_today, -> {where date: Date.today}, class_name: 'FriendRequestQuota'
   
   def number_of_friend_requests_to_send_each_session
@@ -206,6 +208,25 @@ class Account < ActiveRecord::Base
     .uniq
     .shuffle
     .first(rand SystemConfiguration.number_of_requests_for_auto_clean)
+    
+  end
+  
+  def get_story_to_post
+    
+    sql = <<-SQL
+      SELECT stories.* FROM stories
+      WHERE stories.id NOT IN
+      (
+        SELECT stories.id FROM stories
+        INNER JOIN posts ON stories.id = posts.story_id
+        WHERE posts.account_id = #{id}
+      )
+      AND stories.active = '1'
+      ORDER BY stories.priority
+    SQL
+    
+    stories = Story.find_by_sql(sql)
+    stories.length > 0 ? stories.first : nil
     
   end
     

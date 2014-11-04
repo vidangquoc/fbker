@@ -1,0 +1,218 @@
+<div ng-controller='StoryIndexController' >
+
+<input type='hidden' ng-init='story_types=<%= Story::TYPES.to_json %>' />
+<input type='hidden' ng-init='purposes=<%= Story::PURPOSES.to_json %>' />
+
+  <input type='hidden' ng-init='new_story=<%= Story.new.to_json %>' />
+
+  
+  <form class="well form-inline" id='search_form'>
+
+    <div class='form-group pull-right' >
+      <select ng-model='params.perPage' ng-change='list()' class='per_page form-control'>
+        <option ng-repeat='num in [5, 10, 15, 20, 30, 40, 50, 60, 80, 100]' value='{{num}}' ng-selected='num==params.perPage'>{{num}}</option>        
+      </select>
+      <span class='help-inline'>items / page</span>
+    </div>    
+  </form>
+  
+  <table class='table table-bordered table-striped table-hover table-responsive'>
+    <thead>
+      <tr>
+
+        <th sortable-header sorting_handler='sort' sorted_column='id' ng-model='params.sorting' >Id</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='title' ng-model='params.sorting' >Title</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='story_type' ng-model='params.sorting' >Story Type</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='purpose' ng-model='params.sorting' >Purpose</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='url' ng-model='params.sorting' >Url</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='expected_posted_times' ng-model='params.sorting' >Expected Posted Times</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='posted_times' ng-model='params.sorting' >Posted Times</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='priority' ng-model='params.sorting' >Priority</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='active' ng-model='params.sorting' >Active</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='created_at' ng-model='params.sorting' >Created At</th>
+        
+        <th>
+
+          <a href="" ng-click='add()'>Add new</a>
+
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      
+      <tr class='editable-row' ng-show='edited_story_id!=null' running-row ng-model='edited_story_id' tr-identity='identity' >
+  
+        <td>
+    
+          {{active_story.id}}
+  
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_story.title' error-message='story_errors.title' />
+  
+        </td>
+  
+        <td>
+        
+          <select ng-model='active_story.story_type'  error-message='story_errors.story_type' >
+  <option value='' ng-selected='!active_story.story_type'> -- Story Type -- </option>
+  <option ng-repeat='(key, value) in story_types' value='{{key}}' ng-selected='key==active_story.story_type' >{{value}}</option>
+</select>
+    
+        </td>
+  
+        <td>
+        
+          <select ng-model='active_story.purpose'  error-message='story_errors.purpose' >
+  <option value='' ng-selected='!active_story.purpose'> -- Purpose -- </option>
+  <option ng-repeat='(key, value) in purposes' value='{{key}}' ng-selected='key==active_story.purpose' >{{value}}</option>
+</select>
+    
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_story.url' error-message='story_errors.url' />
+  
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_story.expected_posted_times' error-message='story_errors.expected_posted_times' />
+  
+        </td>
+  
+        <td>
+    
+          {{active_story.posted_times}}
+  
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_story.priority' error-message='story_errors.priority' />
+  
+        </td>
+  
+        <td>
+        
+          <input type='checkbox' ng-model='active_story.active'  ng-checked='active_story.active' />
+    
+        </td>
+  
+        <td>
+    
+          {{active_story.created_at}}
+  
+        </td>
+      
+        <td>
+          <span ng-show='edited_story_id==-1' ><a href="" ng-click='create()'>Create</a> |</span>
+          <span ng-show='edited_story_id!=-1' ><a href="" ng-click='update()'>Update</a> |</span>
+          <a href="" ng-click='edited_story_id=null; story_errors=null'>Cancel</a>
+        </td>
+      </tr>
+
+      
+      <tr ng-repeat="story in stories" identity='{{story.id}}' ng-show='story.id!=edited_story_id' >        
+
+        <td>
+  
+          {{story.id}}
+  
+        </td>
+
+        <td>
+  
+          {{story.title}}
+  
+        </td>
+
+        <td>
+  
+            {{story_types[story.story_type]}}
+  
+        </td>
+
+        <td>
+  
+            {{purposes[story.purpose]}}
+  
+        </td>
+
+        <td>
+  
+          {{story.url}}
+  
+        </td>
+
+        <td>
+  
+          {{story.expected_posted_times}}
+  
+        </td>
+
+        <td>
+  
+          {{story.posted_times}}
+  
+        </td>
+
+        <td>
+  
+          {{story.priority}}
+  
+        </td>
+
+        <td>
+  
+          <input type='checkbox' disabled='disabled' ng-checked='story.active'/>
+  
+        </td>
+
+        <td>
+  
+          {{story.created_at|date:'dd/MM/yyyy HH:mm'}}
+  
+        </td>
+                          
+        <td>
+          
+  
+          <a href="" ng-click='edit(story.id)'>Edit</a> |          
+          <a href="" ng-click="destroy(story.id)">Destroy</a>  
+
+
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <div style='display: inline-block'>
+    <pagination
+      items-per-page = 'params.perPage'
+      total-items="totalItems"
+      page="selectedPage"
+      max-size="10"
+      class="pagination-small"
+      boundary-links="true"
+      rotate="false"
+      num-pages="numPages"
+      on-select-page="changePage(page)"
+    >      
+    </pagination>
+  </div>
+
+</div>
