@@ -137,7 +137,7 @@ friend_request_quota:
 
   list:
     columns:
-      order: account_id,number_of_requests,date
+      order: account_id,number_of_requests,number_of_requests_left,date
       customize:
         date:
           filter: "|date:'dd/MM/yyyy'"

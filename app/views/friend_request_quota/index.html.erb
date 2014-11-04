@@ -42,6 +42,8 @@
 
         <th sortable-header sorting_handler='sort' sorted_column='number_of_requests' ng-model='params.sorting' >Number Of Requests</th>
 
+        <th sortable-header sorting_handler='sort' sorted_column='number_of_requests_left' ng-model='params.sorting' >Number Of Requests Left</th>
+
         <th sortable-header sorting_handler='sort' sorted_column='date' ng-model='params.sorting' >Date</th>
         
         <th>
@@ -68,6 +70,12 @@
         <td>
   
           {{friend_request_quota.number_of_requests}}
+  
+        </td>
+
+        <td>
+  
+          {{friend_request_quota.number_of_requests_left}}
   
         </td>
 

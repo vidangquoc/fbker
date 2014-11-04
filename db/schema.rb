@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20141102141542) do
+ActiveRecord::Schema.define(version: 20141104061153) do
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"
@@ -71,8 +71,9 @@ ActiveRecord::Schema.define(version: 20141102141542) do
 
   create_table "friend_request_quota", force: true do |t|
     t.integer "account_id"
-    t.integer "number_of_requests", default: 0
+    t.integer "number_of_requests",      default: 0
     t.date    "date"
+    t.integer "number_of_requests_left", default: 0
   end
 
   create_table "invitation_batches", force: true do |t|
@@ -83,6 +84,23 @@ ActiveRecord::Schema.define(version: 20141102141542) do
   end
 
   add_index "invitation_batches", ["account_id", "created_date"], name: "index_invitation_batches_on_account_id_and_created_date", using: :btree
+
+  create_table "posts", force: true do |t|
+    t.integer "account_id"
+    t.integer "story_id"
+  end
+
+  create_table "stories", force: true do |t|
+    t.string   "title"
+    t.string   "story_type"
+    t.string   "purpose"
+    t.string   "url"
+    t.integer  "expected_posted_times", default: 0
+    t.integer  "posted_times",          default: 0
+    t.integer  "priority",              default: 0
+    t.boolean  "active",                default: false
+    t.datetime "created_at"
+  end
 
   create_table "system_configurations", force: true do |t|
     t.string "key"
