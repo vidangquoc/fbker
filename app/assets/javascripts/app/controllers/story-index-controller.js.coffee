@@ -92,7 +92,7 @@ app.controller "StoryIndexController", ["$scope", "$window", "$http", "storage",
     
     $scope.creating = true
        
-    Story.save {}, story: $scope.active_story
+    Story.save {}, $scope.active_story
 
     , (response) ->
       
@@ -118,7 +118,7 @@ app.controller "StoryIndexController", ["$scope", "$window", "$http", "storage",
     
     $scope.updating = true
           
-    Story.update id: $scope.active_story.id, story: $scope.active_story
+    Story.update id: $scope.active_story.id, $scope.active_story
     
     , (response) ->          
             
@@ -133,8 +133,5 @@ app.controller "StoryIndexController", ["$scope", "$window", "$http", "storage",
       $scope.updating = false
       
       $scope.story_errors=response.data.errors
-
-
-
 
 ]

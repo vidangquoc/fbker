@@ -382,12 +382,12 @@ module FacebookerGroupActions
     
     start_time = Time.now.to_i
     
-    while css_selectors.all?{|selector| page.all(selector).length < 0 } && Time.now.to_i - start_time <= max_seconds
+    while (css_selectors.all?{|selector| page.all(selector).length == 0 }) && (Time.now.to_i - start_time <= max_seconds)
       sleep 2
     end
     
     if (Time.now.to_i - start_time > max_seconds)
-      raise "Wait to long for css selectors :#{css_selectors}"
+      raise Capybara::ElementNotFound, "Wait to long for css selectors :#{css_selectors}"
     end
     
   end

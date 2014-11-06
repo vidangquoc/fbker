@@ -23,7 +23,7 @@ Then(/^The program polls for web sessions with reusable browser sessions$/) do
       if idle_sessions.length > 0
         
         accounts = Account.most_idle
-                  .select(&:suitable_for_friend_invitation_activities)
+                  .select(&:suitable_for_running_session?)
                   .first(idle_sessions.length)
         
         idle_sessions.first(accounts.length).zip(accounts).each do |idle_session, account|

@@ -21,7 +21,7 @@ gem 'coffee-rails', '~> 4.0.0'
 # Use jquery as the JavaScript library
 gem 'jquery-rails'
 gem 'jquery-ui-rails'
-
+gem 'angularjs-rails'
 # Turbolinks makes following links in your web application faster. Read more: https://github.com/rails/turbolinks
 #gem 'turbolinks'
 
@@ -54,6 +54,8 @@ gem 'bootstrap-sass', '~> 3.1.1'
 gem 'bootstrap-sass-extras'
 gem 'language_detector', path: '/home/vidaica/personal/projects/things/language_detector'
 gem 'activerecord-import' # for bulk database insertion
+gem 'carrierwave'
+gem 'mini_magick'
 
 
 gem 'cucumber', '1.2.5'

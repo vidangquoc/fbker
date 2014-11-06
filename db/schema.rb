@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20141103041557) do
+ActiveRecord::Schema.define(version: 20141106040929) do
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"
@@ -47,6 +47,7 @@ ActiveRecord::Schema.define(version: 20141103041557) do
     t.datetime "facebook_registered_at"
     t.text     "facebook_cookies"
     t.boolean  "new_to_facebook",                      default: false
+    t.datetime "last_posted_story_at"
   end
 
   create_table "archive_accounts", force: true do |t|
@@ -86,8 +87,9 @@ ActiveRecord::Schema.define(version: 20141103041557) do
   add_index "invitation_batches", ["account_id", "created_date"], name: "index_invitation_batches_on_account_id_and_created_date", using: :btree
 
   create_table "posts", force: true do |t|
-    t.integer "account_id"
-    t.integer "story_id"
+    t.integer  "account_id"
+    t.integer  "story_id"
+    t.datetime "created_at"
   end
 
   create_table "stories", force: true do |t|
@@ -100,6 +102,7 @@ ActiveRecord::Schema.define(version: 20141103041557) do
     t.integer  "priority",              default: 0
     t.boolean  "active",                default: false
     t.datetime "created_at"
+    t.string   "image"
   end
 
   create_table "system_configurations", force: true do |t|

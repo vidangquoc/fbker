@@ -4,7 +4,7 @@ class ApplicationController < ActionController::Base
   
   #include SessionsHelper
   
-  respond_to :json
+  respond_to :json, :html
   
   #before_filter :authenticate
   

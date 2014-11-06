@@ -62,9 +62,21 @@ class Account < ActiveRecord::Base
   def update_facebook_friend_requests_cleaned_at
     update_attribute :facebook_friend_requests_cleaned_at, DateTime.now
   end    
-    
-  def suitable_for_friend_invitation_activities
-    is_facebook_friend_requests_auto_cleanable || (!reach_max_pending_requests && !reach_friend_request_quota_today)
+      
+  def can_post_story?
+    (
+      last_posted_story_at.nil? ||
+      last_posted_story_at <= DateTime.now - SystemConfiguration.post_story_interval_minutes.minutes
+    ) &&
+    ! get_story_to_post.nil?
+  end
+  
+  def update_last_posted_story_at
+    update_attribute :last_posted_story_at, DateTime.now
+  end
+  
+  def suitable_for_running_session?
+    suitable_for_friend_invitation_activities || can_post_story?
   end
   
   def populate_with_sample_data
@@ -219,9 +231,10 @@ class Account < ActiveRecord::Base
       (
         SELECT stories.id FROM stories
         INNER JOIN posts ON stories.id = posts.story_id
-        WHERE posts.account_id = #{id}
+        WHERE stories.active = '1' AND posts.account_id = #{id}
       )
       AND stories.active = '1'
+      AND stories.posted_times < stories.expected_posted_times
       ORDER BY stories.priority
     SQL
     
@@ -231,6 +244,10 @@ class Account < ActiveRecord::Base
   end
     
   private
+  
+  def suitable_for_friend_invitation_activities
+    is_facebook_friend_requests_auto_cleanable || (!reach_max_pending_requests && !reach_friend_request_quota_today)
+  end
   
   def number_of_allowable_facebook_friend_requests
     [

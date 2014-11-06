@@ -69,6 +69,10 @@ class SystemConfiguration < ActiveRecord::Base
     def max_concurrent_internet_loading_sessions
       read(:max_concurrent_internet_loading_sessions, :integer, 1)
     end
+    
+    def post_story_interval_minutes
+      read(:post_story_interval_minutes, :integer, 120)
+    end
    
     private
     

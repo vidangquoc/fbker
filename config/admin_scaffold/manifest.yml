@@ -155,11 +155,12 @@ story:
 
   list:
     columns:
-      order: id, title,story_type,purpose,url,expected_posted_times,posted_times,priority,active,created_at
+      order: id, title,story_type,purpose,url,image,expected_posted_times,posted_times,priority,active,created_at
       customize:
         story_type:
           value_type: group
           value_group_expression: Story::TYPES
+          header: Type
         purpose:
           value_type: group
           value_group_expression: Story::PURPOSES
@@ -167,9 +168,13 @@ story:
           value_type: boolean
         created_at:
           filter: "|date:'dd/MM/yyyy HH:mm'"
+        expected_posted_times:
+          header: Expected
+        posted_times:
+          header: Posted
   
     form:
       columns:
-        active: title,story_type,purpose,url,expected_posted_times,priority,active
+        active: title,story_type,purpose,url,image,expected_posted_times,priority,active
             
                 

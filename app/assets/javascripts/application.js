@@ -14,13 +14,13 @@
 //= require jquery-ui
 //= require bootstrap/alert
 //= require bootstrap/tooltip
-//= require angular/angular
-//= require angular/angular-resource
+//= require angular
+//= require angular-resource
 //= require angular-ui-bootstrap-tpls
 //= require angular/angular-cookies
 //= require angular/angular-local-storage
 //= require app/main
-//= equire_tree ./app/services
+//= require_tree ./app/factories
 //= require_tree ./app/directives
 //= require_tree ./config
 //= require_tree ./app/controllers

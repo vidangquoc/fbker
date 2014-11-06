@@ -24,15 +24,17 @@
 
         <th sortable-header sorting_handler='sort' sorted_column='title' ng-model='params.sorting' >Title</th>
 
-        <th sortable-header sorting_handler='sort' sorted_column='story_type' ng-model='params.sorting' >Story Type</th>
+        <th sortable-header sorting_handler='sort' sorted_column='story_type' ng-model='params.sorting' >Type</th>
 
         <th sortable-header sorting_handler='sort' sorted_column='purpose' ng-model='params.sorting' >Purpose</th>
 
         <th sortable-header sorting_handler='sort' sorted_column='url' ng-model='params.sorting' >Url</th>
 
-        <th sortable-header sorting_handler='sort' sorted_column='expected_posted_times' ng-model='params.sorting' >Expected Posted Times</th>
+        <th sortable-header sorting_handler='sort' sorted_column='image' ng-model='params.sorting' >Image</th>
 
-        <th sortable-header sorting_handler='sort' sorted_column='posted_times' ng-model='params.sorting' >Posted Times</th>
+        <th sortable-header sorting_handler='sort' sorted_column='expected_posted_times' ng-model='params.sorting' >Expected</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='posted_times' ng-model='params.sorting' >Posted</th>
 
         <th sortable-header sorting_handler='sort' sorted_column='priority' ng-model='params.sorting' >Priority</th>
 
@@ -85,6 +87,12 @@
         <td>
     
           <input ng-model='active_story.url' error-message='story_errors.url' />
+  
+        </td>
+  
+        <td>
+    
+          <input type="file" data-file="active_story.image" error-message='story_errors.image'/>
   
         </td>
   
@@ -156,6 +164,12 @@
   
           {{story.url}}
   
+        </td>
+
+        <td>
+          <div style='width:50px; height: 50px'>
+            <img ng-src={{story.image_thumb_url}} />
+          </div>  
         </td>
 
         <td>
