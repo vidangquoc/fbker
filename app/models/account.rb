@@ -235,7 +235,7 @@ class Account < ActiveRecord::Base
       )
       AND stories.active = '1'
       AND stories.posted_times < stories.expected_posted_times
-      ORDER BY stories.priority
+      ORDER BY stories.priority DESC
     SQL
     
     stories = Story.find_by_sql(sql)
