@@ -33,12 +33,12 @@ def facebook_post_stories
     
     find(text_area_css).set(story.url)
   
-    if page.has_css? post_image_css
+    if page.has_css?(post_image_css)
   
       find(text_area_css).set(story.title.to_s)
-    
+      
       find(post_button_css).click
-    
+      
       story.record_post(@account)
     
     end
@@ -76,14 +76,3 @@ def facebook_post_stories
   end
   
 end
-
-
-def confirm_facebook_friend_inviting_warning_if_shown(options)
-  
-  wait_seconds = ( Rails.env.production? or Rails.env.test? ) ? rand(options.fetch(:pro)) : rand(options.fetch(:dev))
-  
-  start_time = Time.now
-  
-  while Time.now - start_time < wait_seconds
-    
-end    
