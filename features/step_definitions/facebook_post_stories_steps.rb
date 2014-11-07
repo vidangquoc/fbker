@@ -12,8 +12,7 @@ def facebook_post_stories
   
   story = @account.get_story_to_post
   
-  post_form_css = %Q{form[action*="ajax/updatestatus.php"]}
-  
+  post_form_css = %Q{form[action*="ajax/updatestatus.php"]}  
   text_area_css = "#{post_form_css} .uiMentionsInput .innerWrap textarea"
   
   if page.all(post_form_css).length == 0
@@ -52,6 +51,7 @@ def facebook_post_stories
     file_field_mask_css2 = %Q{#{post_form_css} div[aria-label*="Thêm ảnh"]}    
     image_post_form_css = %Q{form[action*="photos/composer"]}
     image_post_button_css = "#{image_post_form_css} button[type=submit]:enabled"
+    image_post_text_area_css = "#{image_post_form_css} .uiMentionsInput .innerWrap textarea"
   
     find(text_area_css).set('')  
     wait_for [file_field_mask_css, file_field_mask_css2]
@@ -67,7 +67,9 @@ def facebook_post_stories
     
       find(file_field_css).set(image_tmp_path)
       
-      sleep 2
+      sleep 1          
+      
+      find(image_post_text_area_css).set(story.title.to_s)
 
       find(image_post_button_css).click()
       
