@@ -169,7 +169,7 @@ module FacebookNavigator
      
     page.driver.browser.switch_to.alert.accept    
   
-    find('button.layerConfirm[action="confirm"]').click
+    page.all('button.layerConfirm[action="confirm"]').first.click
     
   rescue Selenium::WebDriver::Error::NoAlertPresentError, NoMethodError
   end
