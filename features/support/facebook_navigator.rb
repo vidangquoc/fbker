@@ -43,6 +43,8 @@ module FacebookNavigator
       raise "An Unknown page was requested #{page}"
       
     end
+        
+    accept_browser_leaving_page_dialog
       
   end
   
@@ -157,6 +159,19 @@ module FacebookNavigator
   def current_path_with_query
     uri = URI.parse(current_url)
     "#{uri.path}#{uri.query.blank? ? '' : "?#{uri.query}"}"
+  end
+  
+  private
+  
+  def accept_browser_leaving_page_dialog
+    
+    sleep 2
+     
+    page.driver.browser.switch_to.alert.accept    
+  
+    find('button.layerConfirm[action="confirm"]').click
+    
+  rescue Selenium::WebDriver::Error::NoAlertPresentError, NoMethodError
   end
     
 end
