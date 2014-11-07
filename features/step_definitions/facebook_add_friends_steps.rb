@@ -20,11 +20,11 @@ def facebook_add_friends
       
       invited_people = 0
       
-      3.times do |i|
+      5.times do |i|
         
         with_internet_access_lock do
         
-          5.times{ scroll_page_down(2) }
+          3.times{ scroll_page_down(2) }
           
         end
     

@@ -12,8 +12,6 @@ def facebook_post_stories
   
   story = @account.get_story_to_post
   
-  return if story.nil?
-  
   post_form_css = %Q{form[action*="ajax/updatestatus.php"]}
   
   text_area_css = "#{post_form_css} .uiMentionsInput .innerWrap textarea"
@@ -32,14 +30,18 @@ def facebook_post_stories
     post_image_css = "#{post_form_css} .uiScaledImageContainer img"
     
     find(text_area_css).set(story.url)
+    
+    if find(text_area_css).value.to_s.strip == story.url.to_s.strip
+
+      if page.has_css?(post_image_css)
   
-    if page.has_css?(post_image_css)
-  
-      find(text_area_css).set(story.title.to_s)
+        find(text_area_css).set(story.title.to_s)
+        
+        find(post_button_css).click
       
-      find(post_button_css).click
-      
-      story.record_post(@account)
+        story.record_post(@account)
+        
+      end
     
     end
   
@@ -74,5 +76,9 @@ def facebook_post_stories
     story.record_post(@account)
     
   end
+  
+rescue NoCssSelectorsMatch => e
+  
+  SystemMessage.save_message('error', "#{e.message}, session: #{@session.id}", @account.id)
   
 end
