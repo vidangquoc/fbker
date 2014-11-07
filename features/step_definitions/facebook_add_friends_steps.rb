@@ -52,7 +52,10 @@ def facebook_add_friends
     end
     
   end
-
+rescue NoPeopleListOnFriendSuggestionPage
+  
+  SystemMessage.save_message('error', "No people list found on friend suggesstion page, session: #{@session.id}", @account.id)
+  
 end
 
 def invite_facebook_people(requests, max_number_of_people_to_invite)
@@ -144,8 +147,12 @@ def log_adding_friend_error
 end
 
 def parse_facebook_people_list_on_facebook_friends_page()
+  
+  people_list_css = '#fbSearchResultsBox .friendBrowserCheckboxContentGrid'
+  
+  raise NoPeopleListOnFriendSuggestionPage if ! page.has_css? people_list_css
     
-  doc = Nokogiri::HTML.parse( find('#fbSearchResultsBox .friendBrowserCheckboxContentGrid')['innerHTML'] )
+  doc = Nokogiri::HTML.parse( find(people_list_css)['innerHTML'] )
   
   requests = []
   

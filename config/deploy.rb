@@ -37,7 +37,7 @@ after "deploy:restart", "deploy:cleanup"
 set :linked_files, %w{config/database.yml config/puma.rb}
 
 # Default value for linked_dirs is []
-set :linked_dirs, %w{log tmp/pids tmp/cache tmp/sockets vendor/bundle public/system}
+set :linked_dirs, %w{log tmp/pids tmp/cache tmp/sockets vendor/bundle public/system public/uploads}
 
 #set :linked_files, %w{config/database.yml}
 
