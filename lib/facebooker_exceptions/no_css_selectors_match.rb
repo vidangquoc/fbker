@@ -1,0 +1,2 @@
+class NoCssSelectorsMatch < Exception
+end

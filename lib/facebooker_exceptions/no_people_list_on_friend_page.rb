@@ -1,0 +1,2 @@
+class NoPeopleListOnFriendSuggestionPage < Exception
+end
