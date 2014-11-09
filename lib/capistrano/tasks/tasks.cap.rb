@@ -56,7 +56,7 @@ namespace :db do
       
       execute :mysql, %Q{-u #{username} --password='#{password}' #{hostcmd} #{database} -e "#{updating_query}"}
       
-      execute :mysqldump, "-u #{username} --password='#{password}' #{hostcmd} #{database} accounts facebook_friend_requests schema_migrations | bzip2 -9 > #{backup_path}/#{filename}"
+      execute :mysqldump, "-u #{username} --password='#{password}' #{hostcmd} #{database} accounts facebook_friend_requests schema_migrations stories posts system_configurations | bzip2 -9 > #{backup_path}/#{filename}"
       
       bk_git_path = '/home/vidaica/personal/projects/things/bks'
       execute <<-BASHSCRIPT

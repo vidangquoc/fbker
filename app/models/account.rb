@@ -226,16 +226,27 @@ class Account < ActiveRecord::Base
   def get_story_to_post
     
     sql = <<-SQL
-      SELECT stories.* FROM stories
-      WHERE stories.id NOT IN
+    
+      SELECT active_stories.* FROM
+      
       (
-        SELECT stories.id FROM stories
-        INNER JOIN posts ON stories.id = posts.story_id
-        WHERE stories.active = '1' AND posts.account_id = #{id}
+        SELECT stories.* FROM stories
+        WHERE stories.id NOT IN
+        (
+          SELECT stories.id FROM stories
+          INNER JOIN posts ON stories.id = posts.story_id
+          WHERE stories.active = '1' AND posts.account_id = #{id}
+        )
+        AND stories.active = '1'
+        AND stories.posted_times < stories.expected_posted_times
+        ORDER BY stories.priority DESC
+        LIMIT 20
       )
-      AND stories.active = '1'
-      AND stories.posted_times < stories.expected_posted_times
-      ORDER BY stories.priority DESC
+      
+      AS active_stories
+      
+      ORDER BY priority DESC, RAND()
+      
     SQL
     
     stories = Story.find_by_sql(sql)
