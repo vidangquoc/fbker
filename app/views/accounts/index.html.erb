@@ -34,8 +34,9 @@
   </form>
   
   <div style='margin: 0px 0px 2px 10px'>
-    <strong>Friends: </strong><%= number_with_delimiter(Account.total_friends) %>
-    <strong>Warnings: </strong><%= number_with_delimiter(Account.total_invitation_warnings) %>
+    <strong>Friends: </strong><%= number_with_delimiter(Account.total_friends) %>,
+    <strong>Warnings: </strong><%= number_with_delimiter(Account.total_invitation_warnings) %>,
+    <strong>New Warnings: </strong><%= number_with_delimiter(Account.total_new_invitation_warnings) %>
   </div>
   
   <table class="table table-bordered table-striped table-hover table-responsive">
@@ -44,13 +45,14 @@
         <th ng-model="params.sorting" sortable-header="" sorted_column="id" sorting_handler="sort">Id</th>       
         <th ng-model="params.sorting" sortable-header="" sorted_column="email" sorting_handler="sort">Email </th>            
         <th ng-model="params.sorting" sortable-header="" sorted_column="friend_invitation_warnings" sorting_handler="sort">Ws</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="new_friend_invitation_warnings" sorting_handler="sort">NWs</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="number_of_friends" sorting_handler="sort">Fs</th>
         <th>FsPD</th>
-        <th>PRs</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="pending_requests" sorting_handler="sort">PRs</th>
         <th>OLRs</th>  
-        <th>FR?</th>
-        <th>N?</th>
-        <th>RF?</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_ready_for_polling" sorting_handler="sort">FR?</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="new_to_facebook" sorting_handler="sort" >N?</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="ready_for_friend_request" sorting_handler="sort" >RF?</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="email_exist" sorting_handler="sort">Email</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_account_exist" sorting_handler="sort" style='width:16%'>
           Facebook
@@ -83,6 +85,9 @@
         </td>                        
         <td>
           {{active_account.friend_invitation_warnings}}
+        </td>
+        <td>
+          <input error-message="account_errors.new_friend_invitation_warnings" ng-model="active_account.new_friend_invitation_warnings" />
         </td>
         <td>
           <input error-message="account_errors.number_of_friends" ng-model="active_account.number_of_friends" />
@@ -133,6 +138,9 @@
         </td>        
         <td>
           {{account.friend_invitation_warnings}}
+        </td>
+        <td>
+          {{account.new_friend_invitation_warnings}}
         </td>
         <td>
           {{account.number_of_friends}}

@@ -79,6 +79,11 @@ class Account < ActiveRecord::Base
     suitable_for_friend_invitation_activities || can_post_story?
   end
   
+  def increase_friend_invitation_warnings
+    update_attribute :friend_invitation_warnings, friend_invitation_warnings + 1
+    update_attribute :new_friend_invitation_warnings, new_friend_invitation_warnings + 1
+  end
+  
   def populate_with_sample_data
     
     self.gender               = ['m','f'].sample
@@ -385,6 +390,10 @@ class Account < ActiveRecord::Base
     
     def total_invitation_warnings
       where(facebook_ready_for_polling:true).sum(:friend_invitation_warnings)
+    end
+    
+    def total_new_invitation_warnings
+      where(facebook_ready_for_polling:true).sum(:new_friend_invitation_warnings)
     end
     
     def facebook_friend_requests_sent_today

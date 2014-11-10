@@ -56,6 +56,7 @@ class AccountsController < ApplicationController
                                      :facebook_profile_name,
                                      :facebook_ready_for_polling,
                                      :ready_for_friend_request,
+                                     :new_friend_invitation_warnings,
                                      :new_to_facebook,
                                      :first_name,
                                      :last_name,

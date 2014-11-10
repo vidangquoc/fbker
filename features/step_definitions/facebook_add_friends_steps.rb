@@ -211,7 +211,7 @@ def confirm_facebook_friend_inviting_warning_if_shown(options)
       
       SystemMessage.save_message('important', "I clicked friend inviting warning, account: #{@account.id}", @account.id)
       
-      @account.update_attribute :friend_invitation_warnings, @account.friend_invitation_warnings + 1
+      @account.increase_friend_invitation_warnings
       
       wait dev: 3, pro: 10
       
