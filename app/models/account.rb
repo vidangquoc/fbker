@@ -257,7 +257,7 @@ class Account < ActiveRecord::Base
   private
   
   def suitable_for_friend_invitation_activities
-    is_facebook_friend_requests_auto_cleanable || (!reach_max_pending_requests && !reach_friend_request_quota_today)
+    ready_for_friend_request? && ( is_facebook_friend_requests_auto_cleanable || (!reach_max_pending_requests && !reach_friend_request_quota_today) )
   end
   
   def number_of_allowable_facebook_friend_requests

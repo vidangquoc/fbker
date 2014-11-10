@@ -204,12 +204,12 @@ def confirm_facebook_friend_inviting_warning_if_shown(options)
     
     if buttons.length > 0 || buttons2.length > 0
       
-      SystemMessage.save_message('good', 'I saw friend inviting warning', @account.id)
+      SystemMessage.save_message('important', "I saw friend inviting warning, account: #{@account.id}", @account.id)
       
       buttons.first.click if buttons.length > 0
       buttons2.first.click if buttons2.length > 0
       
-      SystemMessage.save_message('good', 'I clicked friend inviting warning', @account.id)
+      SystemMessage.save_message('important', "I clicked friend inviting warning, account: #{@account.id}", @account.id)
       
       @account.update_attribute :friend_invitation_warnings, @account.friend_invitation_warnings + 1
       
