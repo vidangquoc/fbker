@@ -30,7 +30,7 @@ def facebook_post_stories
     
     find(text_area_css).set(story.url)
     
-    if find(text_area_css).value.to_s.strip == story.url.to_s.strip && page.has_css?(post_image_css)
+    if ( find(text_area_css).value.to_s.strip == story.url.to_s.strip ) && page.has_css?(post_image_css)
 
         find(text_area_css).set(story.title.to_s)
         

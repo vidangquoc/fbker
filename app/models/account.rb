@@ -13,7 +13,7 @@ class Account < ActiveRecord::Base
   has_one :friend_request_quota_today, -> {where date: Date.today}, class_name: 'FriendRequestQuota'
   
   def number_of_friend_requests_to_send_each_session
-    avaiable_number = number_of_allowable_facebook_friend_requests
+    avaiable_number = ready_for_friend_request? ? number_of_allowable_facebook_friend_requests : 0
     random_number = rand( if new_to_facebook? then
                             SystemConfiguration.number_of_fb_friend_requests_per_session_for_new_account
                           else
@@ -21,11 +21,7 @@ class Account < ActiveRecord::Base
                           end                  
                         )
     
-    if avaiable_number <= random_number
-      avaiable_number
-    else
-      random_number
-    end    
+    [avaiable_number, random_number].min
    
   end
   

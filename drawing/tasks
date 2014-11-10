@@ -1,3 +1,4 @@
++ Start new session of browse multi to replace failed ones
 + Check Support Dashboard for warning
 + Add other type of auto clean requests, only delete requests if number of old request reach a threshold
 + Posting
