@@ -85,7 +85,11 @@ def facebook_post_stories
     
     if_not_found_raise('.uiOverlayFooter button.layerConfirm').click
     
+    story.record_post(@account)
+    
     wait dev: 2, pro: 3
+    
+  else
     
   end
   
