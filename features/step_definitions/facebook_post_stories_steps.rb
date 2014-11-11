@@ -28,13 +28,13 @@ def facebook_post_stories
     post_button_css = "#{post_form_css} button[type=submit]:enabled"
     post_image_css = "#{post_form_css} .uiScaledImageContainer img"
     
-    find(text_area_css).set(story.url)
+    if_not_found_raise(text_area_css).set(story.url)
     
     if ( find(text_area_css).value.to_s.strip == story.url.to_s.strip ) && page.has_css?(post_image_css)
 
-        find(text_area_css).set(story.title.to_s)
+        if_not_found_raise(text_area_css).set(story.title.to_s)
         
-        find(post_button_css).click
+        if_not_found_raise(post_button_css).click
       
         story.record_post(@account)
      
@@ -65,13 +65,13 @@ def facebook_post_stories
     
     story.with_image_temp_path do |image_tmp_path|
     
-      find(file_field_css).set(image_tmp_path)
+      if_not_found_raise(file_field_css).set(image_tmp_path)
       
       sleep 1          
       
-      find(image_post_text_area_css).set(story.title.to_s)
+      if_not_found_raise(image_post_text_area_css).set(story.title.to_s)
 
-      find(image_post_button_css).click()
+      if_not_found_raise(image_post_button_css).click()
       
     end
     
@@ -83,4 +83,12 @@ rescue NoCssSelectorsMatch => e
   
   SystemMessage.save_message('error', "#{e.message}, session: #{@session.id}", @account.id)
   
+end
+
+def if_not_found_raise(css_selector)
+  begin 
+    find(css_selector)
+  rescue Capybara::ElementNotFound  => e
+    raise NoCssSelectorsMatch, e.message
+  end
 end
