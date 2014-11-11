@@ -87,11 +87,9 @@ def facebook_post_stories
     
     story.record_post(@account)
     
-    wait dev: 2, pro: 3
-    
-  else
-    
   end
+  
+  wait dev: 2, pro: 5
   
 rescue NoCssSelectorsMatch => e
   

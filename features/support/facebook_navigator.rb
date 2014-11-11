@@ -44,7 +44,7 @@ module FacebookNavigator
       
     end
         
-    accept_browser_leaving_page_dialog
+    #accept_browser_leaving_page_dialog
       
   end
   
