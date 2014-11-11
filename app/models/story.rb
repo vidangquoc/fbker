@@ -2,7 +2,7 @@ class Story < ActiveRecord::Base
   
   mount_uploader :image, StoryImageUploader
   
-  TYPES = {:url => 'URL', :image => 'Image'}
+  TYPES = {:url => 'URL', :image => 'Image', :facebook_post => 'Facebook Post'}
   
   PURPOSES = {:business => 'For Business', 'attract_likes' => 'Attract Likes'}
   

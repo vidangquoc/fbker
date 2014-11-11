@@ -77,6 +77,16 @@ def facebook_post_stories
     
     story.record_post(@account)
     
+  when 'facebook_post'
+    
+    visit story.url
+    
+    if_not_found_raise('a[role="button"', text: /(Share)|(Chia sẻ)/).click
+    
+    if_not_found_raise('.uiOverlayFooter button.layerConfirm').click
+    
+    wait dev: 2, pro: 3
+    
   end
   
 rescue NoCssSelectorsMatch => e
@@ -85,9 +95,9 @@ rescue NoCssSelectorsMatch => e
   
 end
 
-def if_not_found_raise(css_selector)
+def if_not_found_raise(css_selector, options = {})
   begin 
-    find(css_selector)
+    find(css_selector, options)
   rescue Capybara::ElementNotFound  => e
     raise NoCssSelectorsMatch, e.message
   end
