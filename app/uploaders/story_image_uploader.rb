@@ -3,8 +3,8 @@
 class StoryImageUploader < CarrierWave::Uploader::Base
 
   # Include RMagick or MiniMagick support:
-  # include CarrierWave::RMagick
-  include CarrierWave::MiniMagick
+  include CarrierWave::RMagick
+  #include CarrierWave::MiniMagick
 
   # Choose what kind of storage to use for this uploader:
   storage :file
@@ -35,6 +35,10 @@ class StoryImageUploader < CarrierWave::Uploader::Base
   version :thumb do
     process :resize_to_fit => [50, 50]
   end
+  
+  version :facebook do
+    process :text_bottom
+  end
 
   # Add a white list of extensions which are allowed to be uploaded.
   # For images you might use something like this:
@@ -47,5 +51,42 @@ class StoryImageUploader < CarrierWave::Uploader::Base
   # def filename
   #   "something.jpg" if original_filename
   # end
-
+  
+  private
+  
+  def watermark_with_logo
+    manipulate! do |img|
+      logo = Magick::Image.read("#{Rails.root}/app/assets/images/sort_desc.png").first
+      img = img.composite(logo, Magick::SouthWestGravity, 0, 0, Magick::OverCompositeOp)
+    end
+  end
+    
+  def text_bottom
+    
+    manipulate! do |source|
+    
+      image = resize_by_width( source, 470 )
+      canvas = Magick::Image.new(470, image.rows + 22)
+      canvas = canvas.composite(image, Magick::NorthWestGravity, 0, 0, Magick::OverCompositeOp)
+      
+      watermark_text = Magick::Draw.new
+      watermark_text.annotate(canvas, 0,0,0,5, 'sieuweb.vn') do
+        self.gravity = Magick::SouthGravity
+        self.pointsize = 12
+        self.fill = 'purple' # 'green', 'purple', '#DD133B'
+        self.stroke = "none"
+      end
+      
+      canvas
+      
+    end
+    
+  end
+  
+  def resize_by_width(image, new_width)
+    
+    image.scale(new_width, new_width * image.rows/image.columns)
+  
+  end
+  
 end

@@ -22,7 +22,7 @@ class Story < ActiveRecord::Base
     
     tmp_image_path = Rails.root.join('tmp', 'images', create_image_tmp_name)
     
-    FileUtils.cp(image.current_path, tmp_image_path)
+    FileUtils.cp(image.facebook.current_path, tmp_image_path)
     
     yield(tmp_image_path)
     

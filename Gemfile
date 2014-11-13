@@ -55,7 +55,8 @@ gem 'bootstrap-sass-extras'
 gem 'language_detector', path: '/home/vidaica/personal/projects/things/language_detector'
 gem 'activerecord-import' # for bulk database insertion
 gem 'carrierwave'
-gem 'mini_magick'
+#gem 'mini_magick'
+gem 'rmagick'
 
 
 gem 'cucumber', '1.2.5'
