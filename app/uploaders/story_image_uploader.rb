@@ -64,16 +64,19 @@ class StoryImageUploader < CarrierWave::Uploader::Base
   def text_bottom
     
     manipulate! do |source|
-      
     
-      image = resize_by_width( source, 470 )
+      bottom_height           = 24
+      horizontal_line_height  = 1
+      image_width             = 470
+      text_font_size          = 14
       
-      #write_text_on_image(image, "Lịch lãm không thể hiện ở những gì bạn khoác trên người. \n Mà ở hành vi của bạn.", color: 'white')
-           
-      canvas = Magick::Image.new(470, image.rows + 22)
+      image   = resize_by_width( source, image_width )
+      canvas = Magick::Image.new(image.columns, image.rows + bottom_height + horizontal_line_height)
       canvas = canvas.composite(image, Magick::NorthWestGravity, 0, 0, Magick::OverCompositeOp)
       
-      write_text_on_image(canvas, 'sieuweb.vn - AI CŨNG CÓ THỂ LÀM WEB', gravity: Magick::SouthGravity, color: 'purple')
+      canvas = add_horizontal_line_to_image(canvas, color: '#D9D9D9', bottom: bottom_height)
+      
+      write_text_on_image(canvas, 'sieuweb.vn - ai cũng có thể làm web', gravity: Magick::SouthGravity, color: 'purple', bottom: (bottom_height-text_font_size)/2, pointsize: text_font_size)
      
       canvas
       
@@ -95,12 +98,24 @@ class StoryImageUploader < CarrierWave::Uploader::Base
     bottom          = options.fetch(:bottom){0}
     left            = options.fetch(:left){0}
     
-    watermark_text.annotate(image, top,right,bottom,left, text) do
+    watermark_text.annotate(image,left,top,right,bottom,text) do
       self.gravity =    options.fetch(:gravity){ Magick::NorthGravity }
       self.pointsize =  options.fetch(:pointsize){ 14 }
       self.fill =       options.fetch(:color){ 'black' } #'white', 'green', 'purple', '#DD133B'
       self.stroke =     options.fetch(:stroke){ 'none' }
     end
+    
+  end
+  
+  def add_horizontal_line_to_image(image, options = {})
+    
+    color           = options.fetch(:color){ 'black' }
+    line_width      = options.fetch(:line_width){ 1 }
+    bottom          = options.fetch(:bottom){ 1 }
+    
+    line   = Magick::Image.new(image.columns, line_width){|l| l.background_color = color }
+    
+    image.composite(line, Magick::SouthGravity, 0, bottom, Magick::OverCompositeOp)
     
   end
   
