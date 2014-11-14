@@ -64,19 +64,17 @@ class StoryImageUploader < CarrierWave::Uploader::Base
   def text_bottom
     
     manipulate! do |source|
+      
     
       image = resize_by_width( source, 470 )
+      
+      #write_text_on_image(image, "Lịch lãm không thể hiện ở những gì bạn khoác trên người. \n Mà ở hành vi của bạn.", color: 'white')
+           
       canvas = Magick::Image.new(470, image.rows + 22)
       canvas = canvas.composite(image, Magick::NorthWestGravity, 0, 0, Magick::OverCompositeOp)
       
-      watermark_text = Magick::Draw.new
-      watermark_text.annotate(canvas, 0,0,0,5, 'sieuweb.vn') do
-        self.gravity = Magick::SouthGravity
-        self.pointsize = 12
-        self.fill = 'purple' # 'green', 'purple', '#DD133B'
-        self.stroke = "none"
-      end
-      
+      write_text_on_image(canvas, 'sieuweb.vn - AI CŨNG CÓ THỂ LÀM WEB', gravity: Magick::SouthGravity, color: 'purple')
+     
       canvas
       
     end
@@ -87,6 +85,23 @@ class StoryImageUploader < CarrierWave::Uploader::Base
     
     image.scale(new_width, new_width * image.rows/image.columns)
   
+  end
+
+  def write_text_on_image(image, text, options = {})
+    
+    watermark_text  = Magick::Draw.new
+    top             = options.fetch(:top){0}
+    right           = options.fetch(:right){0}
+    bottom          = options.fetch(:bottom){0}
+    left            = options.fetch(:left){0}
+    
+    watermark_text.annotate(image, top,right,bottom,left, text) do
+      self.gravity =    options.fetch(:gravity){ Magick::NorthGravity }
+      self.pointsize =  options.fetch(:pointsize){ 14 }
+      self.fill =       options.fetch(:color){ 'black' } #'white', 'green', 'purple', '#DD133B'
+      self.stroke =     options.fetch(:stroke){ 'none' }
+    end
+    
   end
   
 end
