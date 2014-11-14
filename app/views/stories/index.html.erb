@@ -100,8 +100,8 @@
   
         <td>
     
-          <input ng-model='active_story.image' error-message='story_errors.image' />
-  
+          <input type='file'  error-message='story_errors.image' data-file='active_story.image'/>
+    
         </td>
   
         <td>
@@ -217,8 +217,8 @@
         </td>
 
         <td>
-  
-          {{story.image}}
+           
+          <img ng-src='{{story.image_thumb_url}}' />
   
         </td>
 

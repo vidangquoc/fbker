@@ -16,7 +16,7 @@ class StoriesController < ApplicationController
 
 
 
-        render json: "{\"stories\": #{result[:query].to_json()}, \"total_items\": #{result[:count]} }"
+        render json: "{\"stories\": #{result[:query].to_json(:methods => [:image_thumb_url])}, \"total_items\": #{result[:count]} }"
 
 
         

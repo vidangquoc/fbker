@@ -134,4 +134,7 @@ app.controller "StoryIndexController", ["$scope", "$window", "$http", "storage",
       
       $scope.story_errors=response.data.errors
 
+
+
+
 ]

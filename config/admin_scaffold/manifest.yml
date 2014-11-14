@@ -186,6 +186,9 @@ story:
           header: Posted
         url:
           value_type: colapse-text
+        image:
+          value_type: image
+          image_url_name: image_thumb_url
   
     form:
       columns:
