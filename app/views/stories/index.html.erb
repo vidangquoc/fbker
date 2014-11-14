@@ -2,6 +2,10 @@
 
 <input type='hidden' ng-init='story_types=<%= Story::TYPES.to_json %>' />
 <input type='hidden' ng-init='purposes=<%= Story::PURPOSES.to_json %>' />
+<input type='hidden' ng-init='title_positions=<%= Story::POSITIONS.to_json %>' />
+<input type='hidden' ng-init='title_colors=<%= Story::COLORS.to_json %>' />
+<input type='hidden' ng-init='ad_title_positions=<%= Story::POSITIONS.to_json %>' />
+<input type='hidden' ng-init='ad_title_colors=<%= Story::COLORS.to_json %>' />
 
   <input type='hidden' ng-init='new_story=<%= Story.new.to_json %>' />
 
@@ -22,8 +26,6 @@
 
         <th sortable-header sorting_handler='sort' sorted_column='id' ng-model='params.sorting' >Id</th>
 
-        <th sortable-header sorting_handler='sort' sorted_column='title' ng-model='params.sorting' >Title</th>
-
         <th sortable-header sorting_handler='sort' sorted_column='story_type' ng-model='params.sorting' >Type</th>
 
         <th sortable-header sorting_handler='sort' sorted_column='purpose' ng-model='params.sorting' >Purpose</th>
@@ -39,6 +41,18 @@
         <th sortable-header sorting_handler='sort' sorted_column='priority' ng-model='params.sorting' >Priority</th>
 
         <th sortable-header sorting_handler='sort' sorted_column='active' ng-model='params.sorting' >Active</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='title' ng-model='params.sorting' >Title</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='title_position' ng-model='params.sorting' >Title Position</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='title_color' ng-model='params.sorting' >Title Color</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='ad_title' ng-model='params.sorting' >Ad Title</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='ad_title_position' ng-model='params.sorting' >Ad Title Position</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='ad_title_color' ng-model='params.sorting' >Ad Title Color</th>
 
         <th sortable-header sorting_handler='sort' sorted_column='created_at' ng-model='params.sorting' >Created At</th>
         
@@ -57,12 +71,6 @@
         <td>
     
           {{active_story.id}}
-  
-        </td>
-  
-        <td>
-    
-          <input ng-model='active_story.title' error-message='story_errors.title' />
   
         </td>
   
@@ -92,7 +100,7 @@
   
         <td>
     
-          <input type="file" data-file="active_story.image" error-message='story_errors.image'/>
+          <input ng-model='active_story.image' error-message='story_errors.image' />
   
         </td>
   
@@ -122,6 +130,54 @@
   
         <td>
     
+          <input ng-model='active_story.title' error-message='story_errors.title' />
+  
+        </td>
+  
+        <td>
+        
+          <select ng-model='active_story.title_position'  error-message='story_errors.title_position' >
+  <option value='' ng-selected='!active_story.title_position'> -- Title Position -- </option>
+  <option ng-repeat='(key, value) in title_positions' value='{{key}}' ng-selected='key==active_story.title_position' >{{value}}</option>
+</select>
+    
+        </td>
+  
+        <td>
+        
+          <select ng-model='active_story.title_color'  error-message='story_errors.title_color' >
+  <option value='' ng-selected='!active_story.title_color'> -- Title Color -- </option>
+  <option ng-repeat='(key, value) in title_colors' value='{{key}}' ng-selected='key==active_story.title_color' >{{value}}</option>
+</select>
+    
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_story.ad_title' error-message='story_errors.ad_title' />
+  
+        </td>
+  
+        <td>
+        
+          <select ng-model='active_story.ad_title_position'  error-message='story_errors.ad_title_position' >
+  <option value='' ng-selected='!active_story.ad_title_position'> -- Ad Title Position -- </option>
+  <option ng-repeat='(key, value) in ad_title_positions' value='{{key}}' ng-selected='key==active_story.ad_title_position' >{{value}}</option>
+</select>
+    
+        </td>
+  
+        <td>
+        
+          <select ng-model='active_story.ad_title_color'  error-message='story_errors.ad_title_color' >
+  <option value='' ng-selected='!active_story.ad_title_color'> -- Ad Title Color -- </option>
+  <option ng-repeat='(key, value) in ad_title_colors' value='{{key}}' ng-selected='key==active_story.ad_title_color' >{{value}}</option>
+</select>
+    
+        </td>
+  
+        <td>
+    
           {{active_story.created_at}}
   
         </td>
@@ -144,32 +200,26 @@
 
         <td>
   
-          {{story.title}}
+          {{story_types[story.story_type]}}
   
         </td>
 
         <td>
   
-            {{story_types[story.story_type]}}
+          {{purposes[story.purpose]}}
+  
+        </td>
+
+        <td>
+           
+          <span class="glyphicon glyphicon-eye-open" colapse-text text='{{story.url}}' style='cursor: pointer'></span>
   
         </td>
 
         <td>
   
-            {{purposes[story.purpose]}}
+          {{story.image}}
   
-        </td>
-
-        <td>
-  
-          {{story.url}}
-  
-        </td>
-
-        <td>
-          <div style='width:50px; height: 50px'>
-            <img ng-src={{story.image_thumb_url}} />
-          </div>  
         </td>
 
         <td>
@@ -193,6 +243,42 @@
         <td>
   
           <input type='checkbox' disabled='disabled' ng-checked='story.active'/>
+  
+        </td>
+
+        <td>
+  
+          {{story.title}}
+  
+        </td>
+
+        <td>
+  
+          {{title_positions[story.title_position]}}
+  
+        </td>
+
+        <td>
+  
+          {{title_colors[story.title_color]}}
+  
+        </td>
+
+        <td>
+  
+          {{story.ad_title}}
+  
+        </td>
+
+        <td>
+  
+          {{ad_title_positions[story.ad_title_position]}}
+  
+        </td>
+
+        <td>
+  
+          {{ad_title_colors[story.ad_title_color]}}
   
         </td>
 

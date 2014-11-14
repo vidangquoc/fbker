@@ -6,7 +6,15 @@ class Story < ActiveRecord::Base
   
   PURPOSES = {:business => 'For Business', 'attract_likes' => 'Attract Likes'}
   
+  COLORS = {white: 'White', black: 'Black', purple: 'Purple'}
+  
+  POSITIONS = {north: 'North', west: 'West', south: 'South', east: 'East', northwest: 'NorthWest', southwest: 'Southwest' ,northeast: 'Northeast', southeast: 'Southeast'}
+  
   has_many :posts, dependent: :destroy
+  
+  validates :story_type, presence: true
+  validates :url, presence: true, if: ->{image.blank?}
+  validates :image, presence: true, if: ->{url.blank?}
   
   def image_name
     image.url.to_s.gsub(/^.*\//,'') if !image.nil?

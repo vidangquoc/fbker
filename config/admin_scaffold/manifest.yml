@@ -155,8 +155,20 @@ story:
 
   list:
     columns:
-      order: id, title,story_type,purpose,url,image,expected_posted_times,posted_times,priority,active,created_at
+      order: id, story_type,purpose,url,image,expected_posted_times,posted_times,priority,active,title, title_position, title_color, ad_title, ad_title_position, ad_title_color, created_at
       customize:
+        title_position:
+          value_type: group
+          value_group_expression: Story::POSITIONS
+        title_color:
+          value_type: group
+          value_group_expression: Story::COLORS
+        ad_title_position:
+          value_type: group
+          value_group_expression: Story::POSITIONS
+        ad_title_color:
+          value_type: group
+          value_group_expression: Story::COLORS
         story_type:
           value_type: group
           value_group_expression: Story::TYPES
@@ -172,9 +184,11 @@ story:
           header: Expected
         posted_times:
           header: Posted
+        url:
+          value_type: colapse-text
   
     form:
       columns:
-        active: title,story_type,purpose,url,image,expected_posted_times,priority,active
+        active: story_type,purpose,url,image,expected_posted_times,priority,active,title,title_position,title_color, ad_title, ad_title_position, ad_title_color
             
                 

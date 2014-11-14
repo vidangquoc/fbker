@@ -16,7 +16,7 @@ class StoriesController < ApplicationController
 
 
 
-        render json: "{\"stories\": #{result[:query].to_json(methods: [:image_thumb_url])}, \"total_items\": #{result[:count]} }"
+        render json: "{\"stories\": #{result[:query].to_json()}, \"total_items\": #{result[:count]} }"
 
 
         
@@ -31,8 +31,7 @@ class StoriesController < ApplicationController
   def new   
   end
   
-  def create
-    Log.debug(params)
+  def create    
     respond_with Story.create(story_params)    
   end
   
@@ -58,7 +57,7 @@ class StoriesController < ApplicationController
   private
   
   def story_params
-    params.require(:story).permit(:title,:story_type,:purpose,:url,:image,:expected_posted_times,:priority,:active)
+    params.require(:story).permit(:story_type,:purpose,:url,:image,:expected_posted_times,:priority,:active,:title,:title_position,:title_color,:ad_title,:ad_title_position,:ad_title_color)
   end
     
 end

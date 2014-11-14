@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20141110032948) do
+ActiveRecord::Schema.define(version: 20141114084135) do
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"
@@ -105,6 +105,11 @@ ActiveRecord::Schema.define(version: 20141110032948) do
     t.boolean  "active",                default: false
     t.datetime "created_at"
     t.string   "image"
+    t.string   "title_color"
+    t.string   "title_position"
+    t.string   "ad_title"
+    t.string   "ad_title_position"
+    t.string   "ad_title_color"
   end
 
   create_table "system_configurations", force: true do |t|
