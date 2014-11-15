@@ -144,7 +144,7 @@ class StoryImageUploader < CarrierWave::Uploader::Base
   end
   
   def get_gravity(name)
-    Object.const_get "Magick::#{name.sub('bottom', 'south').camelcase}Gravity"
+    Object.const_get "Magick::#{name.to_s.sub('bottom', 'south').camelcase}Gravity"
   end
   
   def get_text_offsets(text_position)
