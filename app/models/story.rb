@@ -45,6 +45,12 @@ class Story < ActiveRecord::Base
   validates :url, presence: true, if: ->{image.blank?}
   validates :image, presence: true, if: ->{url.blank?}
   
+  validates :ad_title_position, presence: true, if: ->{!ad_title.blank?}
+  validates :ad_title_color, presence: true, if: ->{!ad_title.blank?}
+  
+  validates :title_position, presence: true, if: ->{!title.blank?}
+  validates :title_color, presence: true, if: ->{!title.blank?}
+  
   after_initialize :set_default_ad_title
      
   def image_name
