@@ -4,7 +4,7 @@
 <input type='hidden' ng-init='purposes=<%= Story::PURPOSES.to_json %>' />
 <input type='hidden' ng-init='title_positions=<%= Story::POSITIONS.to_json %>' />
 <input type='hidden' ng-init='title_colors=<%= Story::COLORS.to_json %>' />
-<input type='hidden' ng-init='ad_title_positions=<%= Story::POSITIONS.to_json %>' />
+<input type='hidden' ng-init='ad_title_positions=<%= Story::AD_POSITIONS.to_json %>' />
 <input type='hidden' ng-init='ad_title_colors=<%= Story::COLORS.to_json %>' />
 
   <input type='hidden' ng-init='new_story=<%= Story.new.to_json %>' />
@@ -178,7 +178,7 @@
   
         <td>
     
-          {{active_story.created_at}}
+         
   
         </td>
       
@@ -213,12 +213,21 @@
         <td>
            
           <span class="glyphicon glyphicon-eye-open" colapse-text text='{{story.url}}' style='cursor: pointer'></span>
+          
+
   
         </td>
 
         <td>
-           
-          <img ng-src='{{story.image_thumb_url}}' />
+                    
+          <ul class="enlarge" ng-show='story.image_thumb_url'>
+            <li>
+              <img ng-src='{{story.image_thumb_url}}' />
+              <span>
+                <img ng-src='{{story.image_facebook_url}}' alt="Deckchairs" />                
+              </span>
+            </li>  
+          </ul>
   
         </td>
 

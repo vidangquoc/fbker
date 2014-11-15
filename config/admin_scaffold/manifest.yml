@@ -165,7 +165,7 @@ story:
           value_group_expression: Story::COLORS
         ad_title_position:
           value_type: group
-          value_group_expression: Story::POSITIONS
+          value_group_expression: Story::AD_POSITIONS
         ad_title_color:
           value_type: group
           value_group_expression: Story::COLORS

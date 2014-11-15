@@ -6,9 +6,38 @@ class Story < ActiveRecord::Base
   
   PURPOSES = {:business => 'For Business', 'attract_likes' => 'Attract Likes'}
   
-  COLORS = {white: 'White', black: 'Black', purple: 'Purple'}
+  COLORS = {
+    red:    'Red',
+    orange: 'Orange',
+    yellow: 'Yellow',
+    blue:   'Blue',
+    green:  'Green',
+    purple: 'Purple',
+    white:  'White',
+    black:  'Black',
+    pink:   'Pink',
+    gray:   'Gray',
+    brown:  'Brown',
+  }
   
-  POSITIONS = {north: 'North', west: 'West', south: 'South', east: 'East', northwest: 'NorthWest', southwest: 'Southwest' ,northeast: 'Northeast', southeast: 'Southeast'}
+  POSITIONS = {
+    none:   'None',
+    north:  'North',
+    west:   'West',
+    south:  'South',
+    east:   'East',
+    north_west: 'North West',
+    north_east: 'North East',
+    south_west: 'South West',
+    south_east: 'South East',
+    center: 'Center'
+  }
+  
+  AD_POSITIONS = POSITIONS.merge({
+    bottom: 'Bottom',
+    bottom_west: 'Bottom West',
+    bottom_east: 'Bottom East'
+  })
   
   has_many :posts, dependent: :destroy
   
@@ -16,12 +45,18 @@ class Story < ActiveRecord::Base
   validates :url, presence: true, if: ->{image.blank?}
   validates :image, presence: true, if: ->{url.blank?}
   
+  after_initialize :set_default_ad_title
+     
   def image_name
     image.url.to_s.gsub(/^.*\//,'') if !image.nil?
   end
   
   def image_thumb_url
     image.thumb.url
+  end
+  
+  def image_facebook_url
+    image.facebook.url.to_s + '?' + rand.to_s
   end
   
   def with_image_temp_path
@@ -53,6 +88,10 @@ class Story < ActiveRecord::Base
   
   def create_image_tmp_name
     ( ('A'..'Z').to_a.sample(2)+ 6.times.map{rand(0..9)} ).join + '.' + image.file.extension.downcase
+  end
+  
+  def set_default_ad_title
+    self.ad_title = SystemConfiguration.default_ad_title
   end
   
 end

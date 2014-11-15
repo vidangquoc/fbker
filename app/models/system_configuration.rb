@@ -73,6 +73,10 @@ class SystemConfiguration < ActiveRecord::Base
     def post_story_interval_minutes
       read(:post_story_interval_minutes, :integer, 120)
     end
+    
+    def default_ad_title
+      read(:default_ad_title, :string, 'thugianxiu.com - giúp bạn thư giãn')
+    end
    
     private
     

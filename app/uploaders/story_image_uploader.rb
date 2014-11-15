@@ -65,20 +65,46 @@ class StoryImageUploader < CarrierWave::Uploader::Base
     
     manipulate! do |source|
     
-      bottom_height           = 24
+      bottom_height           = 50
       horizontal_line_height  = 1
       image_width             = 470
       text_font_size          = 14
       
       image   = resize_by_width( source, image_width )
-      canvas = Magick::Image.new(image.columns, image.rows + bottom_height + horizontal_line_height)
-      canvas = canvas.composite(image, Magick::NorthWestGravity, 0, 0, Magick::OverCompositeOp)
       
-      canvas = add_horizontal_line_to_image(canvas, color: '#D9D9D9', bottom: bottom_height)
+      if model.title_position != 'none' && !model.title.blank?
+        
+        offset_x, offset_y = get_text_offsets(model.title_position)
+        
+        write_text_on_image(image, model.title,
+                            gravity: get_gravity(model.title_position),
+                            color: model.title_color,                            
+                            offset_x: offset_x,
+                            offset_y: offset_y,
+                            pointsize: text_font_size
+                          )
+      end
       
-      write_text_on_image(canvas, 'sieuweb.vn - ai cũng có thể làm web', gravity: Magick::SouthGravity, color: 'purple', bottom: (bottom_height-text_font_size)/2, pointsize: text_font_size)
+      if model.ad_title_position != 'none' && !model.ad_title.blank?
+        
+        if model.ad_title_position =~ /bottom/
+          canvas  = Magick::Image.new(image.columns, image.rows + bottom_height + horizontal_line_height)
+          image   = canvas.composite(image, Magick::NorthWestGravity, 0, 0, Magick::OverCompositeOp)
+          image   = add_horizontal_line_to_image(image, color: '#D9D9D9', bottom: bottom_height)          
+        end
+        
+        offset_x, offset_y = get_text_offsets(model.ad_title_position)
+        
+        write_text_on_image(image, model.ad_title,
+                            gravity: get_gravity(model.ad_title_position),
+                            color: model.ad_title_color,                            
+                            offset_x: offset_x,
+                            offset_y: offset_y,
+                            pointsize: text_font_size
+                          )
+      end
      
-      canvas
+      image
       
     end
     
@@ -92,13 +118,11 @@ class StoryImageUploader < CarrierWave::Uploader::Base
 
   def write_text_on_image(image, text, options = {})
     
-    watermark_text  = Magick::Draw.new
-    top             = options.fetch(:top){0}
-    right           = options.fetch(:right){0}
-    bottom          = options.fetch(:bottom){0}
-    left            = options.fetch(:left){0}
+    watermark_text  = Magick::Draw.new   
+    offset_x           = options.fetch(:offset_x){0}
+    offset_y           = options.fetch(:offset_y){0}
     
-    watermark_text.annotate(image,left,top,right,bottom,text) do
+    watermark_text.annotate(image,0,0,offset_x,offset_y,text) do
       self.gravity =    options.fetch(:gravity){ Magick::NorthGravity }
       self.pointsize =  options.fetch(:pointsize){ 14 }
       self.fill =       options.fetch(:color){ 'black' } #'white', 'green', 'purple', '#DD133B'
@@ -117,6 +141,26 @@ class StoryImageUploader < CarrierWave::Uploader::Base
     
     image.composite(line, Magick::SouthGravity, 0, bottom, Magick::OverCompositeOp)
     
+  end
+  
+  def get_gravity(name)
+    Object.const_get "Magick::#{name.sub('bottom', 'south').camelcase}Gravity"
+  end
+  
+  def get_text_offsets(text_position)
+    case text_position
+    when /bottom/       then [1,1]
+    when 'east'         then [5,0]
+    when 'west'         then [5,0]
+    when 'north'        then [0,5]
+    when 'north_west'   then [5,5]
+    when 'north_east'   then [5,5]
+    when 'south'        then [0,5]
+    when 'south_west'   then [5,5]
+    when 'south_east'   then [5,5]
+    else
+      [0,0,0,0]
+    end
   end
   
 end
