@@ -98,8 +98,10 @@ class Story < ActiveRecord::Base
   
   def set_default
     self.ad_title = SystemConfiguration.default_ad_title
-    self.ad_title_position  = 'bottom_west'
-    self.ad_title_color     = 'purple'
+    self.ad_title_position      = 'bottom_west'
+    self.ad_title_color         = 'purple'
+    self.priority               = 2
+    self.expected_posted_times  = 1000
   end
   
 end
