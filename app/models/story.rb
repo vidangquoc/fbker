@@ -51,7 +51,7 @@ class Story < ActiveRecord::Base
   validates :title_position, presence: true, if: ->{!title.blank?}
   validates :title_color, presence: true, if: ->{!title.blank?}
   
-  after_initialize :set_default_ad_title
+  after_initialize :set_default
      
   def image_name
     image.url.to_s.gsub(/^.*\//,'') if !image.nil?
@@ -96,8 +96,10 @@ class Story < ActiveRecord::Base
     ( ('A'..'Z').to_a.sample(2)+ 6.times.map{rand(0..9)} ).join + '.' + image.file.extension.downcase
   end
   
-  def set_default_ad_title
+  def set_default
     self.ad_title = SystemConfiguration.default_ad_title
+    self.ad_title_position  = 'bottom_west'
+    self.ad_title_color     = 'purple'
   end
   
 end
