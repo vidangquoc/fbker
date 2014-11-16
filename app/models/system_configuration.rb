@@ -74,12 +74,32 @@ class SystemConfiguration < ActiveRecord::Base
       read(:post_story_interval_minutes, :integer, 120)
     end
     
-    def default_ad_title
-      read(:default_ad_title, :string, 'thugianxiu.com - giúp bạn thư giãn')
+    def story_ad_title_font_size
+      read(:story_ad_title_font_size, :integer, 13)
     end
     
-    def ad_title_font_size
-      read(:ad_title_font_size, :integer, 13)
+    def default_story_ad_title
+      read(:default_story_ad_title, :string, 'thugianxiu.com - giúp bạn thư giãn')
+    end
+    
+    def default_story_ad_title_position
+      read(:default_story_ad_title_position, :string, 'bottom_west')
+    end
+    
+    def default_story_ad_title_color
+      read(:default_story_ad_title_color, :string, 'purple')
+    end
+    
+    def default_story_expected_posted_times
+      read(:default_story_expected_posted_times, :integer, 1000)
+    end
+    
+    def default_story_priority
+      read(:default_story_priority, :integer, 2)
+    end
+    
+    def default_story_active_status
+      read(:default_story_active_status, :boolean, true)
     end
    
     private
@@ -107,6 +127,7 @@ class SystemConfiguration < ActiveRecord::Base
       when :integer then Integer(value)
       when :range   then eval(value)
       when :symbol  then value.to_sym
+      when :boolean then (value == '1' || value == true ? true : false)
       else
         raise ArgumentError, "unknown data type #{datatype.inspect}"
       end

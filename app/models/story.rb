@@ -97,12 +97,12 @@ class Story < ActiveRecord::Base
   end
   
   def set_default
-    self.ad_title = SystemConfiguration.default_ad_title
-    self.ad_title_position      = 'bottom_west'
-    self.ad_title_color         = 'purple'
-    self.priority               = 2
-    self.expected_posted_times  = 1000
-    self.active = true
+    self.ad_title               = SystemConfiguration.default_story_ad_title                if ad_title.blank?
+    self.ad_title_position      = SystemConfiguration.default_story_ad_title_position       if ad_title_position.blank?
+    self.ad_title_color         = SystemConfiguration.default_story_ad_title_color          if ad_title_color.blank?
+    self.priority               = SystemConfiguration.default_story_priority                if priority.blank? || priority == 0
+    self.expected_posted_times  = SystemConfiguration.default_story_expected_posted_times   if expected_posted_times.blank? || expected_posted_times == 0
+    self.active                 = SystemConfiguration.default_story_active_status           if active.blank?
   end
   
 end
