@@ -70,7 +70,7 @@ class StoryImageUploader < CarrierWave::Uploader::Base
       image_width             = 470
       text_font_size          = 14
       
-      image   = resize_by_width( source, image_width )
+      image   = source.resize_to_fit(image_width)
       
       if model.title_position != 'none' && !model.title.blank?
         

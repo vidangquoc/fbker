@@ -51,8 +51,11 @@ class Account < ActiveRecord::Base
   end
   
   def is_facebook_friend_requests_auto_cleanable
-    facebook_friend_requests_cleaned_at.nil? ||
-    facebook_friend_requests_cleaned_at <= DateTime.now - SystemConfiguration.facebook_friend_requests_min_auto_clean_minutes.minutes #||
+    (
+      facebook_friend_requests_cleaned_at.nil? ||
+      facebook_friend_requests_cleaned_at <= DateTime.now - SystemConfiguration.facebook_friend_requests_min_auto_clean_minutes.minutes #||
+    ) &&
+    (!reach_friend_request_quota_today)
   end
     
   def update_facebook_friend_requests_cleaned_at
@@ -258,7 +261,11 @@ class Account < ActiveRecord::Base
   private
   
   def suitable_for_friend_invitation_activities
-    ready_for_friend_request? && ( is_facebook_friend_requests_auto_cleanable || (!reach_max_pending_requests && !reach_friend_request_quota_today) )
+    ready_for_friend_request? && (is_facebook_friend_requests_available? || is_facebook_friend_requests_auto_cleanable)
+  end
+  
+  def is_facebook_friend_requests_available?
+    !reach_max_pending_requests && !reach_friend_request_quota_today
   end
   
   def number_of_allowable_facebook_friend_requests
