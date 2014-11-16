@@ -9,6 +9,8 @@ end
 def facebook_add_friends
   
   number_of_people_to_invite = @account.number_of_friend_requests_to_send_each_session
+  
+  requests_cleaned = false
     
   if number_of_people_to_invite > 0
     
@@ -46,8 +48,9 @@ def facebook_add_friends
     
   else
     
-    if @account.is_facebook_friend_requests_auto_cleanable
+    if !requests_cleaned && @account.is_facebook_friend_requests_auto_cleanable
       facebook_clean_outgoing_friend_requests_automatically
+      requests_cleaned = true
       facebook_add_friends
     end
     
