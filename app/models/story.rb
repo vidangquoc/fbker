@@ -102,6 +102,7 @@ class Story < ActiveRecord::Base
     self.ad_title_color         = 'purple'
     self.priority               = 2
     self.expected_posted_times  = 1000
+    self.active = true
   end
   
 end

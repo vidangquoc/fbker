@@ -223,11 +223,11 @@ def confirm_facebook_friend_inviting_warning_if_shown(options)
      
     if buttons.length > 0
       
-      SystemMessage.save_message('good', 'I saw friend suggestion dialog', @account.id)
+      SystemMessage.save_message('good', "I saw friend suggestion dialog, account: #{@account.id}", @account.id)
       
       buttons.first.click
       
-      SystemMessage.save_message('good', 'I clicked friend suggestion dialog', @account.id)
+      SystemMessage.save_message('good', "I clicked friend suggestion dialog, account: #{@account.id}", @account.id)
       
       @account.update_attribute :friend_suggestion_dialogs, @account.friend_suggestion_dialogs + 1
       
