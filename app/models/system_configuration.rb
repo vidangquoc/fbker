@@ -77,6 +77,10 @@ class SystemConfiguration < ActiveRecord::Base
     def default_ad_title
       read(:default_ad_title, :string, 'thugianxiu.com - giúp bạn thư giãn')
     end
+    
+    def ad_title_font_size
+      read(:ad_title_font_size, :integer, 13)
+    end
    
     private
     

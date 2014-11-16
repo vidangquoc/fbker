@@ -90,7 +90,8 @@ class StoryImageUploader < CarrierWave::Uploader::Base
         if model.ad_title_position =~ /bottom/
           canvas  = Magick::Image.new(image.columns, image.rows + bottom_height + horizontal_line_height)
           image   = canvas.composite(image, Magick::NorthWestGravity, 0, 0, Magick::OverCompositeOp)
-          image   = add_horizontal_line_to_image(image, color: '#D9D9D9', bottom: bottom_height)          
+          image   = add_horizontal_line_to_image(image, color: '#D9D9D9', bottom: bottom_height)
+          text_font_size          = SystemConfiguration.ad_title_font_size
         end
         
         offset_x, offset_y = get_text_offsets(model.ad_title_position)
