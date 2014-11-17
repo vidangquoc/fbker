@@ -8,7 +8,7 @@ end
 
 def facebook_add_friends
   
-  return if @account.ready_for_friend_request?
+  return if ! @account.ready_for_friend_request?
   
   number_of_people_to_invite = @account.number_of_friend_requests_to_send_each_session
   
