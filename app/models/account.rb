@@ -13,7 +13,7 @@ class Account < ActiveRecord::Base
   has_one :friend_request_quota_today, -> {where date: Date.today}, class_name: 'FriendRequestQuota'
   
   def number_of_friend_requests_to_send_each_session
-    avaiable_number = ready_for_friend_request? ? number_of_allowable_facebook_friend_requests : 0
+    avaiable_number = number_of_allowable_facebook_friend_requests
     random_number = rand( if new_to_facebook? then
                             SystemConfiguration.number_of_fb_friend_requests_per_session_for_new_account
                           else
@@ -223,7 +223,7 @@ class Account < ActiveRecord::Base
     (old_facebook_account_ids + included_fresh_facebook_account_ids - exclued_old_facebook_account_ids)
     .uniq
     .shuffle
-    .first(rand SystemConfiguration.number_of_requests_for_auto_clean)
+    .first(facebook_friend_requests_left_for_today)
     
   end
   
@@ -261,7 +261,7 @@ class Account < ActiveRecord::Base
   private
   
   def suitable_for_friend_invitation_activities
-    ready_for_friend_request? && (is_facebook_friend_requests_available? || is_facebook_friend_requests_auto_cleanable)
+    (is_facebook_friend_requests_available? || is_facebook_friend_requests_auto_cleanable)
   end
   
   def is_facebook_friend_requests_available?
@@ -291,6 +291,10 @@ class Account < ActiveRecord::Base
   
   def facebook_friend_requests_sent_today
     invitation_batches.today_batches.sum('invited_people')
+  end
+  
+  def facebook_friend_requests_left_for_today
+    facebook_friend_requests_sent_today - facebook_friend_requests_sent_today
   end
   
   def reach_max_pending_requests

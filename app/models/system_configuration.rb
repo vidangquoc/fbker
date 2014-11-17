@@ -42,9 +42,9 @@ class SystemConfiguration < ActiveRecord::Base
       read(:facebook_friend_requests_min_auto_clean_minutes, :integer, 120)
     end
     
-    def number_of_requests_for_auto_clean
-      read(:number_of_requests_for_auto_clean, :range, '30..40')
-    end
+    #def number_of_requests_for_auto_clean
+    #  read(:number_of_requests_for_auto_clean, :range, '30..40')
+    #end
     
     def friend_request_quota_per_day
       read(:friend_request_quota_per_day, :range, '45..55')
