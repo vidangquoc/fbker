@@ -81,7 +81,9 @@ def facebook_post_stories
     
     visit story.url
     
-    if_not_found_raise('a[role="button"', text: /(Share)|(Chia sẻ)/).click
+    if_not_found_raise('a', text: /(Like)|(Thích)/).click
+    
+    if_not_found_raise('a', text: /(Share)|(Chia sẻ)/).click
     
     if_not_found_raise('.uiOverlayFooter button.layerConfirm').click
     
