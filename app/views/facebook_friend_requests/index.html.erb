@@ -21,11 +21,11 @@
       
     
       <div class='form-group'>
-        <select ng-model='search_params.status' class='form-control'>
-  <option value='' ng-selected='!params.search.status'> -- Status -- </option>
-  <option ng-repeat='(key, value) in statuses'
+        <select ng-model='search_params.request_type' class='form-control'>
+  <option value='' ng-selected='!params.search.request_type'> -- Request Type -- </option>
+  <option ng-repeat='(key, value) in request_types'
           value='{{key}}'
-          ng-selected='key==params.search.status' >{{value}}
+          ng-selected='key==params.search.request_type' >{{value}}
   </option>
 </select>
       </div>
@@ -33,11 +33,11 @@
       
     
       <div class='form-group'>
-        <select ng-model='search_params.request_type' class='form-control'>
-  <option value='' ng-selected='!params.search.request_type'> -- Request Type -- </option>
-  <option ng-repeat='(key, value) in request_types'
+        <select ng-model='search_params.status' class='form-control'>
+  <option value='' ng-selected='!params.search.status'> -- Status -- </option>
+  <option ng-repeat='(key, value) in statuses'
           value='{{key}}'
-          ng-selected='key==params.search.request_type' >{{value}}
+          ng-selected='key==params.search.status' >{{value}}
   </option>
 </select>
       </div>
