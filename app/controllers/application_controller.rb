@@ -28,11 +28,11 @@ class ApplicationController < ActionController::Base
       
         if [:string, :text].include? model_class.columns_hash[column].type
           
-          query = query.where ["#{column} like ?", "%#{value}%"]
+          query = query.where ["`#{column}` like ?", "%#{value}%"]
           
         else
           
-          query = query.where ["#{column} = ?", value]
+          query = query.where ["`#{column}` = ?", value]
           
         end
         

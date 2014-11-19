@@ -92,7 +92,7 @@ app.controller "SystemConfigurationIndexController", ["$scope", "$window", "$htt
     
     $scope.creating = true
        
-    SystemConfiguration.save {}, system_configuration: $scope.active_system_configuration
+    SystemConfiguration.save {}, $scope.active_system_configuration
 
     , (response) ->
       
@@ -118,7 +118,7 @@ app.controller "SystemConfigurationIndexController", ["$scope", "$window", "$htt
     
     $scope.updating = true
           
-    SystemConfiguration.update id: $scope.active_system_configuration.id, system_configuration: $scope.active_system_configuration
+    SystemConfiguration.update id: $scope.active_system_configuration.id, $scope.active_system_configuration
     
     , (response) ->          
             

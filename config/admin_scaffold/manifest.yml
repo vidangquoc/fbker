@@ -126,7 +126,11 @@ system_configuration:
     form:
       columns:
         active: value
-        
+    
+    search:
+      columns:
+        order: key
+       
         
 invitation_batch:
 
