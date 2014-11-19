@@ -294,7 +294,7 @@ class Account < ActiveRecord::Base
   end
   
   def facebook_friend_requests_left_for_today
-    facebook_friend_requests_sent_today - facebook_friend_requests_sent_today
+    number_of_friend_request_quota_today - facebook_friend_requests_sent_today
   end
   
   def reach_max_pending_requests
