@@ -92,7 +92,7 @@ app.controller "WebSessionIndexController", ["$scope", "$window", "$http", "stor
     
     $scope.creating = true
        
-    WebSession.save {}, web_session: $scope.active_web_session
+    WebSession.save {}, $scope.active_web_session
 
     , (response) ->
       
@@ -118,7 +118,7 @@ app.controller "WebSessionIndexController", ["$scope", "$window", "$http", "stor
     
     $scope.updating = true
           
-    WebSession.update id: $scope.active_web_session.id, web_session: $scope.active_web_session
+    WebSession.update id: $scope.active_web_session.id, $scope.active_web_session
     
     , (response) ->          
             

@@ -1,6 +1,6 @@
 <div ng-controller='WebSessionIndexController' >
 <input type='hidden' ng-init='accounts=<%= Account.all.to_json(:only => [:id, :id]) %>' />
-
+<input type='hidden' ng-init='statuses=<%= WebSession::STATUSES.to_json %>' />
 
   <input type='hidden' ng-init='new_web_session=<%= WebSession.new.to_json %>' />
 
@@ -22,19 +22,13 @@
       
     
       <div class='form-group'>
-        <input type='text' ng-model='search_params.session_type' placeholder='Session Type' class='form-control' />
-      </div>
-    
-      
-    
-      <div class='form-group'>
-        <input type='text' ng-model='search_params.status' placeholder='Status' class='form-control' />
-      </div>
-    
-      
-    
-      <div class='form-group'>
-        <input type='text' ng-model='search_params.stopped' placeholder='Stopped' class='form-control' />
+        <select ng-model='search_params.status' class='form-control'>
+  <option value='' ng-selected='!params.search.status'> -- Status -- </option>
+  <option ng-repeat='(key, value) in statuses'
+          value='{{key}}'
+          ng-selected='key==params.search.status' >{{value}}
+  </option>
+</select>
       </div>
     
       
@@ -121,15 +115,18 @@
         </td>
   
         <td>
+        
+          <select ng-model='active_web_session.status'  error-message='web_session_errors.status' >
+  <option value='' ng-selected='!active_web_session.status'> -- Status -- </option>
+  <option ng-repeat='(key, value) in statuses' value='{{key}}' ng-selected='key==active_web_session.status' >{{value}}</option>
+</select>
     
-          <input ng-model='active_web_session.status' error-message='web_session_errors.status' />
-  
         </td>
   
         <td>
+        
+          <input type='checkbox' ng-model='active_web_session.stopped'  ng-checked='active_web_session.stopped' />
     
-          <input ng-model='active_web_session.stopped' error-message='web_session_errors.stopped' />
-  
         </td>
   
         <td>
@@ -198,13 +195,13 @@
 
         <td>
   
-          {{web_session.status}}
+          {{statuses[web_session.status]}}
   
         </td>
 
         <td>
   
-          {{web_session.stopped}}
+          <input type='checkbox' disabled='disabled' ng-checked='web_session.stopped'/>
   
         </td>
 

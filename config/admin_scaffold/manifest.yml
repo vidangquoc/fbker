@@ -96,13 +96,21 @@ web_session:
           filter: "|date:'HH:mm dd/MM/yyyy'"
         error_handled:
           value_type: boolean
+        stopped:
+          value_type: boolean
+        status:
+          value_type: group
+          value_group_expression: WebSession::STATUSES
       
     search:
       columns:
-        order: account_id, session_type, status, stopped, error_handled
+        order: account_id, status, error_handled
         customize:
           error_handled:
             field_type: boolean
+          status:
+            field_type: value_group
+            value_group_expression: WebSession::STATUSES
         
     form:
       columns:

@@ -7,6 +7,13 @@ class WebSession < ActiveRecord::Base
   belongs_to :account
   
   belongs_to :current_child_session, class_name: 'WebSession', foreign_key: :current_child_session_id
+  
+  STATUSES = {
+    running: 'Running',
+    passed:  'Passed',
+    failed:  'Failed',
+    unknown: 'Unknown'
+  }
 
   def stop
     update_attribute :stopped, true
