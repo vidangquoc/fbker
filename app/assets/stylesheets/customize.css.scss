@@ -5,7 +5,7 @@ table.table thead .sorting_asc,
 table.table thead .sorting_desc,
 table.table thead .sorting_asc_disabled,
 table.table thead .sorting_desc_disabled {
-  padding-right: 12px;  
+  padding-right: 20px;  
   cursor: pointer;
   *cursor: hand;
 }
@@ -59,23 +59,33 @@ tr.editable-row td:last-child{vertical-align: middle}
   padding: 0px;
 }
 
-.table input[type=checkbox]{
-  width: auto;
-  height: auto;
-}
-
-.table div.list-group{
-  margin: 0
-}
-
-div.action-list .body{
-  display: none;
-}
-
-div.action-list a.head div{
-  height: 15px; background-color: green;cursor: pointer
-}
-
 #search_form{
   overflow: auto;
 }
+
+list-summary{margin: 0px 0px 2px 10px}
+
+/*table.inner-table{
+  width: auto;
+  width: 100%;
+  margin-left:auto;
+  margin-right:1px;
+  margin-bottom: 10px;
+  margin-top: 10px;
+}
+*/
+/*th.small{
+  width: 150px
+}
+
+th.medium{
+  width: 200px
+}
+th.large{
+  width: 250px
+}
+th.larger{
+  width: 300px
+}
+
+body{padding: 3px}*/

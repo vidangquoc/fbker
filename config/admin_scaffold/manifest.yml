@@ -148,6 +148,7 @@ invitation_batch:
 friend_request_quota:
 
   list:
+    
     columns:
       order: account_id,number_of_requests,number_of_requests_left,date
       customize:
@@ -161,7 +162,14 @@ friend_request_quota:
           date:
             field_type: date
             date_format: yy-mm-dd
-
+    
+    summary:
+      total_sent:
+        title: Sent
+        expression: FriendRequestQuota.total_sent_today
+      quota_left:
+        title: Quota Left
+        expression: FriendRequestQuota.total_left_today
 
 story:
 

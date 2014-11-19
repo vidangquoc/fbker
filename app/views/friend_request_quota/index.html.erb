@@ -34,6 +34,16 @@
     </div>    
   </form>
   
+
+  <div class='list-summary' >
+         
+      <strong>Sent: </strong><%= FriendRequestQuota.total_sent_today %>,
+         
+      <strong>Quota Left: </strong><%= FriendRequestQuota.total_left_today %>
+    
+  </div>
+
+  
   <table class='table table-bordered table-striped table-hover table-responsive'>
     <thead>
       <tr>
