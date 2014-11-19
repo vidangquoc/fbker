@@ -1,6 +1,6 @@
 <div ng-controller='SystemMessageIndexController' >
 
-
+<input type='hidden' ng-init='message_types=<%= SystemMessage::TYPES.to_json %>' />
 
   
   <form class="well form-inline" id='search_form'>
@@ -8,7 +8,13 @@
       
     
       <div class='form-group'>
-        <input type='text' ng-model='search_params.message_type' placeholder='Message Type' class='form-control' />
+        <select ng-model='search_params.message_type' class='form-control'>
+  <option value='' ng-selected='!params.search.message_type'> -- Message Type -- </option>
+  <option ng-repeat='(key, value) in message_types'
+          value='{{key}}'
+          ng-selected='key==params.search.message_type' >{{value}}
+  </option>
+</select>
       </div>
     
   
@@ -21,6 +27,8 @@
       <span class='help-inline'>items / page</span>
     </div>    
   </form>
+  
+
   
   <table class='table table-bordered table-striped table-hover table-responsive'>
     <thead>

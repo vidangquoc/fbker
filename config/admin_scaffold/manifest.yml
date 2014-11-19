@@ -61,6 +61,10 @@ system_message:
     search:
       columns:
         order: message_type
+        customize:
+          message_type:
+            field_type: value_group
+            value_group_expression: SystemMessage::TYPES
         
 
 facebook_friend_request:
