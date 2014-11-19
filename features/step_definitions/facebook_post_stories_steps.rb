@@ -101,7 +101,7 @@ end
 
 def if_not_found_raise(css_selector, options = {})
   begin 
-    find(css_selector, options)
+    scroll_to_and_click(find(css_selector, options))
   rescue Capybara::ElementNotFound  => e
     raise NoCssSelectorsMatch, e.message
   end
