@@ -117,7 +117,7 @@ module FacebookerFunctions
       
       lock = InternetLock.new(
                               @session.parent_session_id,
-                              SystemConfiguration.max_concurrent_internet_loading_sessions
+                              SystemConfiguration.sessions_max_concurrent_for_internet_loading
                             )
       
       lock.get_lock(@session.id)
@@ -146,7 +146,7 @@ module FacebookerFunctions
       
       lock = InternetLock.new(
                               "#{@session.parent_session_id}_canceling_friend_requests",
-                              SystemConfiguration.max_concurrent_canceling_friend_requests_sessions
+                              SystemConfiguration.sessions_max_concurrent_for_canceling_friend_requests
                             )
       
       lock.get_lock(@session.id)
@@ -175,7 +175,7 @@ module FacebookerFunctions
       
       lock = InternetLock.new(
                               "#{@session.parent_session_id}_adding_friend_requests",
-                              SystemConfiguration.max_concurrent_adding_friend_requests_sessions
+                              SystemConfiguration.sessions_max_concurrent_for_adding_friend_requests
                             )
       
       lock.get_lock(@session.id)

@@ -6,7 +6,7 @@ Then(/^The program polls for web sessions with reusable browser sessions$/) do
     
     child_sessions = child_sessions.select{|session| session.status == 'running'}
     
-    (SystemConfiguration.max_concurent_sessions - child_sessions.length).times do
+    (SystemConfiguration.sessions_max_concurent - child_sessions.length).times do
       child_sessions.push(session_poller_multi_start_child_session)
     end
     

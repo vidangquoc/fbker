@@ -13,7 +13,7 @@ Then(/^The program waits for accounts being passed and browse facebook with the 
         account_id: @account.id,
         session_type: 'facebook_browse_multi_child',
         parent_session_id: @session.id,
-        lifetime_minutes: rand( SystemConfiguration.session_lifetime_minutes )
+        lifetime_minutes: rand( SystemConfiguration.sessions_lifetime_minutes )
       )
       
       @session.update_attribute :current_child_session, child_session
