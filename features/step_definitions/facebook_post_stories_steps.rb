@@ -81,11 +81,11 @@ def facebook_post_stories
     
     visit story.url
     
-    page.all('a.UFILikeLink', text: /(Like)|(Thích)/).last.click
+    scroll_to_and_click( page.all('a.UFILikeLink', text: /(Like)|(Thích)/).last )
     
-    page.all('a.share_action_link', text: /(Share)|(Chia sẻ)/).last.click
+    scroll_to_and_click( page.all('a.share_action_link', text: /(Share)|(Chia sẻ)/).last )
     
-    if_not_found_raise('.uiOverlayFooter button.layerConfirm').click
+    if_not_found_raise('.uiOverlayFooter button.layerConfirm')
     
     story.record_post(@account)
     
@@ -101,7 +101,7 @@ end
 
 def if_not_found_raise(css_selector, options = {})
   begin 
-    scroll_to_and_click( find(css_selector, options) )
+    find(css_selector, options)
   rescue Capybara::ElementNotFound  => e
     raise NoCssSelectorsMatch, e.message
   end
