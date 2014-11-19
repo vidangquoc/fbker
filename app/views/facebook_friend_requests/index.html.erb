@@ -21,13 +21,25 @@
       
     
       <div class='form-group'>
-        <input type='text' ng-model='search_params.status' placeholder='Status' class='form-control' />
+        <select ng-model='search_params.status' class='form-control'>
+  <option value='' ng-selected='!params.search.status'> -- Status -- </option>
+  <option ng-repeat='(key, value) in statuses'
+          value='{{key}}'
+          ng-selected='key==params.search.status' >{{value}}
+  </option>
+</select>
       </div>
     
       
     
       <div class='form-group'>
-        <input type='text' ng-model='search_params.request_type' placeholder='Request Type' class='form-control' />
+        <select ng-model='search_params.request_type' class='form-control'>
+  <option value='' ng-selected='!params.search.request_type'> -- Request Type -- </option>
+  <option ng-repeat='(key, value) in request_types'
+          value='{{key}}'
+          ng-selected='key==params.search.request_type' >{{value}}
+  </option>
+</select>
       </div>
     
   
@@ -40,6 +52,8 @@
       <span class='help-inline'>items / page</span>
     </div>    
   </form>
+  
+
   
   <table class='table table-bordered table-striped table-hover table-responsive'>
     <thead>
@@ -96,13 +110,13 @@
 
         <td>
   
-            {{statuses[facebook_friend_request.status]}}
+          {{statuses[facebook_friend_request.status]}}
   
         </td>
 
         <td>
   
-            {{request_types[facebook_friend_request.request_type]}}
+          {{request_types[facebook_friend_request.request_type]}}
   
         </td>
 

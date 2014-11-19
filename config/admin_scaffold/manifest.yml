@@ -81,8 +81,14 @@ facebook_friend_request:
     
     search:
       columns:
-        order: account_id, status, request_type    
-
+        order: account_id, status, request_type
+        customize:
+          status:
+            field_type: value_group
+            value_group_expression: FacebookFriendRequest::STATUSES_TEXT
+          request_type:
+            field_type: value_group
+            value_group_expression: FacebookFriendRequest::TYPES_TEXT  
 
 web_session:
 

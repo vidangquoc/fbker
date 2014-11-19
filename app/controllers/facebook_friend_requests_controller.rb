@@ -14,9 +14,9 @@ class FacebookFriendRequestsController < ApplicationController
         
         result = search(FacebookFriendRequest, params)        
 
+      
 
-
-        render json: "{\"facebook_friend_requests\": #{result[:query].to_json()}, \"total_items\": #{result[:count]} }"
+        render json: "{\"facebook_friend_requests\": #{ result[:query].includes(:account).to_json( :include=>{ :account => { :only => [:id] } }  ) }, \"total_items\": #{result[:count]}}"    
 
 
         
