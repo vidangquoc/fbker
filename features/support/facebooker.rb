@@ -378,11 +378,12 @@ module FacebookerGroupActions
   
   def wait_for(css_selectors, max_seconds = Capybara.default_wait_time)
     
-    css_selectors = [css_selectors].flatten
+    css_selectors = Array(css_selectors)
+    css_selectors = css_selectors.map{|item| Array(item)}
     
     start_time = Time.now.to_i
     
-    while (css_selectors.all?{|selector| page.all(selector).length == 0 }) && (Time.now.to_i - start_time <= max_seconds)
+    while (css_selectors.all?{|selector| page.all(*selector).length == 0 }) && (Time.now.to_i - start_time <= max_seconds)
       sleep 2
     end
     

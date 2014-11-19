@@ -81,13 +81,19 @@ def facebook_post_stories
     
     visit story.url
     
+    wait_for ['a.UFILikeLink', {text: /(Like)|(Thích)/}]
+       
     scroll_to_and_click( page.all('a.UFILikeLink', text: /(Like)|(Thích)/).last )
     
-    scroll_to_and_click( page.all('a.share_action_link', text: /(Share)|(Chia sẻ)/).last )
+    wait dev: 1, pro: 1
     
-    if_not_found_raise('.uiOverlayFooter button.layerConfirm')
+    scroll_to_and_click( page.all('a.share_action_link', text: /(Share)|(Chia sẻ)/).last )
+       
+    if_not_found_raise('.uiOverlayFooter button.layerConfirm').click
     
     story.record_post(@account)
+    
+    wait dev: 1, pro: 3
     
   end
   
