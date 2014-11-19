@@ -1,4 +1,8 @@
++ automatically disabled friend_ready when people list is not found
++ Thay profile pic bang hinh chipi
++ adding skip options for locks, smarter sessions( reduce internet loading )
 + Check Support Dashboard for warning
 + Add other type of auto clean requests, only delete requests if number of old request reach a threshold
 + Posting
 + cleanup old data ( messages, sessions, invitation_batches, requests? )
++ accept request only if not friend with any one

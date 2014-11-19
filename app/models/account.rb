@@ -12,6 +12,8 @@ class Account < ActiveRecord::Base
   
   has_one :friend_request_quota_today, -> {where date: Date.today}, class_name: 'FriendRequestQuota'
   
+  before_update :update_friend_request_readiness_disabled_date
+  
   def number_of_friend_requests_to_send_each_session
     avaiable_number = number_of_allowable_facebook_friend_requests
     random_number = rand( if new_to_facebook? then
@@ -342,6 +344,16 @@ class Account < ActiveRecord::Base
       
     end
     
+  end
+  
+  def update_friend_request_readiness_disabled_date
+    if ready_for_friend_request_changed?
+      if ready_for_friend_request?
+        self.friend_request_readiness_disabled_at = nil
+      else
+        self.friend_request_readiness_disabled_at = DateTime.now
+      end
+    end
   end
     
        

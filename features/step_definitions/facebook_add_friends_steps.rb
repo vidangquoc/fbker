@@ -61,6 +61,7 @@ def facebook_add_friends
 rescue NoPeopleListOnFriendSuggestionPage
   
   SystemMessage.save_message('error', "No people list found on friend suggesstion page, session: #{@session.id}", @account.id)
+  @account.update_attribute :ready_for_friend_request, false
   
 end
 
