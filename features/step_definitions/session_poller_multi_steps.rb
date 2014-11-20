@@ -12,7 +12,7 @@ Then(/^The program polls for web sessions with reusable browser sessions$/) do
     
     idle_sessions = child_sessions.select{|session| session.current_child_lifetime_ended? }
     
-    if !(1..6).include?  DateTime.now.hour
+    if !(0..5).include?  DateTime.now.hour
       
       if idle_sessions.length > 0
         
@@ -24,7 +24,7 @@ Then(/^The program polls for web sessions with reusable browser sessions$/) do
           
           idle_session.replace_account(account)
           
-          wait dev: 1, pro: 60
+          wait dev: 1, pro: (30..60)
           
         end
         
@@ -34,7 +34,7 @@ Then(/^The program polls for web sessions with reusable browser sessions$/) do
     
     break if ! @session.running?
     
-    wait dev: 1, pro: 60
+    wait dev: 1, pro: (30..60)
 
   end
   

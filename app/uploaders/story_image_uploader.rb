@@ -37,7 +37,12 @@ class StoryImageUploader < CarrierWave::Uploader::Base
   end
   
   version :facebook do
-    process :text_bottom
+    process :add_title
+  end
+  
+  version :facebook_with_ad do
+    process :add_title
+    process :add_ad
   end
 
   # Add a white list of extensions which are allowed to be uploaded.
@@ -60,13 +65,11 @@ class StoryImageUploader < CarrierWave::Uploader::Base
       img = img.composite(logo, Magick::SouthWestGravity, 0, 0, Magick::OverCompositeOp)
     end
   end
-    
-  def text_bottom
+      
+  def add_title
     
     manipulate! do |source|
     
-      bottom_height           = 50
-      horizontal_line_height  = 1
       image_width             = 470
       text_font_size          = 14
       
@@ -85,6 +88,22 @@ class StoryImageUploader < CarrierWave::Uploader::Base
                           )
       end
       
+      image
+      
+    end
+        
+  end
+  
+  def add_ad
+    
+     manipulate! do |source|
+    
+      bottom_height           = 50
+      horizontal_line_height  = 1
+      text_font_size          = 14
+      
+      image = source
+            
       if model.ad_title_position != 'none' && !model.ad_title.blank?
         
         if model.ad_title_position =~ /bottom/
@@ -108,7 +127,7 @@ class StoryImageUploader < CarrierWave::Uploader::Base
       image
       
     end
-    
+     
   end
   
   def resize_by_width(image, new_width)

@@ -101,6 +101,10 @@ class SystemConfiguration < ActiveRecord::Base
     def story_default_active_status
       read(:story_default_active_status, :boolean, true)
     end
+    
+    def story_display_ad
+      read(:story_display_ad, :boolean, true)
+    end
    
     private
     
