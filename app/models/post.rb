@@ -5,6 +5,6 @@ end
 
 class << Post
   def is_posting_hour_now?
-    SystemConfiguration.story_posting_hours.map(&:to_a).flatten.include? DateTime.now.hour
+    SystemConfiguration.story_posting_hours.any?{|range| range.include?(DateTime.now.hour + DateTime.now.minute/60.0) }
   end
 end
