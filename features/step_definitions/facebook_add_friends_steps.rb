@@ -16,7 +16,7 @@ def facebook_add_friends
     
   if number_of_people_to_invite > 0
     
-    if SystemConfiguration.friend_requests_disabled != '1'
+    if ! SystemConfiguration.friend_requests_disabled
    
       facebook_to_page(:incoming_friend_requests)
       
@@ -97,7 +97,7 @@ def invite_facebook_people(requests, max_number_of_people_to_invite)
 
 rescue Exception => e
   
-  SystemConfiguration.friend_requests_disabled = 1
+  SystemConfiguration.friend_requests_disabled = true
     
   log_adding_friend_error
     

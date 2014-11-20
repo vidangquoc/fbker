@@ -79,7 +79,7 @@ def facebook_post_stories
     
     visit story.url
     
-    wait_for ['a.UFILikeLink', {text: /(Like)|(Thích)/}]
+    wait_for ['a', {text: /(Like)|(Thích)/}]
        
     scroll_to_and_click( page.all('a', text: /(Like)|(Thích)/).last )
     

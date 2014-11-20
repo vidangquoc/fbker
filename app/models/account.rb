@@ -65,6 +65,7 @@ class Account < ActiveRecord::Base
   end    
       
   def can_post_story?
+    Post.is_posting_hour_now? &&
     (
       last_posted_story_at.nil? ||
       last_posted_story_at <= DateTime.now - SystemConfiguration.story_post_interval_minutes.minutes
