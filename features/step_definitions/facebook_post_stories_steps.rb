@@ -81,11 +81,11 @@ def facebook_post_stories
     
     wait_for ['a.UFILikeLink', {text: /(Like)|(Thích)/}]
        
-    scroll_to_and_click( page.all('a.UFILikeLink', text: /(Like)|(Thích)/).last )
+    scroll_to_and_click( page.all('a', text: /(Like)|(Thích)/).last )
     
     wait dev: 1, pro: 1
     
-    scroll_to_and_click( page.all('a.share_action_link', text: /(Share)|(Chia sẻ)/).last )
+    scroll_to_and_click( page.all('a', text: /(Share)|(Chia sẻ)/).last )
        
     if_not_found_raise('.uiOverlayFooter button.layerConfirm').click
     

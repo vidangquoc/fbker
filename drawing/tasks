@@ -1,8 +1,7 @@
-+ add ad display option to system_configurations
-+ Thay profile pic bang hinh chipi
-+ adding skip options for locks, smarter sessions( reduce internet loading )
++ Add posting hours
++ Adding skipping options for locks, smarter sessions( reduce internet loading )
 + Check Support Dashboard for warning
++ Thay profile pic bang hinh chipi
 + Add other type of auto clean requests, only delete requests if number of old request reach a threshold
-+ Posting
 + cleanup old data ( messages, sessions, invitation_batches, requests? )
 + accept request only if not friend with any one
