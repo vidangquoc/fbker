@@ -69,8 +69,6 @@ def facebook_post_stories
       
       sleep 1          
       
-      if_not_found_raise(image_post_text_area_css).set(story.title.to_s)
-
       if_not_found_raise(image_post_button_css).click()
       
     end
