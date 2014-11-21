@@ -2,13 +2,13 @@ Then(/^The program logins with the account and browses facebook/) do
   
   facebook_login
     
-  facebook_do_browse_action(facebook_browse_schemas.sample)
+  facebook_browse
   
 end
 
-def facebook_do_browse_action(actions)
+def facebook_browse
   
-  actions.each do |action|
+  get_browse_schema.each do |action|
     
     if @session.running?
       
@@ -24,14 +24,24 @@ def facebook_do_browse_action(actions)
   
 end
 
+def get_browse_schema
+  
+  if @account.can_post_story?
+    [:facebook_post_stories]
+  else
+    [facebook_browse_schemas.sample, [:facebook_add_friends] ].sample
+  end
+ 
+end
+
 def facebook_browse_schemas
   #facebook_add_friends
-  #facebook_clean_outgoing_friend_requests
   #facebook_handle_incomming_friend_requests
   #facebook_like_stories
   #facebook_update_number_of_friends
   #facebook_view_notifications
-  [
+  #facebook_post_stories
+  [    
     [
       :facebook_like_stories,
       :facebook_handle_incomming_friend_requests,

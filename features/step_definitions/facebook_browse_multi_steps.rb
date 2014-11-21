@@ -22,20 +22,20 @@ Then(/^The program waits for accounts being passed and browse facebook with the 
       
     end
     
-    wait dev: 1, pro: 60
+    wait dev: 1, pro: 5
     
   end
-  
-  @session.stop_current_child('passed')
-
+ 
 end
 
 
 def facebook_browse_with_new_account
   
-  facebook_login   
+  facebook_login  
   
-  facebook_do_browse_action(facebook_browse_schemas.sample)
+  facebook_browse
+  
+  @session.stop_current_child('passed')
   
 rescue Exception => e
   

@@ -26,9 +26,9 @@ class WebSession < ActiveRecord::Base
   def lifetime_ended?
     created_at + lifetime_minutes.minutes < DateTime.now
   end
-  
-  def current_child_lifetime_ended?
-    reload.current_child_session.nil? || current_child_session.lifetime_ended?
+    
+  def current_child_ended?
+    reload.current_child_session.nil? || current_child_session.lifetime_ended? || current_child_session.stopped?
   end
   
   def stop_current_child(status)

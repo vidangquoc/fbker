@@ -1,6 +1,17 @@
 + Adding skipping options for locks, smarter sessions( reduce internet loading )
+  - Hiện tại:
+    . Khi tài khoản có thể post story hoặc thêm, xóa cách yêu cầu kết bạn thì tạo session và browse đầy đủ, chỉ thoát sau khi session hết lifetime
+    . Yếu điểm: tốn nhiều thời gian do phải browse đầy đủ, mất thời gian chờ do phải chờ session hết lifetime
+  - Cải tiến:
+    #. Tách riêng posting và adding friends, chỉ browse full ngoài giờ cao điểm (ok)
+    . Trong gio cao diem, uu tien post truoc ( ok )
+    #. Bỏ adding friend thay vì chờ đến lượt
+    . random adding friends and full neu khong co post (ok)
+    . Khi session kết thúc hủy ngay không chờ lifetime
+    
++ Reuse session cookies
 + Check Support Dashboard for warning
-+ Thay profile pic bang hinh chipi
++ Thay profile pic bang hinh chipi, add cover
 + Add other type of auto clean requests, only delete requests if number of old request reach a threshold
 + cleanup old data ( messages, sessions, invitation_batches, requests? )
 + accept request only if not friend with any one
