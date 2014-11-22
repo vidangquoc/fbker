@@ -114,8 +114,9 @@ class Account < ActiveRecord::Base
   
   def email_type
     case email_domain
-    when 'gmail.com' then :gmail
-    when 'hotmail.com', 'outlook.com' then :hotmail
+    when /gmail/ then :gmail
+    when /hotmail/, /outlook/ then :hotmail
+    when /yahoo/ then :yahoomail     
     else
       :unknown
     end
@@ -264,7 +265,7 @@ class Account < ActiveRecord::Base
   private
   
   def suitable_for_friend_invitation_activities
-    (is_facebook_friend_requests_available? || is_facebook_friend_requests_auto_cleanable)
+    ready_for_friend_request? && (is_facebook_friend_requests_available? || is_facebook_friend_requests_auto_cleanable)
   end
   
   def is_facebook_friend_requests_available?

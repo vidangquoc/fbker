@@ -34,7 +34,7 @@ Then(/^The program polls for web sessions with reusable browser sessions$/) do
     
     break if ! @session.running?
     
-    wait dev: 1, pro: (30..60)
+    wait dev: 1, pro: (10..15)
 
   end
   
