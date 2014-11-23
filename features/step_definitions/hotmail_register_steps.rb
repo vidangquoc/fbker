@@ -9,22 +9,26 @@ Then(/^The program registers a hotmail for the account$/) do
     
 end
 
-def hotmail_register
+def hotmail_register(options = {})
   
   
-  if ! @account.email_exist?
+  email2 = options.fetch(:email2){false}
+  
+  email_base_name = email2 ? @account.email2_base_name : @account.email_base_name
+  email_password = email2 ? @account.email2_password : @account.email_password
+  email_exist = email2 ? @account.email2_exist? : @account.email_exist?
+  
+  if ! email_exist
     
     visit 'http://hotmail.com'
     page.all('#idA_SignUp', :visible => true).first.click
     
-    #@account.choose_an_alternate_email_randomly
-    
     fillin 'iFirstName', @account.first_name
     fillin 'iLastName', @account.last_name
-    fillin 'imembernamelive', @account.email_base_name
+    fillin 'imembernamelive', email_base_name
     select_by_value 'idomain', @account.email_domain
-    fillin 'iPwd', @account.email_password
-    fillin 'iRetypePwd', @account.email_password
+    fillin 'iPwd', email_password
+    fillin 'iRetypePwd', email_password
     select_by_value 'iCountry', @account.country
     fillin 'iZipCode', @account.zipcode
     select_by_value 'iBirthMonth', @account.birthday.month

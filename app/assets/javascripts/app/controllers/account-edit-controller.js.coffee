@@ -41,4 +41,52 @@ app.controller "AccountEditController", ["$scope", "$window", "Account" ,($scope
     
     $scope.account = angular.copy($scope.original_account)
     
+    
+  $scope.start_session = (session_type) ->
+    
+    jQuery.get '/accounts/' + $scope.account.id + '/web_sessions/start?session_type=' + session_type
+      
+    .success (response)->
+
+      $scope.account[session_type] = response.session_id
+      
+      $scope.$digest()
+      
+  
+  $scope.stop_session  = (session_type) ->
+    
+    jQuery.get '/web_sessions/' + $scope.account[session_type] + '/stop'
+    
+    .success (response)->
+      
+      $scope.account[session_type] = null
+      
+      $scope.$digest()
+      
+  
+  $scope.stop_registering_email = (success) ->
+    
+    jQuery.get '/web_sessions/' + $scope.account['email_register'] + '/stop_registering_email?success=' + success
+    
+    .success (response)->
+      
+      $scope.account['email_register'] = null
+      
+      $scope.account = response
+      
+      $scope.$digest()
+      
+      
+  $scope.stop_registering_email2 = (success) ->
+    
+    jQuery.get '/web_sessions/' + $scope.account['email2_register'] + '/stop_registering_email2?success=' + success
+    
+    .success (response)->
+      
+      $scope.account['email2_register'] = null
+      
+      $scope.account = response
+      
+      $scope.$digest()
+        
 ]

@@ -156,21 +156,6 @@ app.controller "AccountIndexController", ["$scope", "$window", "$http", "storage
       
       $scope.$digest()
 
-  
-  $scope.stop_registering_email = (account, success) ->
-    
-    jQuery.get '/web_sessions/' + account['email_register'] + '/stop_registering_email?success=' + success
-    
-    .success (response)->
-      
-      account['email_register'] = null
-      
-      for acc, index in $scope.accounts when acc.id == account.id
-        
-        $scope.accounts[index] = response
-      
-      $scope.$digest()
-      
     
   $scope.stop_registering_facebook = (account, success) ->
     

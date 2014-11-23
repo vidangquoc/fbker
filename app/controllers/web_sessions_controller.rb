@@ -97,6 +97,20 @@ class WebSessionsController < ApplicationController
     
   end
   
+  def stop_registering_email2
+    
+    session = WebSession.find(params[:id])
+    
+    session.stop
+    
+    if params[:success] == 'true'
+      session.account.update_attribute :email2_exist, true
+    end
+    
+    render json: session.account
+    
+  end
+  
   def stop_facebook_clean_outgoing_friend_requests_manually
     
     session = WebSession.find(params[:id])

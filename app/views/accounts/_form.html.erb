@@ -1,257 +1,195 @@
 <input type='hidden' ng-init='account=<%= @account.to_json %>' />
-
-
-
-
-  
 <div class="form-group"  ng-class='{"has-error": account_form.$serverErrors.first_name.$invalid}'>
-
   <label class='col-md-2 control-label' for="first_name">First Name:</label>
-	
   <div class='col-md-4'>
-		
-		
-				 
-			<input type="text" name='first_name' ng-model='account.first_name' reset-server-error   class='form-control'  />
-			
-		  
-  
-		<p class='help-block' ng-show = "account_form.$serverErrors.first_name.$invalid" >
-			{{account_form.$serverErrors.first_name.message}}
-		</p>
-	
-	</div>
- 	
-</div>  
-
-  
+    <input type="text" name='first_name' ng-model='account.first_name' reset-server-error   class='form-control'  />
+    <p class='help-block' ng-show = "account_form.$serverErrors.first_name.$invalid" >
+      {{account_form.$serverErrors.first_name.message}}
+    </p>
+  </div>
+</div>
 <div class="form-group"  ng-class='{"has-error": account_form.$serverErrors.last_name.$invalid}'>
-
   <label class='col-md-2 control-label' for="last_name">Last Name:</label>
-	
   <div class='col-md-4'>
-		
-		
-				 
-			<input type="text" name='last_name' ng-model='account.last_name' reset-server-error   class='form-control'  />
-			
-		  
-  
-		<p class='help-block' ng-show = "account_form.$serverErrors.last_name.$invalid" >
-			{{account_form.$serverErrors.last_name.message}}
-		</p>
-	
-	</div>
- 	
-</div>  
-
-  
+    <input type="text" name='last_name' ng-model='account.last_name' reset-server-error   class='form-control'  />
+    <p class='help-block' ng-show = "account_form.$serverErrors.last_name.$invalid" >
+      {{account_form.$serverErrors.last_name.message}}
+    </p>
+  </div>
+</div>
 <div class="form-group"  ng-class='{"has-error": account_form.$serverErrors.phone.$invalid}'>
-
   <label class='col-md-2 control-label' for="phone">Phone:</label>
-	
   <div class='col-md-4'>
-		
-		
-				 
-			<input type="text" name='phone' ng-model='account.phone' reset-server-error   class='form-control'  />
-			
-		  
-  
-		<p class='help-block' ng-show = "account_form.$serverErrors.phone.$invalid" >
-			{{account_form.$serverErrors.phone.message}}
-		</p>
-	
-	</div>
- 	
-</div>  
-
-  
-<div class="form-group"  ng-class='{"has-error": account_form.$serverErrors.email.$invalid}'>
-
-  <label class='col-md-2 control-label' for="email">Email:</label>
-	
-  <div class='col-md-4'>
-		
-		
-				 
-			<input type="text" name='email' ng-model='account.email' reset-server-error   class='form-control'  />
-			
-		  
-  
-		<p class='help-block' ng-show = "account_form.$serverErrors.email.$invalid" >
-			{{account_form.$serverErrors.email.message}}
-		</p>
-	
-	</div>
- 	
-</div>  
-
-  
+    <input type="text" name='phone' ng-model='account.phone' reset-server-error   class='form-control'  />
+    <p class='help-block' ng-show = "account_form.$serverErrors.phone.$invalid" >
+      {{account_form.$serverErrors.phone.message}}
+    </p>
+  </div>
+</div>
 <div class="form-group"  ng-class='{"has-error": account_form.$serverErrors.email_password.$invalid}'>
-
   <label class='col-md-2 control-label' for="email_password">Email Password:</label>
-	
+  <div class='col-md-4'>
+    <input type="text" name='email_password' ng-model='account.email_password' reset-server-error   class='form-control'  />
+    <p class='help-block' ng-show = "account_form.$serverErrors.email_password.$invalid" >
+      {{account_form.$serverErrors.email_password.message}}
+    </p>
+  </div>
+</div>
+<div class="form-group"  ng-class='{"has-error": account_form.$serverErrors.email.$invalid}'>
+  <label class='col-md-2 control-label' for="email">Email:</label>
+  <div class='col-md-4'>
+    <input type="text" name='email' ng-model='account.email' reset-server-error   class='form-control'  />
+    <p class='help-block' ng-show = "account_form.$serverErrors.email.$invalid" >
+      {{account_form.$serverErrors.email.message}}
+    </p>
+  </div>
+</div>
+<div class="form-group"  ng-class='{"has-error": account_form.$serverErrors.email_exist.$invalid}'>
+  <label class='col-md-2 control-label' for="email_exist">Email Exist:</label>
   <div class='col-md-4'>
 		
+    <input type="checkbox" name='email_exist' ng-model='account.email_exist' reset-server-error  />
 		
-				 
-			<input type="text" name='email_password' ng-model='account.email_password' reset-server-error   class='form-control'  />
-			
-		  
-  
-		<p class='help-block' ng-show = "account_form.$serverErrors.email_password.$invalid" >
-			{{account_form.$serverErrors.email_password.message}}
-		</p>
-	
-	</div>
- 	
-</div>  
-
-  
+		<span ng-show="account.email_exist">
+				<a ng-show="! account['email_login']" ng-click="start_session('email_login')" href="">
+					Log In
+				</a>
+				<a ng-show="account['email_login']" ng-click="stop_session('email_login')" href="">
+					Log Out &nbsp;
+					<span class='badge'>
+						<img src='<%= image_path('loader.gif') %>' />
+					</span>
+				</a>
+		</span>
+		
+		<span ng-show="!account.email_exist">
+			<a ng-show="!account['email_register']" ng-click="start_session('email_register')" href="" >Register</a>
+			<span ng-show="account['email_register']">
+				<img src='<%= image_path('loader.gif') %>' /> &nbsp;
+				<a href="" ng-click="stop_registering_email(true)">OK</a>
+				&nbsp;&nbsp;
+				<a href="" ng-click="stop_registering_email(false)">Abort</a>
+			</span>
+		</span>
+		
+    <p class='help-block' ng-show = "account_form.$serverErrors.email_exist.$invalid" >
+      {{account_form.$serverErrors.email_exist.message}}
+    </p>
+		
+  </div>
+</div>
+<div class="form-group"  ng-class='{"has-error": account_form.$serverErrors.email2.$invalid}'>
+  <label class='col-md-2 control-label' for="email2">Email2:</label>
+  <div class='col-md-4'>
+    <input type="text" name='email2' ng-model='account.email2' reset-server-error   class='form-control'  />
+    <p class='help-block' ng-show = "account_form.$serverErrors.email2.$invalid" >
+      {{account_form.$serverErrors.email2.message}}
+    </p>
+  </div>
+</div>
+<div class="form-group"  ng-class='{"has-error": account_form.$serverErrors.email2_password.$invalid}'>
+  <label class='col-md-2 control-label' for="email2_password">Email2 Password:</label>
+  <div class='col-md-4'>
+    <input type="text" name='email2_password' ng-model='account.email2_password' reset-server-error   class='form-control'  />
+    <p class='help-block' ng-show = "account_form.$serverErrors.email2_password.$invalid" >
+      {{account_form.$serverErrors.email2_password.message}}
+    </p>
+  </div>
+</div>
+<div class="form-group"  ng-class='{"has-error": account_form.$serverErrors.email2_exist.$invalid}'>
+  <label class='col-md-2 control-label' for="email2_exist">Email2 Exist:</label>
+  <div class='col-md-4'>
+		
+    <input type="checkbox" name='email2_exist' ng-model='account.email2_exist' reset-server-error  />
+		
+		<span ng-show="account.email2_exist">
+			<a ng-show="! account['email2_login']" ng-click="start_session('email2_login')" href="">
+				Log In
+			</a>
+			<a ng-show="account['email2_login']" ng-click="stop_session('email2_login')" href="">
+				Log Out &nbsp;
+				<span class='badge'>
+					<img src='<%= image_path('loader.gif') %>' />
+				</span>
+			</a>
+		</span>
+		
+		<span ng-show="!account.email2_exist">
+			<a ng-show="!account['email2_register']" ng-click="start_session('email2_register')" href="" >Register</a>
+			<span ng-show="account['email2_register']">
+				<img src='<%= image_path('loader.gif') %>' /> &nbsp;
+				<a href="" ng-click="stop_registering_email2(true)">OK</a>
+				&nbsp;&nbsp;
+				<a href="" ng-click="stop_registering_email2(false)">Abort</a>
+			</span>
+		</span>
+		
+    <p class='help-block' ng-show = "account_form.$serverErrors.email2_exist.$invalid" >
+      {{account_form.$serverErrors.email2_exist.message}}
+    </p>
+		
+  </div>
+</div>
 <div class="form-group"  ng-class='{"has-error": account_form.$serverErrors.facebook_password.$invalid}'>
-
   <label class='col-md-2 control-label' for="facebook_password">Facebook Password:</label>
-	
   <div class='col-md-4'>
-		
-		
-				 
-			<input type="text" name='facebook_password' ng-model='account.facebook_password' reset-server-error   class='form-control'  />
-			
-		  
-  
-		<p class='help-block' ng-show = "account_form.$serverErrors.facebook_password.$invalid" >
-			{{account_form.$serverErrors.facebook_password.message}}
-		</p>
-	
-	</div>
- 	
-</div>  
-
-  
+    <input type="text" name='facebook_password' ng-model='account.facebook_password' reset-server-error   class='form-control'  />
+    <p class='help-block' ng-show = "account_form.$serverErrors.facebook_password.$invalid" >
+      {{account_form.$serverErrors.facebook_password.message}}
+    </p>
+  </div>
+</div>
 <div class="form-group"  ng-class='{"has-error": account_form.$serverErrors.facebook_profile_name.$invalid}'>
-
   <label class='col-md-2 control-label' for="facebook_profile_name">Facebook Profile Name:</label>
-	
   <div class='col-md-4'>
-		
-		
-				 
-			<input type="text" name='facebook_profile_name' ng-model='account.facebook_profile_name' reset-server-error   class='form-control'  />
-			
-		  
-  
-		<p class='help-block' ng-show = "account_form.$serverErrors.facebook_profile_name.$invalid" >
-			{{account_form.$serverErrors.facebook_profile_name.message}}
-		</p>
-	
-	</div>
- 	
-</div>  
-
-  
+    <input type="text" name='facebook_profile_name' ng-model='account.facebook_profile_name' reset-server-error   class='form-control'  />
+    <p class='help-block' ng-show = "account_form.$serverErrors.facebook_profile_name.$invalid" >
+      {{account_form.$serverErrors.facebook_profile_name.message}}
+    </p>
+  </div>
+</div>
 <div class="form-group"  ng-class='{"has-error": account_form.$serverErrors.alternate_email.$invalid}'>
-
   <label class='col-md-2 control-label' for="alternate_email">Alternate Email:</label>
-	
   <div class='col-md-4'>
-		
-		
-				 
-			<input type="text" name='alternate_email' ng-model='account.alternate_email' reset-server-error   class='form-control'  />
-			
-		  
-  
-		<p class='help-block' ng-show = "account_form.$serverErrors.alternate_email.$invalid" >
-			{{account_form.$serverErrors.alternate_email.message}}
-		</p>
-	
-	</div>
- 	
-</div>  
-
-  
+    <input type="text" name='alternate_email' ng-model='account.alternate_email' reset-server-error   class='form-control'  />
+    <p class='help-block' ng-show = "account_form.$serverErrors.alternate_email.$invalid" >
+      {{account_form.$serverErrors.alternate_email.message}}
+    </p>
+  </div>
+</div>
 <div class="form-group"  ng-class='{"has-error": account_form.$serverErrors.country.$invalid}'>
-
   <label class='col-md-2 control-label' for="country">Country:</label>
-	
   <div class='col-md-4'>
-		
-		
-				 
-			<input type="text" name='country' ng-model='account.country' reset-server-error   class='form-control'  />
-			
-		  
-  
-		<p class='help-block' ng-show = "account_form.$serverErrors.country.$invalid" >
-			{{account_form.$serverErrors.country.message}}
-		</p>
-	
-	</div>
- 	
-</div>  
-
-  
+    <input type="text" name='country' ng-model='account.country' reset-server-error   class='form-control'  />
+    <p class='help-block' ng-show = "account_form.$serverErrors.country.$invalid" >
+      {{account_form.$serverErrors.country.message}}
+    </p>
+  </div>
+</div>
 <div class="form-group"  ng-class='{"has-error": account_form.$serverErrors.zipcode.$invalid}'>
-
   <label class='col-md-2 control-label' for="zipcode">Zipcode:</label>
-	
   <div class='col-md-4'>
-		
-		
-				 
-			<input type="text" name='zipcode' ng-model='account.zipcode' reset-server-error   class='form-control'  />
-			
-		  
-  
-		<p class='help-block' ng-show = "account_form.$serverErrors.zipcode.$invalid" >
-			{{account_form.$serverErrors.zipcode.message}}
-		</p>
-	
-	</div>
- 	
-</div>  
-
-  
+    <input type="text" name='zipcode' ng-model='account.zipcode' reset-server-error   class='form-control'  />
+    <p class='help-block' ng-show = "account_form.$serverErrors.zipcode.$invalid" >
+      {{account_form.$serverErrors.zipcode.message}}
+    </p>
+  </div>
+</div>
 <div class="form-group"  ng-class='{"has-error": account_form.$serverErrors.birthday.$invalid}'>
-
   <label class='col-md-2 control-label' for="birthday">Birthday:</label>
-	
   <div class='col-md-4'>
-		
-		
-				 
-			<input type="text" name='birthday' ng-model='account.birthday' reset-server-error   class='form-control'  />
-			
-		  
-  
-		<p class='help-block' ng-show = "account_form.$serverErrors.birthday.$invalid" >
-			{{account_form.$serverErrors.birthday.message}}
-		</p>
-	
-	</div>
- 	
-</div>  
-
-  
+    <input type="text" name='birthday' ng-model='account.birthday' reset-server-error   class='form-control'  />
+    <p class='help-block' ng-show = "account_form.$serverErrors.birthday.$invalid" >
+      {{account_form.$serverErrors.birthday.message}}
+    </p>
+  </div>
+</div>
 <div class="form-group"  ng-class='{"has-error": account_form.$serverErrors.gender.$invalid}'>
-
   <label class='col-md-2 control-label' for="gender">Gender:</label>
-	
   <div class='col-md-4'>
-		
-		
-				 
-			<input type="text" name='gender' ng-model='account.gender' reset-server-error   class='form-control'  />
-			
-		  
-  
-		<p class='help-block' ng-show = "account_form.$serverErrors.gender.$invalid" >
-			{{account_form.$serverErrors.gender.message}}
-		</p>
-	
-	</div>
- 	
-</div>  
-
+    <input type="text" name='gender' ng-model='account.gender' reset-server-error   class='form-control'  />
+    <p class='help-block' ng-show = "account_form.$serverErrors.gender.$invalid" >
+      {{account_form.$serverErrors.gender.message}}
+    </p>
+  </div>
+</div>

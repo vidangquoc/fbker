@@ -108,18 +108,24 @@ class Account < ActiveRecord::Base
     email.sub(/@.*$/,'') if !email.nil?
   end
   
+  def email2_base_name
+    email2.sub(/@.*$/,'') if !email2.nil?
+  end
+  
   def email_domain
     email.sub(/^.*@/, '') if !email.nil?
   end
   
+  def email2_domain
+    email2.sub(/^.*@/, '') if !email2.nil?
+  end
+  
   def email_type
-    case email_domain
-    when /gmail/ then :gmail
-    when /hotmail/, /outlook/ then :hotmail
-    when /yahoo/ then :yahoomail     
-    else
-      :unknown
-    end
+    email_type_from_domain(email_domain)
+  end
+  
+  def email2_type
+    email_type_from_domain(email2_domain)
   end
   
   def move_to_database(target_account_id)
@@ -263,6 +269,16 @@ class Account < ActiveRecord::Base
   end
     
   private
+  
+  def email_type_from_domain(domain)
+    case domain
+    when /gmail/ then :gmail
+    when /hotmail/, /outlook/ then :hotmail
+    when /yahoo/ then :yahoomail     
+    else
+      :unknown
+    end
+  end
   
   def suitable_for_friend_invitation_activities
     ready_for_friend_request? && (is_facebook_friend_requests_available? || is_facebook_friend_requests_auto_cleanable)

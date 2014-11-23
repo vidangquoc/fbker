@@ -4,12 +4,14 @@ Then(/^The program logs in hotmail for the account$/) do
   
 end
 
-def hotmail_login
+def hotmail_login(options = {})
+  
+  email2 = options.fetch(:email2){false}
   
   visit 'http://hotmail.com'
   
-  fillin 'login', @account.email
-  fillin 'passwd', @account.email_password
+  fillin 'login', email2 ? @account.email2 : @account.email
+  fillin 'passwd', email2 ? @account.email2_password : @account.email_password
   
   click 'idSIButton9'
   

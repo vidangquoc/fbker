@@ -48,7 +48,12 @@ account:
   
   form:
     columns:
-      order: first_name,last_name,phone,email,email_password,facebook_password,facebook_profile_name,alternate_email,country,zipcode,birthday,gender
+      order: first_name,last_name,phone,email_password, email, email_exist, email2, email2_password, email2_exist, facebook_password,facebook_profile_name,alternate_email,country,zipcode,birthday,gender
+      customize:
+        email_exist:
+          field_type: checkbox
+        email2_exist:
+          field_type: checkbox
 
 system_message:
   list:

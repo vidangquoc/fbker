@@ -4,19 +4,23 @@ Then(/^The program registers a gmail for the account$/) do
   
 end
 
-def gmail_register
+def gmail_register(options={})
   
-  if ! @account.email_exist?
+  email2 = options.fetch(:email2){false}
   
-    visit 'https://accounts.google.com/SignUp'
+  email_base_name = email2 ? @account.email2_base_name : @account.email_base_name
+  email_password = email2 ? @account.email2_password : @account.email_password
+  email_exist = email2 ? @account.email2_exist? : @account.email_exist?
+  
+  if ! email_exist
     
-    #@account.choose_an_alternate_email_randomly
+    visit 'https://accounts.google.com/SignUp'
     
     fillin 'FirstName', @account.first_name
     fillin 'LastName', @account.last_name
-    fillin 'GmailAddress', @account.email_base_name
-    fillin 'Passwd', @account.email_password
-    fillin 'PasswdAgain', @account.email_password
+    fillin 'GmailAddress', email_base_name
+    fillin 'Passwd', email_password
+    fillin 'PasswdAgain', email_password
     fillin 'BirthDay', @account.birthday.day
     fillin 'BirthYear', @account.birthday.year
     fillin 'RecoveryPhoneNumber', @account.phone
