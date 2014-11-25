@@ -56,8 +56,7 @@ class Account < ActiveRecord::Base
     (
       facebook_friend_requests_cleaned_at.nil? ||
       facebook_friend_requests_cleaned_at <= DateTime.now - SystemConfiguration.friend_requests_min_auto_clean_minutes .minutes #||
-    ) #&&
-    #facebook_account_ids_of_old_requests_for_cleaning(SystemConfiguration.friend_requests_max_hours).count > 5
+    )
   end
     
   def update_facebook_friend_requests_cleaned_at

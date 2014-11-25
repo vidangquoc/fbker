@@ -29,7 +29,7 @@ def get_browse_schema
   if @account.can_post_story?
     [:facebook_post_stories]
   else
-    [facebook_browse_schemas.sample, [:facebook_add_friends] ].sample
+    facebook_browse_schemas.sample
   end
  
 end
@@ -46,20 +46,17 @@ def facebook_browse_schemas
       :facebook_like_stories,
       :facebook_handle_incomming_friend_requests,
       :facebook_view_notifications,
-      :facebook_post_stories,
       :facebook_add_friends,
       :facebook_update_number_of_friends,
     ],
     [
       :facebook_like_stories,
-      :facebook_post_stories,
       :facebook_handle_incomming_friend_requests,
       :facebook_view_notifications,
       :facebook_update_number_of_friends,
       :facebook_add_friends,
     ],
     [
-      :facebook_post_stories,
       :facebook_like_stories,
       :facebook_add_friends,
       :facebook_update_number_of_friends,
@@ -72,18 +69,15 @@ def facebook_browse_schemas
       :facebook_handle_incomming_friend_requests,
       :facebook_view_notifications,
       :facebook_update_number_of_friends,
-      :facebook_post_stories,
     ],
     [
       :facebook_like_stories,
       :facebook_update_number_of_friends,
       :facebook_add_friends,
       :facebook_handle_incomming_friend_requests,
-      :facebook_post_stories,
       :facebook_view_notifications,
     ],
     [
-      :facebook_post_stories,
       :facebook_like_stories,
       :facebook_update_number_of_friends,
       :facebook_handle_incomming_friend_requests,
