@@ -23,6 +23,16 @@ def facebook_handle_incomming_friend_requests(manually=false)
       
       find('#fbRequestsFlyout #fbRequestsList .fbRequestList') #wait for requests list to be shown
       
+      if page.all('.friendConfirmedNotifsUnitAggregated').length > 0
+        
+        inject_jquery_on_page
+        
+        page.execute_script <<-SCRIPT
+          jQuery('.friendConfirmedNotifsUnitAggregated .xoutNotifsUnitButton').show().click();
+        SCRIPT
+        
+      end
+      
     end
     
   end

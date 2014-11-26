@@ -232,7 +232,6 @@ class Account < ActiveRecord::Base
     (old_facebook_account_ids + included_fresh_facebook_account_ids - exclued_old_facebook_account_ids)
     .uniq
     .shuffle
-    .first(facebook_friend_requests_left_for_today)
     
   end
   

@@ -50,7 +50,10 @@ def facebook_add_friends
     
   else
     
-    if !requests_cleaned && @account.is_facebook_friend_requests_auto_cleanable
+    if(!requests_cleaned &&
+       @account.is_facebook_friend_requests_auto_cleanable &&
+       @account.facebook_account_ids_of_old_requests_for_cleaning(SystemConfiguration.friend_requests_max_hours).count > 0
+      )
       facebook_clean_outgoing_friend_requests_automatically
       requests_cleaned = true
       facebook_add_friends
