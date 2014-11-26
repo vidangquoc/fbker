@@ -229,4 +229,17 @@ story:
       columns:
         active: story_type,purpose,url,image,expected_posted_times,priority,active,title,title_position,title_color, ad_title, ad_title_position, ad_title_color
             
-                
+
+facebook_page:
+
+  list:
+    columns:
+      order: facebook_id,page_name
+      customize:
+        facebook_id:
+          header: Facebook Id
+          
+  
+    form:
+      columns:
+        active: facebook_id,page_name                

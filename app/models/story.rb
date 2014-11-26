@@ -41,6 +41,8 @@ class Story < ActiveRecord::Base
   
   has_many :posts, dependent: :destroy
   
+  belongs_to :facebook_page, foreign_key: :target_page_id
+  
   validates :story_type, presence: true
   validates :url, presence: true, if: ->{image.blank?}
   validates :image, presence: true, if: ->{url.blank?}

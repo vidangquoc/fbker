@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20141123083550) do
+ActiveRecord::Schema.define(version: 20141126040421) do
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"
@@ -76,6 +76,13 @@ ActiveRecord::Schema.define(version: 20141123083550) do
 
   add_index "facebook_friend_requests", ["facebook_account_id"], name: "index_facebook_friend_requests_on_facebook_account_id", using: :btree
 
+  create_table "facebook_pages", force: true do |t|
+    t.string   "facebook_id"
+    t.string   "page_name"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
+
   create_table "friend_request_quota", force: true do |t|
     t.integer "account_id"
     t.integer "number_of_requests",      default: 0
@@ -114,6 +121,7 @@ ActiveRecord::Schema.define(version: 20141123083550) do
     t.string   "ad_title"
     t.string   "ad_title_position"
     t.string   "ad_title_color"
+    t.integer  "target_page_id"
   end
 
   create_table "system_configurations", force: true do |t|
