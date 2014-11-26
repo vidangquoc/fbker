@@ -101,12 +101,20 @@ class Story < ActiveRecord::Base
   end
   
   def set_default
-    self.ad_title               = SystemConfiguration.story_default_ad_title                if ad_title.blank?
-    self.ad_title_position      = SystemConfiguration.story_default_ad_title_position       if ad_title_position.blank?
-    self.ad_title_color         = SystemConfiguration.story_default_ad_title_color           if ad_title_color.blank?
-    self.priority               = SystemConfiguration.story_default_priority                if priority.blank? || priority == 0
-    self.expected_posted_times  = SystemConfiguration.story_default_expected_posted_times   if expected_posted_times.blank? || expected_posted_times == 0
-    self.active                 = SystemConfiguration.story_default_active_status           if active.blank?
+    if new_record?
+      self.ad_title               = SystemConfiguration.story_default_ad_title 
+      self.ad_title_position      = SystemConfiguration.story_default_ad_title_position
+      self.ad_title_color         = SystemConfiguration.story_default_ad_title_color
+      self.priority               = SystemConfiguration.story_default_priority
+      self.expected_posted_times  = SystemConfiguration.story_default_expected_posted_times
+      self.active                 = SystemConfiguration.story_default_active_status
+    end
   end
   
+end
+
+class << Story
+  def any_valid_for_accounts?
+    Story.where(active:true, target_page_id: nil).where(['posted_times < expected_posted_times']).any?
+  end
 end

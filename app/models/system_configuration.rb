@@ -67,9 +67,9 @@ class << SystemConfiguration
     read(:sessions_max_concurrent_for_internet_loading, :integer, 1)
   end
   
-  def story_post_interval_minutes
-    read(:story_post_interval_minutes, :integer, 120)
-  end
+  #def story_post_interval_minutes
+  #  read(:story_post_interval_minutes, :integer, 120)
+  #end
   
   def story_ad_title_font_size
     read(:story_ad_title_font_size, :integer, 13)

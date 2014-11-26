@@ -16,9 +16,11 @@ Then(/^The program polls for web sessions with reusable browser sessions$/) do
       
       if idle_sessions.length > 0
         
-        accounts = Account.most_idle
-                  .select(&:suitable_for_running_session?)
-                  .first(idle_sessions.length)
+        post_accounts = Account.can_post_story(idle_sessions.length).to_a
+        
+        idle_accounts = Account.most_idle(idle_sessions.length - post_accounts.length).to_a
+        
+        accounts = post_accounts + idle_accounts
         
         idle_sessions.first(accounts.length).zip(accounts).each do |idle_session, account|
           

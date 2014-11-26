@@ -55,7 +55,7 @@ class Account < ActiveRecord::Base
   def is_facebook_friend_requests_auto_cleanable
     (
       facebook_friend_requests_cleaned_at.nil? ||
-      facebook_friend_requests_cleaned_at <= DateTime.now - SystemConfiguration.friend_requests_min_auto_clean_minutes .minutes #||
+      facebook_friend_requests_cleaned_at <= DateTime.now - SystemConfiguration.friend_requests_min_auto_clean_minutes .minutes
     )
   end
     
@@ -64,21 +64,25 @@ class Account < ActiveRecord::Base
   end    
       
   def can_post_story?
-    Post.is_posting_hour_now? &&
-    (
-      last_posted_story_at.nil? ||
-      last_posted_story_at <= DateTime.now - SystemConfiguration.story_post_interval_minutes.minutes
+    
+    current_window = Post.get_current_posting_window
+      
+    return false if current_window.nil?
+    
+    (last_posted_story_at.nil? ||
+      current_window.include?(last_posted_story_at.hour + last_posted_story_at.minute/60.0)
     ) &&
-    ! get_story_to_post.nil?
+    !get_story_to_post.nil?
+     
   end
   
   def update_last_posted_story_at
     update_attribute :last_posted_story_at, DateTime.now
   end
   
-  def suitable_for_running_session?
-    suitable_for_friend_invitation_activities || can_post_story?
-  end
+  #def suitable_for_running_session?
+  #  suitable_for_friend_invitation_activities?? || can_post_story?
+  #end
   
   def increase_friend_invitation_warnings
     update_attribute :friend_invitation_warnings, friend_invitation_warnings + 1
@@ -251,6 +255,7 @@ class Account < ActiveRecord::Base
         )
         AND stories.active = '1'
         AND stories.posted_times < stories.expected_posted_times
+        AND stories.target_page_id IS NULL
         ORDER BY stories.priority DESC
         LIMIT 20
       )
@@ -278,7 +283,7 @@ class Account < ActiveRecord::Base
     end
   end
   
-  def suitable_for_friend_invitation_activities
+  def suitable_for_friend_invitation_activities?
     ready_for_friend_request? && (is_facebook_friend_requests_available? || is_facebook_friend_requests_auto_cleanable)
   end
   
@@ -411,6 +416,33 @@ class Account < ActiveRecord::Base
         
     end
     
+    def can_post_story(limit = nil)
+      
+      limit = limit || 15
+      
+      current_window = Post.get_current_posting_window
+      
+      return [] if current_window.nil? || !Story.any_valid_for_accounts?
+      
+      start_window   = today_time_in_hour(current_window.min)
+      end_window     = today_time_in_hour(current_window.max)
+      
+      Account.limit(limit)
+      .where(facebook_ready_for_polling: true)
+      .where(['(last_posted_story_at BETWEEN ? AND ?) OR last_posted_story_at IS NULL', start_window, end_window])
+      
+      #sql = <<-SQL
+      #
+      #  SELECT * FROM accounts WHERE id NOT IN(
+      #    SELECT account_id FROM posts WHERE created_at BETWEEN '#{start_window.getutc.to_s(:db)}' AND '#{end_window.getutc.to_s(:db)}'
+      #  ) AND facebook_ready_for_polling='1' LIMIT #{limit}
+      #  
+      #SQL
+      #
+      #Account.find_by_sql(sql)
+      
+    end
+    
     def new_account_with_sample_data
       
       account = new
@@ -440,6 +472,15 @@ class Account < ActiveRecord::Base
     def total_number_of_facebook_friend_requests_sent_today
       where(facebook_ready_for_polling:true).map{|a| a.send :facebook_friend_requests_sent_today}.sum
     end
+    
+    private
+       
+    def today_time_in_hour(hour)
+      now   = DateTime.now
+      floor_hour =  hour.floor
+      minutes    = ((hour - floor_hour)*60).round
+      DateTime.new(now.year, now.month, now.day, floor_hour,minutes ,0,now.zone)
+    end       
     
   end
   
