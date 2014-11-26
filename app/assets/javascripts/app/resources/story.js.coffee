@@ -1,4 +1,4 @@
-app.factory "Story",["$resource", 'storyFormDataObject', ($resource, storyFormDataObject) ->
+app.factory "Story",["$resource", 'StoryFormDataObject', ($resource, StoryFormDataObject) ->
   
   $resource "/stories/:id", { id: "@id" }
   ,
@@ -7,13 +7,13 @@ app.factory "Story",["$resource", 'storyFormDataObject', ($resource, storyFormDa
       
       method: "POST"
       
-      transformRequest:storyFormDataObject
+      transformRequest:StoryFormDataObject
       
     update:
       
       method: "PUT"
       
-      transformRequest: storyFormDataObject
+      transformRequest: StoryFormDataObject
   
     list:
       

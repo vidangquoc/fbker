@@ -190,7 +190,7 @@ story:
 
   list:
     columns:
-      order: id, story_type,purpose,url,image,expected_posted_times,posted_times,priority,active,title, title_position, title_color, ad_title, ad_title_position, ad_title_color, created_at
+      order: id, story_type,purpose,target_page_id, url,image,expected_posted_times,posted_times,priority,active,title, title_position, title_color, ad_title, ad_title_position, ad_title_color, created_at
       customize:
         title_position:
           value_type: group
@@ -224,10 +224,12 @@ story:
         image:
           value_type: image
           image_url_name: image_thumb_url
+        target_page_id:
+          presentation: page_name
   
     form:
       columns:
-        active: story_type,purpose,url,image,expected_posted_times,priority,active,title,title_position,title_color, ad_title, ad_title_position, ad_title_color
+        active: story_type,purpose,target_page_id, url,image,expected_posted_times,priority,active,title,title_position,title_color, ad_title, ad_title_position, ad_title_color
             
 
 facebook_page:

@@ -1,5 +1,5 @@
 <div ng-controller='StoryIndexController' >
-
+<input type='hidden' ng-init='facebook_pages=<%= FacebookPage.all.to_json(:only => [:id, :page_name]) %>' />
 <input type='hidden' ng-init='story_types=<%= Story::TYPES.to_json %>' />
 <input type='hidden' ng-init='purposes=<%= Story::PURPOSES.to_json %>' />
 <input type='hidden' ng-init='title_positions=<%= Story::POSITIONS.to_json %>' />
@@ -20,6 +20,8 @@
     </div>    
   </form>
   
+
+  
   <table class='table table-bordered table-striped table-hover table-responsive'>
     <thead>
       <tr>
@@ -29,6 +31,8 @@
         <th sortable-header sorting_handler='sort' sorted_column='story_type' ng-model='params.sorting' >Type</th>
 
         <th sortable-header sorting_handler='sort' sorted_column='purpose' ng-model='params.sorting' >Purpose</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='facebook_pages.page_name' ng-model='params.sorting' >Target Page</th>
 
         <th sortable-header sorting_handler='sort' sorted_column='url' ng-model='params.sorting' >Url</th>
 
@@ -70,7 +74,7 @@
   
         <td>
     
-          {{active_story.id}}
+          {{ active_story.id  }}
   
         </td>
   
@@ -88,6 +92,18 @@
           <select ng-model='active_story.purpose'  error-message='story_errors.purpose' >
   <option value='' ng-selected='!active_story.purpose'> -- Purpose -- </option>
   <option ng-repeat='(key, value) in purposes' value='{{key}}' ng-selected='key==active_story.purpose' >{{value}}</option>
+</select>
+    
+        </td>
+  
+        <td>
+    
+          <select  ng-model='active_story.target_page_id'  error-message='story_errors.target_page_id' >
+  <option value='' ng-selected='!active_facebook_page.target_page_id'> -- Facebook Page -- </option>
+  <option ng-repeat='facebook_page in facebook_pages |orderBy:"page_name"'
+          value='{{facebook_page.id}}'
+          ng-selected='facebook_page.id==active_story.target_page_id' >{{facebook_page.page_name}}
+  </option>
 </select>
     
         </td>
@@ -112,7 +128,7 @@
   
         <td>
     
-          {{active_story.posted_times}}
+          {{ active_story.posted_times  }}
   
         </td>
   
@@ -178,7 +194,7 @@
   
         <td>
     
-         
+          {{ active_story.created_at |date:'dd/MM/yyyy HH:mm' }}
   
         </td>
       
@@ -211,15 +227,19 @@
         </td>
 
         <td>
-           
-          <span class="glyphicon glyphicon-eye-open" colapse-text text='{{story.url}}' style='cursor: pointer'></span>
-          
-
+  
+          {{story.facebook_page.page_name}}
   
         </td>
 
         <td>
-                    
+           
+          <span class="glyphicon glyphicon-eye-open" colapse-text text='{{story.url}}' style='cursor: pointer'></span>
+  
+        </td>
+
+        <td>
+           
           <ul class="enlarge" ng-show='story.image_thumb_url'>
             <li>
               <img ng-src='{{story.image_thumb_url}}' />
