@@ -72,7 +72,7 @@ class Account < ActiveRecord::Base
     return false if current_window.nil?
     
     (last_posted_story_at.nil? ||
-      current_window.include?(last_posted_story_at.hour + last_posted_story_at.minute/60.0)
+      current_window.include?(last_posted_story_at.hour + last_posted_story_at.min/60.0)
     ) &&
     !get_story_to_post.nil?
      
