@@ -39,6 +39,10 @@ class << SystemConfiguration
     read(:friend_requests_number_per_session_for_new_accounts, :range, 8..12)
   end
   
+  def friend_requests_number_per_session_for_restricted_accounts
+    read(:friend_requests_number_per_session_for_restricted_accounts, :range, 2..3)
+  end
+  
   def friend_requests_min_auto_clean_minutes 
     read(:friend_requests_min_auto_clean_minutes , :integer, 120)
   end
@@ -49,6 +53,10 @@ class << SystemConfiguration
   
   def friend_requests_quota_per_day_for_new_accounts
     read(:friend_requests_quota_per_day_for_new_accounts, :range, 15..25)
+  end
+  
+  def friend_requests_quota_per_day_for_restricted_accounts
+    read(:friend_requests_quota_per_day_for_restricted_accounts, :range, 9..11)
   end
   
   def friend_requests_max_hours

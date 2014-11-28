@@ -16,7 +16,9 @@ class Account < ActiveRecord::Base
   
   def number_of_friend_requests_to_send_each_session
     avaiable_number = number_of_allowable_facebook_friend_requests
-    random_number = rand( if new_to_facebook? then
+    random_number = rand( if friend_requests_restricted? then
+                            SystemConfiguration.friend_requests_number_per_session_for_restricted_accounts
+                          elsif new_to_facebook? then
                             SystemConfiguration.friend_requests_number_per_session_for_new_accounts
                           else
                             SystemConfiguration.friend_requests_number_per_session
@@ -298,7 +300,9 @@ class Account < ActiveRecord::Base
     if friend_request_quota_today.nil?
       number_of_requests = if !friend_requests_quota_per_day.blank? then
         friend_requests_quota_per_day
-      elsif new_to_facebook? then
+      elsif friend_requests_restricted? then
+        rand SystemConfiguration.friend_requests_quota_per_day_for_restricted_accounts
+      elsif new_to_facebook?
         rand SystemConfiguration.friend_requests_quota_per_day_for_new_accounts
       else
         rand SystemConfiguration.friend_requests_quota_per_day
