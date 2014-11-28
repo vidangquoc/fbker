@@ -431,7 +431,7 @@ class Account < ActiveRecord::Base
       
       Account.limit(limit)
       .where(facebook_ready_for_polling: true)
-      .where(['(last_posted_story_at BETWEEN ? AND ?) OR last_posted_story_at IS NULL', start_window, end_window])
+      .where(['(last_posted_story_at NOT BETWEEN ? AND ?) OR last_posted_story_at IS NULL', start_window, end_window])
       
       #sql = <<-SQL
       #
