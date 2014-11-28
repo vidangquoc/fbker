@@ -76,14 +76,14 @@ class Account < ActiveRecord::Base
      
   end
   
+  def suitable_for_friend_invitation_activities?
+    ready_for_friend_request? && (is_facebook_friend_requests_available? || is_facebook_friend_requests_auto_cleanable)
+  end
+  
   def update_last_posted_story_at
     update_attribute :last_posted_story_at, DateTime.now
   end
-  
-  #def suitable_for_running_session?
-  #  suitable_for_friend_invitation_activities?? || can_post_story?
-  #end
-  
+   
   def increase_friend_invitation_warnings
     update_attribute :friend_invitation_warnings, friend_invitation_warnings + 1
     update_attribute :new_friend_invitation_warnings, new_friend_invitation_warnings + 1
@@ -281,11 +281,7 @@ class Account < ActiveRecord::Base
     else
       :unknown
     end
-  end
-  
-  def suitable_for_friend_invitation_activities?
-    ready_for_friend_request? && (is_facebook_friend_requests_available? || is_facebook_friend_requests_auto_cleanable)
-  end
+  end  
   
   def is_facebook_friend_requests_available?
     !reach_max_pending_requests && !reach_friend_request_quota_today
