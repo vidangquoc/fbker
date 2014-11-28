@@ -65,14 +65,14 @@ class Account < ActiveRecord::Base
     update_attribute :facebook_friend_requests_cleaned_at, DateTime.now
   end    
       
-  def can_post_story?
+  def an_post_story?
     
     current_window = Post.get_current_posting_window
       
     return false if current_window.nil?
     
     (last_posted_story_at.nil? ||
-      current_window.include?(last_posted_story_at.hour + last_posted_story_at.min/60.0)
+      !current_window.include?(last_posted_story_at.hour + last_posted_story_at.min/60.0)
     ) &&
     !get_story_to_post.nil?
      
@@ -432,17 +432,7 @@ class Account < ActiveRecord::Base
       Account.limit(limit)
       .where(facebook_ready_for_polling: true)
       .where(['(last_posted_story_at NOT BETWEEN ? AND ?) OR last_posted_story_at IS NULL', start_window, end_window])
-      
-      #sql = <<-SQL
-      #
-      #  SELECT * FROM accounts WHERE id NOT IN(
-      #    SELECT account_id FROM posts WHERE created_at BETWEEN '#{start_window.getutc.to_s(:db)}' AND '#{end_window.getutc.to_s(:db)}'
-      #  ) AND facebook_ready_for_polling='1' LIMIT #{limit}
-      #  
-      #SQL
-      #
-      #Account.find_by_sql(sql)
-      
+           
     end
     
     def new_account_with_sample_data
