@@ -65,7 +65,7 @@ class Account < ActiveRecord::Base
     update_attribute :facebook_friend_requests_cleaned_at, DateTime.now
   end    
       
-  def an_post_story?
+  def can_post_story?
     
     current_window = Post.get_current_posting_window
       
