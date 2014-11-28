@@ -27,11 +27,11 @@ end
 def get_browse_schema
   
   if @account.can_post_story?
-    [:facebook_post_stories]
+    [:facebook_post_stories,:facebook_handle_incomming_friend_requests]
   elsif @account.suitable_for_friend_invitation_activities?
     facebook_browse_schemas.sample
   else
-    [[facebook_update_number_of_friends,facebook_view_notifications].sample, facebook_handle_incomming_friend_requests].shuffle
+    [[:facebook_update_number_of_friends,:facebook_view_notifications].sample, :facebook_handle_incomming_friend_requests].shuffle
   end
  
 end
