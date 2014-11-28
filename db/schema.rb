@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20141126040421) do
+ActiveRecord::Schema.define(version: 20141128091858) do
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"
@@ -54,6 +54,7 @@ ActiveRecord::Schema.define(version: 20141126040421) do
     t.string   "email2"
     t.string   "email2_password"
     t.boolean  "email2_exist"
+    t.integer  "friend_requests_quota_per_day"
   end
 
   create_table "archive_accounts", force: true do |t|
@@ -81,6 +82,7 @@ ActiveRecord::Schema.define(version: 20141126040421) do
     t.string   "page_name"
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.string   "url"
   end
 
   create_table "friend_request_quota", force: true do |t|

@@ -296,7 +296,9 @@ class Account < ActiveRecord::Base
   
   def number_of_friend_request_quota_today
     if friend_request_quota_today.nil?
-      number_of_requests = if new_to_facebook? then
+      number_of_requests = if !friend_requests_quota_per_day.blank? then
+        friend_requests_quota_per_day
+      elsif new_to_facebook? then
         rand SystemConfiguration.friend_requests_quota_per_day_for_new_accounts
       else
         rand SystemConfiguration.friend_requests_quota_per_day
