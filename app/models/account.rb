@@ -81,11 +81,7 @@ class Account < ActiveRecord::Base
   def suitable_for_friend_invitation_activities?
     ready_for_friend_request? && (is_facebook_friend_requests_available? || is_facebook_friend_requests_auto_cleanable)
   end
-  
-  def update_last_posted_story_at
-    update_attribute :last_posted_story_at, DateTime.now
-  end
-   
+    
   def increase_friend_invitation_warnings
     update_attribute :friend_invitation_warnings, friend_invitation_warnings + 1
     update_attribute :new_friend_invitation_warnings, new_friend_invitation_warnings + 1

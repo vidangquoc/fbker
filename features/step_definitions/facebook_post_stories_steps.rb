@@ -10,6 +10,8 @@ def facebook_post_stories
   
   return if ! @account.can_post_story?
   
+  @account.update_attribute :last_posted_story_at, DateTime.now
+  
   story = @account.get_story_to_post
   
   post_form_css = %Q{form[action*="ajax/updatestatus.php"]}  
@@ -98,6 +100,8 @@ def facebook_post_stories
   wait dev: 2, pro: 5
   
 rescue NoCssSelectorsMatch => e
+  
+  @account.update_attribute :last_posted_story_at, nil
   
   SystemMessage.save_message('error', "#{e.message}, session: #{@session.id}", @account.id)
   

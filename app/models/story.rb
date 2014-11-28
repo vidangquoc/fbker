@@ -84,7 +84,7 @@ class Story < ActiveRecord::Base
   end
   
   def record_post(account)
-    account.update_last_posted_story_at
+    account.update_attribute :last_posted_story_at, DateTime.now
     posts.create(account_id: account.id)
     update_attribute :posted_times, posted_times + 1
     update_attribute :active, false if posted_times >= expected_posted_times
