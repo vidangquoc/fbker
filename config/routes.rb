@@ -1,5 +1,7 @@
 Facebooker::Application.routes.draw do
 
+  resources :posts
+
   resources :facebook_pages
 
   resources :facebook_friend_requests

@@ -244,4 +244,22 @@ facebook_page:
   
     form:
       columns:
-        active: facebook_id,page_name                
+        active: facebook_id,page_name
+        
+post:
+
+  list:
+    columns:
+      order: account_id,story_id,created_at
+      customize:
+        created_at:
+          filter: "|date:'dd/MM/yyyy HH:mm'"
+        
+    search:
+      columns:
+        order: created_at
+        customize:
+          created_at:
+            field_type: date
+            date_format: yy-mm-dd
+    
