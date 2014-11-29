@@ -294,7 +294,7 @@ class Account < ActiveRecord::Base
       else
         rand SystemConfiguration.friend_requests_quota_per_day
       end
-      FriendRequestQuota.create(account_id: id, number_of_requests: number_of_requests, date: Date.today)
+      create_friend_request_quota_today(number_of_requests: number_of_requests)
       number_of_requests
     else
       friend_request_quota_today.number_of_requests
