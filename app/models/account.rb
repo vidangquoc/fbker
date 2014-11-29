@@ -66,16 +66,7 @@ class Account < ActiveRecord::Base
   end    
       
   def can_post_story?
-    
-    current_window = Post.get_current_posting_window
-      
-    return false if current_window.nil?
-    
-    (last_posted_story_at.nil? ||
-      !current_window.include?(last_posted_story_at.hour + last_posted_story_at.min/60.0)
-    ) &&
-    !get_story_to_post.nil?
-     
+    Account.can_post_story(nil,id).to_a.any?  &&  !get_story_to_post.nil?
   end
   
   def suitable_for_friend_invitation_activities?
@@ -414,7 +405,7 @@ class Account < ActiveRecord::Base
         
     end
     
-    def can_post_story(limit = nil)
+    def can_post_story(limit = nil, account_id = nil)
       
       limit = limit || 15
       
@@ -425,9 +416,13 @@ class Account < ActiveRecord::Base
       start_window   = today_time_in_hour(current_window.min)
       end_window     = today_time_in_hour(current_window.max)
       
-      Account.limit(limit)
+      query = Account.limit(limit)
       .where(facebook_ready_for_polling: true)
-      .where(['(last_posted_story_at NOT BETWEEN ? AND ?) OR last_posted_story_at IS NULL', start_window, end_window])
+      .where(['id NOT IN (SELECT account_id FROM posts WHERE created_at BETWEEN ? AND ?)', start_window, end_window])   
+      
+      query = query.where(id: account_id) if !account_id.nil?
+      
+      query
            
     end
     

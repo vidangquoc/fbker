@@ -6,7 +6,7 @@ Then(/^The program registers a facebook account for the account$/) do
   
   if @account.email_exist?
         
-    visit 'http://facebook.com'
+    visit 'https://facebook.com'
     
     fillin 'u_0_1', @account.first_name
     fillin 'u_0_3', @account.last_name
