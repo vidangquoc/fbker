@@ -393,6 +393,7 @@ class Account < ActiveRecord::Base
     if ready_for_friend_request_changed?
       if ready_for_friend_request?
         self.friend_requests_restricted = true
+        self.new_friend_invitation_warnings = 0
       end
       self.friend_request_readiness_disabled_at = DateTime.now
     end
