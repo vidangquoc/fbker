@@ -266,6 +266,10 @@ class Account < ActiveRecord::Base
       SystemConfiguration.friend_requests_max_hours
     end
   end
+  
+  def friend_request_readiness_disabled_days
+    (Time.now.to_date - friend_request_readiness_disabled_at.to_date).to_i if !friend_request_readiness_disabled_at.nil?
+  end
     
   private
   
@@ -392,8 +396,12 @@ class Account < ActiveRecord::Base
       end
       self.friend_request_readiness_disabled_at = DateTime.now
     end
-    if friend_requests_restricted_changed? && !friend_requests_restricted
-      self.friend_request_readiness_disabled_at = nil
+    if friend_requests_restricted_changed?
+      if friend_requests_restricted
+        self.friend_request_readiness_disabled_at = DateTime.now
+      else
+        self.friend_request_readiness_disabled_at = nil
+      end
     end
   end
     

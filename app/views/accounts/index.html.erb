@@ -119,7 +119,7 @@
           <input ng-checked="active_account.email2_exist" ng-model="active_account.email2_exist" type="checkbox" disabled />
         </td>
         <td>
-          {{active_account.friend_request_readiness_disabled_at|date:'dd/MM'}}
+          {{active_account.friend_request_readiness_disabled_days}}
         </td>
         <td>
           <input ng-checked="active_account.facebook_account_exist" ng-model="active_account.facebook_account_exist" type="checkbox" />
@@ -177,7 +177,7 @@
           <input type='checkbox' disabled='disabled' ng-model='account.email2_exist' />
         </td>
         <td>
-          {{account.friend_request_readiness_disabled_at|date:'dd/MM'}}
+          {{account.friend_request_readiness_disabled_days}}
         </td>
         <td>
           
