@@ -269,8 +269,18 @@ account_configuration:
   list:
     columns:
       order: account_id,friend_requests_quota_per_day,friend_requests_max_pending,friend_requests_max_hours,friend_requests_min_auto_clean_minutes,friend_requests_number_per_session
-  
-  
+      customize:
+        friend_requests_quota_per_day:
+          header: FR- Quota Per Day
+        friend_requests_max_pending:
+          header: FR- Max Pending
+        friend_requests_max_hours:
+          header: FR- Max Hours
+        friend_requests_min_auto_clean_minutes:
+          header: FR- Auto Clean Minutes
+        friend_requests_number_per_session:
+          header: FR- Number Per Session
+          
     form:
       columns:
         active: account_id,friend_requests_quota_per_day,friend_requests_max_pending,friend_requests_max_hours,friend_requests_min_auto_clean_minutes,friend_requests_number_per_session

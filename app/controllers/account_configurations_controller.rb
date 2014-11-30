@@ -14,9 +14,9 @@ class AccountConfigurationsController < ApplicationController
         
         result = search(AccountConfiguration, params)        
 
+      
 
-
-        render json: "{\"account_configurations\": #{result[:query].to_json()}, \"total_items\": #{result[:count]} }"
+        render json: "{\"account_configurations\": #{ result[:query].includes(:account).to_json( :include=>{ :account => { :only => [:id] } }  ) }, \"total_items\": #{result[:count]}}"    
 
 
         

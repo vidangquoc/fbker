@@ -1,5 +1,5 @@
 <div ng-controller='AccountConfigurationIndexController' >
-
+<input type='hidden' ng-init='accounts=<%= Account.all.to_json(:only => [:id, :id]) %>' />
 
 
   <input type='hidden' ng-init='new_account_configuration=<%= AccountConfiguration.new.to_json %>' />
@@ -21,17 +21,17 @@
     <thead>
       <tr>
 
-        <th sortable-header sorting_handler='sort' sorted_column='account_id' ng-model='params.sorting' >Account</th>
+        <th  >Account</th>
 
-        <th sortable-header sorting_handler='sort' sorted_column='friend_requests_quota_per_day' ng-model='params.sorting' >Friend Requests Quota Per Day</th>
+        <th sortable-header sorting_handler='sort' sorted_column='friend_requests_quota_per_day' ng-model='params.sorting' >FR- Quota Per Day</th>
 
-        <th sortable-header sorting_handler='sort' sorted_column='friend_requests_max_pending' ng-model='params.sorting' >Friend Requests Max Pending</th>
+        <th sortable-header sorting_handler='sort' sorted_column='friend_requests_max_pending' ng-model='params.sorting' >FR- Max Pending</th>
 
-        <th sortable-header sorting_handler='sort' sorted_column='friend_requests_max_hours' ng-model='params.sorting' >Friend Requests Max Hours</th>
+        <th sortable-header sorting_handler='sort' sorted_column='friend_requests_max_hours' ng-model='params.sorting' >FR- Max Hours</th>
 
-        <th sortable-header sorting_handler='sort' sorted_column='friend_requests_min_auto_clean_minutes' ng-model='params.sorting' >Friend Requests Min Auto Clean Minutes</th>
+        <th sortable-header sorting_handler='sort' sorted_column='friend_requests_min_auto_clean_minutes' ng-model='params.sorting' >FR- Auto Clean Minutes</th>
 
-        <th sortable-header sorting_handler='sort' sorted_column='friend_requests_number_per_session' ng-model='params.sorting' >Friend Requests Number Per Session</th>
+        <th sortable-header sorting_handler='sort' sorted_column='friend_requests_number_per_session' ng-model='params.sorting' >FR- Number Per Session</th>
         
         <th>
 
@@ -47,8 +47,14 @@
   
         <td>
     
-          <input ng-model='active_account_configuration.account_id' error-message='account_configuration_errors.account_id' />
-  
+          <select  ng-model='active_account_configuration.account_id'  error-message='account_configuration_errors.account_id' >
+  <option value='' ng-selected='!active_account.account_id'> -- Account -- </option>
+  <option ng-repeat='account in accounts |orderBy:"id"'
+          value='{{account.id}}'
+          ng-selected='account.id==active_account_configuration.account_id' >{{account.id}}
+  </option>
+</select>
+    
         </td>
   
         <td>
