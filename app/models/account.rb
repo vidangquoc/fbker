@@ -388,10 +388,12 @@ class Account < ActiveRecord::Base
   def update_friend_request_readiness_disabled_date
     if ready_for_friend_request_changed?
       if ready_for_friend_request?
-        self.friend_request_readiness_disabled_at = nil
-      else
-        self.friend_request_readiness_disabled_at = DateTime.now
+        self.friend_requests_restricted = true
       end
+      self.friend_request_readiness_disabled_at = DateTime.now
+    end
+    if friend_requests_restricted_changed? && !friend_requests_restricted
+      self.friend_request_readiness_disabled_at = nil
     end
   end
     
