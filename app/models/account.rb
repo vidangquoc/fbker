@@ -12,23 +12,14 @@ class Account < ActiveRecord::Base
   
   has_one :friend_request_quota_today, -> {where date: Date.today}, class_name: 'FriendRequestQuota'
   
+  has_one :configuration, class_name: 'AccountConfiguration'
+  
   before_update :update_friend_request_readiness_disabled_date
   
   def number_of_friend_requests_to_send_each_session
-    avaiable_number = number_of_allowable_facebook_friend_requests
-    random_number = rand( if friend_requests_restricted? then
-                            SystemConfiguration.friend_requests_number_per_session_for_restricted_accounts
-                          elsif new_to_facebook? then
-                            SystemConfiguration.friend_requests_number_per_session_for_new_accounts
-                          else
-                            SystemConfiguration.friend_requests_number_per_session
-                          end                  
-                        )
-    
-    [avaiable_number, random_number].min
-   
+    [number_of_allowable_facebook_friend_requests, rand(friend_requests_number_per_session)].min
   end
-  
+    
   def update_fb_friend_requests_statistics
     
     self.pending_requests = facebook_friend_requests.pending.count
@@ -57,8 +48,16 @@ class Account < ActiveRecord::Base
   def is_facebook_friend_requests_auto_cleanable
     (
       facebook_friend_requests_cleaned_at.nil? ||
-      facebook_friend_requests_cleaned_at <= DateTime.now - SystemConfiguration.friend_requests_min_auto_clean_minutes .minutes
+      facebook_friend_requests_cleaned_at <= DateTime.now - friend_requests_min_auto_clean_minutes.minutes
     )
+  end
+  
+  def friend_requests_min_auto_clean_minutes
+    if configuration && configuration.friend_requests_min_auto_clean_minutes
+      configuration.friend_requests_min_auto_clean_minutes
+    else
+      SystemConfiguration.friend_requests_min_auto_clean_minutes
+    end
   end
     
   def update_facebook_friend_requests_cleaned_at
@@ -259,6 +258,14 @@ class Account < ActiveRecord::Base
     stories.length > 0 ? stories.first : nil
     
   end
+  
+  def friend_requests_max_hours
+    if configuration && configuration.friend_requests_max_hours
+      configuration.friend_requests_max_hours
+    else
+      SystemConfiguration.friend_requests_max_hours
+    end
+  end
     
   private
   
@@ -278,26 +285,48 @@ class Account < ActiveRecord::Base
   
   def number_of_allowable_facebook_friend_requests
     [
-      rand(SystemConfiguration.friend_requests_max_pending) - facebook_friend_requests.pending.count,
+      rand(friend_requests_max_pending) - facebook_friend_requests.pending.count,
       number_of_friend_request_quota_today - facebook_friend_requests_sent_today
     ].min
-  end  
+  end
+  
+  def friend_requests_max_pending
+    if configuration && configuration.friend_requests_max_pending then
+      configuration.friend_requests_max_pending .. configuration.friend_requests_max_pending
+    else
+      SystemConfiguration.friend_requests_max_pending
+    end
+  end
   
   def number_of_friend_request_quota_today
-    if friend_request_quota_today.nil?
-      number_of_requests = if !friend_requests_quota_per_day.blank? then
-        friend_requests_quota_per_day
-      elsif friend_requests_restricted? then
-        rand SystemConfiguration.friend_requests_quota_per_day_for_restricted_accounts
-      elsif new_to_facebook?
-        rand SystemConfiguration.friend_requests_quota_per_day_for_new_accounts
-      else
-        rand SystemConfiguration.friend_requests_quota_per_day
-      end
-      create_friend_request_quota_today(number_of_requests: number_of_requests)
-      number_of_requests
+    
+    create_friend_request_quota_today(number_of_requests: rand(friend_request_quota_per_day)) if friend_request_quota_today.nil?
+      
+    friend_request_quota_today.number_of_requests
+      
+  end
+  
+  def friend_request_quota_per_day
+    if friend_requests_restricted? then
+      SystemConfiguration.friend_requests_quota_per_day_for_restricted_accounts
+    elsif configuration && configuration.friend_requests_quota_per_day then
+      configuration.friend_requests_quota_per_day .. configuration.friend_requests_quota_per_day
+    elsif new_to_facebook?
+      SystemConfiguration.friend_requests_quota_per_day_for_new_accounts
     else
-      friend_request_quota_today.number_of_requests
+      SystemConfiguration.friend_requests_quota_per_day
+    end
+  end
+  
+  def friend_requests_number_per_session
+    if friend_requests_restricted? then
+      SystemConfiguration.friend_requests_number_per_session_for_restricted_accounts
+    elsif configuration && configuration.friend_requests_number_per_session then
+      configuration.friend_requests_number_per_session .. configuration.friend_requests_number_per_session
+    elsif new_to_facebook? then
+      SystemConfiguration.friend_requests_number_per_session_for_new_accounts
+    else
+      SystemConfiguration.friend_requests_number_per_session
     end
   end
   

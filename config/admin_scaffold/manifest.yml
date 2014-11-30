@@ -263,3 +263,15 @@ post:
             field_type: date
             date_format: yy-mm-dd
     
+
+account_configuration:
+
+  list:
+    columns:
+      order: account_id,friend_requests_quota_per_day,friend_requests_max_pending,friend_requests_max_hours,friend_requests_min_auto_clean_minutes,friend_requests_number_per_session
+  
+  
+    form:
+      columns:
+        active: account_id,friend_requests_quota_per_day,friend_requests_max_pending,friend_requests_max_hours,friend_requests_min_auto_clean_minutes,friend_requests_number_per_session
+        

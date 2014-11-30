@@ -1,0 +1,17 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  account_id: 1
+  friend_requests_quota_per_day: 1
+  friend_requests_max_pending: 1
+  friend_requests_max_hours: 1
+  friend_requests_min_auto_clean_minutes: 1
+  friend_requests_number_per_session: 1
+
+two:
+  account_id: 1
+  friend_requests_quota_per_day: 1
+  friend_requests_max_pending: 1
+  friend_requests_max_hours: 1
+  friend_requests_min_auto_clean_minutes: 1
+  friend_requests_number_per_session: 1

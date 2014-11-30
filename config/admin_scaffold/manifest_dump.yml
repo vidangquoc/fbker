@@ -4,7 +4,7 @@ account:
 
   list:
     columns:
-      order: first_name,last_name,email_password,country,zipcode,birthday,gender,alternate_email,email_exist,facebook_account_exist,facebook_password,created_at,updated_at,reach_max_pending_fb_friend_requests,facebook_ready_for_polling,number_of_friends,ok_requests,pending_requests,friend_invitation_warnings,friend_suggestion_dialogs,email,facebook_profile_name,facebook_friend_requests_cleaned_at,requests_older_than_48_hours,phone,requests_older_than_6_hours,requests_older_than_12_hours,requests_older_than_24_hours,requests_total,friends_per_100_requests,facebook_registered_at,facebook_cookies,new_to_facebook,last_posted_story_at,ready_for_friend_request,new_friend_invitation_warnings,friend_request_readiness_disabled_at,email2,email2_password,email2_exist
+      order: first_name,last_name,email_password,country,zipcode,birthday,gender,alternate_email,email_exist,facebook_account_exist,facebook_password,created_at,updated_at,reach_max_pending_fb_friend_requests,facebook_ready_for_polling,number_of_friends,ok_requests,pending_requests,friend_invitation_warnings,friend_suggestion_dialogs,email,facebook_profile_name,facebook_friend_requests_cleaned_at,requests_older_than_48_hours,phone,requests_older_than_6_hours,requests_older_than_12_hours,requests_older_than_24_hours,requests_total,friends_per_100_requests,facebook_registered_at,facebook_cookies,new_to_facebook,last_posted_story_at,ready_for_friend_request,new_friend_invitation_warnings,friend_request_readiness_disabled_at,email2,email2_password,email2_exist,friend_requests_quota_per_day,friend_requests_restricted
       
   
 
@@ -92,11 +92,21 @@ account:
     
     
   
+        friend_requests_restricted:
+        
+      
+    
+          value_type: boolean
+          
+      
+    
+    
+  
   
   
   form:
     columns:
-      order: first_name,last_name,email_password,country,zipcode,birthday,gender,alternate_email,email_exist,facebook_account_exist,facebook_password,reach_max_pending_fb_friend_requests,facebook_ready_for_polling,number_of_friends,ok_requests,pending_requests,friend_invitation_warnings,friend_suggestion_dialogs,email,facebook_profile_name,facebook_friend_requests_cleaned_at,requests_older_than_48_hours,phone,requests_older_than_6_hours,requests_older_than_12_hours,requests_older_than_24_hours,requests_total,friends_per_100_requests,facebook_registered_at,facebook_cookies,new_to_facebook,last_posted_story_at,ready_for_friend_request,new_friend_invitation_warnings,friend_request_readiness_disabled_at,email2,email2_password,email2_exist
+      order: first_name,last_name,email_password,country,zipcode,birthday,gender,alternate_email,email_exist,facebook_account_exist,facebook_password,reach_max_pending_fb_friend_requests,facebook_ready_for_polling,number_of_friends,ok_requests,pending_requests,friend_invitation_warnings,friend_suggestion_dialogs,email,facebook_profile_name,facebook_friend_requests_cleaned_at,requests_older_than_48_hours,phone,requests_older_than_6_hours,requests_older_than_12_hours,requests_older_than_24_hours,requests_total,friends_per_100_requests,facebook_registered_at,facebook_cookies,new_to_facebook,last_posted_story_at,ready_for_friend_request,new_friend_invitation_warnings,friend_request_readiness_disabled_at,email2,email2_password,email2_exist,friend_requests_quota_per_day,friend_requests_restricted
       
   
 
@@ -185,6 +195,16 @@ account:
     
   
         email2_exist:
+        
+      
+    
+          field_type: checkbox
+          
+      
+    
+    
+  
+        friend_requests_restricted:
         
       
     
@@ -342,22 +362,6 @@ archive_account:
       
 
 
-page:
-
-  list:
-    columns:
-      order: facebook_id,name,created_at,updated_at
-      
-  
-  
-  form:
-    columns:
-      order: facebook_id,name
-      
-      
-      
-
-
 invitation_batch:
 
   list:
@@ -386,6 +390,38 @@ invitation_batch:
     
     
   
+      
+      
+
+
+account_configuration:
+
+  list:
+    columns:
+      order: account_id,friend_requests_quota_per_day,friend_requests_max_pending,friend_requests_max_hours,friend_requests_min_auto_clean_minutes,friend_requests_number_per_session
+      
+  
+  
+  form:
+    columns:
+      order: account_id,friend_requests_quota_per_day,friend_requests_max_pending,friend_requests_max_hours,friend_requests_min_auto_clean_minutes,friend_requests_number_per_session
+      
+      
+      
+
+
+facebook_page:
+
+  list:
+    columns:
+      order: facebook_id,page_name,created_at,updated_at,url
+      
+  
+  
+  form:
+    columns:
+      order: facebook_id,page_name,url
+      
       
       
 

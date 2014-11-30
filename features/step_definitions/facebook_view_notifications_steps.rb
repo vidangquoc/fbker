@@ -12,7 +12,7 @@ def facebook_view_notifications
   
   facebook_wait_for_notifications_dropdown_content
   
-  wait dev: 3, pro: 10
+  wait dev: 1, pro: 3
   
   facebook_close_notifications_dropdown
   

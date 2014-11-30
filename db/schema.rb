@@ -11,7 +11,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20141128095036) do
+ActiveRecord::Schema.define(version: 20141130045213) do
+
+  create_table "account_configurations", force: true do |t|
+    t.integer "account_id"
+    t.integer "friend_requests_quota_per_day"
+    t.integer "friend_requests_max_pending"
+    t.integer "friend_requests_max_hours"
+    t.integer "friend_requests_min_auto_clean_minutes"
+    t.integer "friend_requests_number_per_session"
+  end
 
   create_table "accounts", force: true do |t|
     t.string   "first_name"

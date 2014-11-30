@@ -1,5 +1,7 @@
 Facebooker::Application.routes.draw do
 
+  resources :account_configurations
+
   resources :posts
 
   resources :facebook_pages
