@@ -49,12 +49,11 @@
         <th ng-model="params.sorting" sortable-header="" sorted_column="number_of_friends" sorting_handler="sort">Fr</th>
         <th>Fd</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="pending_requests" sorting_handler="sort">Pr</th>
-        <th>Or</th>
-        <th ng-model="params.sorting" sortable-header="" sorted_column="friend_requests_quota_per_day" sorting_handler="sort">Qd</th>
+        <th>Or</th>        
         <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_ready_for_polling" sorting_handler="sort">R?</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="ready_for_friend_request" sorting_handler="sort" >FR?</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="new_to_facebook" sorting_handler="sort" >N?</th>
-        <th ng-model="params.sorting" sortable-header="" sorted_column="friend_requests_restricted" sorting_handler="sort" >Frs?</th>
+        <th ng-model="params.sorting" sortable-header="" sorted_column="friend_requests_restricted" sorting_handler="sort" >Rs?</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="email2_exist" sorting_handler="sort">E2</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="friend_request_readiness_disabled_at" sorting_handler="sort">FDA</th>
         <th ng-model="params.sorting" sortable-header="" sorted_column="facebook_account_exist" sorting_handler="sort" style='width:16%'>
@@ -103,10 +102,7 @@
         </td>
         <td>
           {{active_account.requests_older_than_48_hours}}
-        </td>
-        <td>
-          <input error-message="account_errors.friend_requests_quota_per_day" ng-model="active_account.friend_requests_quota_per_day"/>
-        </td>
+        </td>        
         <td>
           <input error-message="account_errors.facebook_ready_for_polling" ng-model="active_account.facebook_ready_for_polling" type="checkbox"/>
         </td>
@@ -164,10 +160,7 @@
         </td>
         <td>
           {{account.requests_older_than_48_hours}}
-        </td>
-        <td>
-          {{account.friend_requests_quota_per_day}}
-        </td>
+        </td>        
         <td>
           <input type='checkbox' disabled='disabled' ng-model='account.facebook_ready_for_polling' />
         </td>

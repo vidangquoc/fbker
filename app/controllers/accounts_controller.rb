@@ -71,7 +71,6 @@ class AccountsController < ApplicationController
                                      :birthday,
                                      :gender,
                                      :country_code,
-                                     :friend_requests_quota_per_day,
                                      :friend_requests_restricted
                                      ])
   end
