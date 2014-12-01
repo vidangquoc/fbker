@@ -284,4 +284,23 @@ account_configuration:
     form:
       columns:
         active: account_id,friend_requests_quota_per_day,friend_requests_max_pending,friend_requests_max_hours,friend_requests_min_auto_clean_minutes,friend_requests_number_per_session
-        
+
+
+friend_change:
+
+  list:
+    columns:
+      order: account_id,number_of_friends,difference, date
+      customize:
+        date:
+          filter: "|date:'dd/MM/yyyy'"
+  
+  
+    search:
+      columns:
+        order: account_id, date
+        customize:
+          date:
+            field_type: date
+            date_format: yy-mm-dd
+          
