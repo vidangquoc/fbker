@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20141201014448) do
+ActiveRecord::Schema.define(version: 20141201033652) do
 
   create_table "account_configurations", force: true do |t|
     t.integer "account_id"
@@ -99,6 +99,7 @@ ActiveRecord::Schema.define(version: 20141201014448) do
     t.date    "date"
     t.integer "number_of_friends"
     t.integer "difference"
+    t.integer "requests_sent",     default: 0
   end
 
   add_index "friend_changes", ["account_id", "date"], name: "index_friend_changes_on_account_id_and_date", using: :btree

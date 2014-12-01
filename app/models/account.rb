@@ -270,6 +270,10 @@ class Account < ActiveRecord::Base
   def friend_request_readiness_disabled_days
     (Time.now.to_date - friend_request_readiness_disabled_at.to_date).to_i if !friend_request_readiness_disabled_at.nil?
   end
+  
+  def facebook_friend_requests_sent_today
+    facebook_friend_requests.where(['DATE(created_at) = ?', Date.today]).count
+  end
     
   private
   
@@ -332,11 +336,7 @@ class Account < ActiveRecord::Base
     else
       SystemConfiguration.friend_requests_number_per_session
     end
-  end
-  
-  def facebook_friend_requests_sent_today
-    invitation_batches.today_batches.sum('invited_people')
-  end
+  end  
   
   def facebook_friend_requests_left_for_today
     number_of_friend_request_quota_today - facebook_friend_requests_sent_today

@@ -13,6 +13,7 @@ class << FriendChange
     change = find_or_initialize_by({account_id: account_id, date: Date.today})
     change.difference = diff
     change.number_of_friends = number_of_friends
+    change.requests_sent = Account.find(account_id).facebook_friend_requests_sent_today
     
     change.save
     
