@@ -327,4 +327,7 @@ friend_total_change:
 
   list:
     columns:
-      order: date,number_of_friends,difference,requests_sent        
+      order: date,number_of_friends,difference,requests_sent
+      customize:
+        date:
+          filter: "|date:'dd/MM/yyyy'"
