@@ -64,7 +64,7 @@ class << SystemConfiguration
   end
   
   def friend_requests_wait_time
-    read(:friend_requests_friend_request_wait_time, :range, 3..7)
+    read(:friend_requests_wait_time, :range, 3..7)
   end
   
   def sessions_max_concurrent_for_canceling_friend_requests
