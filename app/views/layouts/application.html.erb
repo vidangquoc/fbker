@@ -52,38 +52,27 @@
 					
 					<ul class="nav navbar-nav">						
 						<%= nav_item "ACCOUNTS", accounts_path, Account %>						
-					</ul>
-					<ul class="nav navbar-nav">						
 						<%= nav_item "SESSIONS", web_sessions_path, WebSession %>						
-					</ul>
-					<ul class="nav navbar-nav">						
 						<%= nav_item "CONFIGURATIONS", system_configurations_path, SystemMessage %>						
-					</ul>										
-					<ul class="nav navbar-nav">						
-						<%= nav_item "REQUESTS QUOTA", friend_request_quota_path, FriendRequestQuota %>						
-					</ul>
-					<ul class="nav navbar-nav">						
-						<%= nav_item "REQUESTS", facebook_friend_requests_path, FacebookFriendRequest %>						
-					</ul>
-					<ul class="nav navbar-nav">						
+						<%= nav_item "REQUESTS QUOTA", friend_request_quota_path, FriendRequestQuota %>										
 						<%= nav_item "STORIES", stories_path, Story %>						
-					</ul>
-					<ul class="nav navbar-nav">						
-						<%= nav_item "POSTS", posts_path, Post %>						
-					</ul>
-					<ul class="nav navbar-nav">						
-						<%= nav_item "MESSAGES", system_messages_path, SystemMessage %>						
-					</ul>
-					<ul class="nav navbar-nav">						
-						<%= nav_item "PAGES", facebook_pages_path, FacebookPage %>						
-					</ul>
-					<ul class="nav navbar-nav">						
-						<%= nav_item "ACCOUNT CONFIG", account_configurations_path, AccountConfiguration %>						
-					</ul>
-					<ul class="nav navbar-nav">						
-						<%= nav_item "CHANGES",friend_changes_path, FriendChange %>						
-					</ul>
-					<ul class="nav navbar-nav navbar-right">
+						<%= nav_item "POSTS", posts_path, Post %>								
+						<%= nav_item "PAGES", facebook_pages_path, FacebookPage %>
+						<%= nav_item "ACCOUNT CONFIG", account_configurations_path, AccountConfiguration %>
+						<li class="dropdown">
+							<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">MORE...<span class="caret"></span></a>
+							<ul class="dropdown-menu" role="menu">								
+								<%= nav_item "MESSAGES", system_messages_path, SystemMessage %>
+								<li class="divider"></li>
+								<%= nav_item "REQUESTS", facebook_friend_requests_path, FacebookFriendRequest %>	
+								<li class="divider"></li>
+								<%= nav_item "CHANGES",friend_changes_path, FriendChange %>
+								<li class="divider"></li>
+								<%= nav_item "MICRO CHANGES",friend_micro_changes_path, FriendMicroChange %>
+								<li class="divider"></li>
+								<%= nav_item "TOTAL CHANGES",friend_total_changes_path, FriendTotalChange %>
+							</ul>
+						</li>
 						<li><%#= link_to "Sign out", signout_path, class: 'signout' %></li>
 					</ul>
 									
