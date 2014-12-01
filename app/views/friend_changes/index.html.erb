@@ -46,6 +46,8 @@
 
         <th sortable-header sorting_handler='sort' sorted_column='difference' ng-model='params.sorting' >Difference</th>
 
+        <th  >Request Sent</th>
+
         <th sortable-header sorting_handler='sort' sorted_column='date' ng-model='params.sorting' >Date</th>
         
         <th>
@@ -78,6 +80,12 @@
         <td>
   
           {{friend_change.difference}}
+  
+        </td>
+
+        <td>
+  
+          {{friend_change.request_sent}}
   
         </td>
 
