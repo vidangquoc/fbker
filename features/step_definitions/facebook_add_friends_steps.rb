@@ -20,7 +20,7 @@ def facebook_add_friends
    
       facebook_to_page(:incoming_friend_requests)
       
-      wait dev: 5, pro: 5
+      wait dev: 3, pro: 4
       
       invited_people = 0
       
@@ -86,7 +86,7 @@ def invite_facebook_people(requests, max_number_of_people_to_invite)
   
         invited_people += 1
   
-        confirm_facebook_friend_inviting_warning_if_shown(dev: (3..5), pro: (7..15))
+        confirm_facebook_friend_inviting_warning_if_shown(dev: (3..5), pro: SystemConfiguration.friend_requests_wait_time)
   
       end
   
