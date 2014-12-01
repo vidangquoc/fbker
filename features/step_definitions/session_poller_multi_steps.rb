@@ -22,6 +22,18 @@ Then(/^The program polls for web sessions with reusable browser sessions$/) do
         
         accounts = post_accounts + idle_accounts
         
+        if post_accounts.any?
+          Log.poller(post_accounts)
+          Log.poller(idle_accounts)
+          Log.poller(accounts)
+        end
+        
+        if accounts.map(&:id).uniq.length != accounts.length
+          Log.poller_strange(post_accounts)
+          Log.poller_strange(idle_accounts)
+          Log.poller_strange(accounts)
+        end
+        
         idle_sessions.first(accounts.length).zip(accounts).each do |idle_session, account|
           
           idle_session.replace_account(account)
