@@ -1,5 +1,7 @@
 Facebooker::Application.routes.draw do
 
+  resources :friend_total_changes
+
   resources :friend_micro_changes
 
   resources :friend_changes

@@ -1,0 +1,37 @@
+class FriendTotalChange < ActiveRecord::Base
+end
+
+class << FriendTotalChange
+  
+  def manage_track
+    
+    today_record = find_by({date: Date.today})
+    
+    if today_record.nil? || today_record.updated_at < (Time.now - SystemConfiguration.friend_requests_total_tracking_minutes.minute)
+      track
+    end
+    
+  end
+  
+  private
+  
+  def track()
+    
+    previous_change = previous
+    
+    diff = previous_change.nil? ? 0 : number_of_friends - previous_change.number_of_friends
+    
+    change = find_or_initialize_by({date: Date.today})
+    change.difference         = diff
+    change.number_of_friends  = Account.total_friends
+    change.requests_sent      = Account.facebook_friend_requests_sent_today
+    
+    change.save
+    
+  end
+  
+  def previous
+    where(['date < ?', Date.today]).order('date desc').limit(1).first
+  end
+  
+end

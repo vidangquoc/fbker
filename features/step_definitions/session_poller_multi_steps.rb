@@ -46,6 +46,8 @@ Then(/^The program polls for web sessions with reusable browser sessions$/) do
           
     end
     
+    FriendTotalChange.manage_track
+    
     break if ! @session.running?
     
     wait dev: 1, pro: (10..15)

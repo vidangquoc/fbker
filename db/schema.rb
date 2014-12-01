@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20141201063408) do
+ActiveRecord::Schema.define(version: 20141201094150) do
 
   create_table "account_configurations", force: true do |t|
     t.integer "account_id"
@@ -118,6 +118,14 @@ ActiveRecord::Schema.define(version: 20141201063408) do
     t.integer "number_of_requests",      default: 0
     t.date    "date"
     t.integer "number_of_requests_left", default: 0
+  end
+
+  create_table "friend_total_changes", force: true do |t|
+    t.date     "date"
+    t.integer  "number_of_friends"
+    t.integer  "difference"
+    t.integer  "requests_sent"
+    t.datetime "updated_at"
   end
 
   create_table "invitation_batches", force: true do |t|

@@ -67,6 +67,10 @@ class << SystemConfiguration
     read(:friend_requests_wait_time, :range, 3..7)
   end
   
+  def friend_requests_total_tracking_minutes
+    read(:friend_requests_total_tracking_minutes, :integer, 30)
+  end
+  
   def sessions_max_concurrent_for_canceling_friend_requests
     read(:sessions_max_concurrent_for_canceling_friend_requests, :integer, 2)
   end

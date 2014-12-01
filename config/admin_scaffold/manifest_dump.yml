@@ -298,6 +298,38 @@ friend_micro_change:
       
 
 
+friend_total_change:
+
+  list:
+    columns:
+      order: date,number_of_friends,difference,requests_sent
+      
+  
+  
+  form:
+    columns:
+      order: date,number_of_friends,difference,requests_sent
+      
+  
+
+      customize:
+      
+    
+  
+        date:
+        
+      
+    
+          field_type: date
+          
+      
+    
+    
+  
+      
+      
+
+
 system_message:
 
   list:
