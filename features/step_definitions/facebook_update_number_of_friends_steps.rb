@@ -15,5 +15,6 @@ def facebook_update_number_of_friends
   @account.update_attribute :number_of_friends, number_of_friends
   
   FriendChange.track(@account.id, number_of_friends)
+  FriendMicroChange.track(@account.id, number_of_friends)
   
 end

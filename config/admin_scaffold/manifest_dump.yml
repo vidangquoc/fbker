@@ -266,6 +266,38 @@ story:
       
 
 
+friend_micro_change:
+
+  list:
+    columns:
+      order: account_id,number_of_friends,difference,requests_sent,date,created_at
+      
+  
+  
+  form:
+    columns:
+      order: account_id,number_of_friends,difference,requests_sent,date
+      
+  
+
+      customize:
+      
+    
+  
+        date:
+        
+      
+    
+          field_type: date
+          
+      
+    
+    
+  
+      
+      
+
+
 system_message:
 
   list:
@@ -530,13 +562,13 @@ friend_change:
 
   list:
     columns:
-      order: account_id,date,number_of_friends,difference
+      order: account_id,date,number_of_friends,difference,requests_sent
       
   
   
   form:
     columns:
-      order: account_id,date,number_of_friends,difference
+      order: account_id,date,number_of_friends,difference,requests_sent
       
   
 

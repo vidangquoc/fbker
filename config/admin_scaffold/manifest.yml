@@ -303,4 +303,24 @@ friend_change:
           date:
             field_type: date
             date_format: yy-mm-dd
+            
+            
+friend_micro_change:
+
+  list:
+    columns:
+      order: account_id,number_of_friends,difference,requests_sent,created_at
+      customize:
+        created_at:
+          filter: "|date:'dd/MM/yyyy HH:mm:ss'"
+      
+    search:
+      columns:
+        order: account_id, date
+        customize:
+          date:
+            field_type: date
+            date_format: yy-mm-dd
+  
+ 
           
