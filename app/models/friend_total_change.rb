@@ -19,15 +19,17 @@ class << FriendTotalChange
     
     total_friends = Account.total_friends
     total_warnings = Account.total_invitation_warnings
+    requests_sent_today =  Account.facebook_friend_requests_sent_today
     
     previous_change = previous
       
     change = find_or_initialize_by({date: Date.today})
     change.difference         = previous_change.nil? ? 0 : total_friends - previous_change.number_of_friends
     change.number_of_friends  = total_friends
-    change.requests_sent      = Account.facebook_friend_requests_sent_today
+    change.requests_sent      = requests_sent_today
     change.warnings           = total_warnings
     change.warning_difference = previous_change.nil? ? 0 : total_warnings - previous_change.warnings
+    change.friends_per_100_requests = requests_sent_today != 0 ? (change.difference.fdiv(requests_sent_today)*100).round : 0
     
     change.save
     
