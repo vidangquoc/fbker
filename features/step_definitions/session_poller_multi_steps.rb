@@ -23,15 +23,17 @@ Then(/^The program polls for web sessions with reusable browser sessions$/) do
         accounts = post_accounts + idle_accounts
         
         if post_accounts.any?
-          Log.poller(post_accounts)
-          Log.poller(idle_accounts)
-          Log.poller(accounts)
+          Log.poller(post_accounts.map(&:id))
+          Log.poller(idle_accounts.map(&:id))
+          Log.poller(accounts.map(&:id))
+          3.times{Log.poller('')}
         end
         
         if accounts.map(&:id).uniq.length != accounts.length
-          Log.poller_strange(post_accounts)
-          Log.poller_strange(idle_accounts)
-          Log.poller_strange(accounts)
+          Log.poller_strange(post_accounts.map(&:id))
+          Log.poller_strange(idle_accounts.map(&:id))
+          Log.poller_strange(accounts.map(&:id))
+          3.times{Log.poller('')}
         end
         
         idle_sessions.first(accounts.length).zip(accounts).each do |idle_session, account|
