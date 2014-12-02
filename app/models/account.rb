@@ -65,7 +65,7 @@ class Account < ActiveRecord::Base
   end    
       
   def can_post_story?
-    Account.can_post_story(nil,id).to_a.any?  &&  !get_story_to_post.nil?
+    Account.can_post_story(nil,[],id).to_a.any?  &&  !get_story_to_post.nil?
   end
   
   def suitable_for_friend_invitation_activities?
@@ -412,7 +412,7 @@ class Account < ActiveRecord::Base
    
   class << self
   
-    def most_idle(number_of_accounts = -1)
+    def most_idle(number_of_accounts = -1, excluded_account_ids = [])
   
       sql = <<-SQL
   
@@ -445,7 +445,7 @@ class Account < ActiveRecord::Base
         
     end
     
-    def can_post_story(limit = nil, account_id = nil)
+    def can_post_story(limit = nil, excluded_account_ids = [], account_id = nil)
       
       limit = limit || 15
       
@@ -461,6 +461,7 @@ class Account < ActiveRecord::Base
       .where(['id NOT IN (SELECT account_id FROM posts WHERE created_at BETWEEN ? AND ?)', start_window, end_window])   
       
       query = query.where(id: account_id) if !account_id.nil?
+      query = query.where(['id NOT IN (?)', excluded_account_ids]) if excluded_account_ids.any?
       
       query
            
