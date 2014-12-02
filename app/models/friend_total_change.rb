@@ -18,15 +18,16 @@ class << FriendTotalChange
   def track()
     
     total_friends = Account.total_friends
+    total_warnings = Account.total_invitation_warnings
     
     previous_change = previous
-    
-    diff = previous_change.nil? ? 0 : total_friends - previous_change.number_of_friends
-    
+      
     change = find_or_initialize_by({date: Date.today})
-    change.difference         = diff
+    change.difference         = previous_change.nil? ? 0 : total_friends - previous_change.number_of_friends
     change.number_of_friends  = total_friends
     change.requests_sent      = Account.facebook_friend_requests_sent_today
+    change.warnings           = total_warnings
+    change.warning_difference = previous_change.nil? ? 0 : total_warnings - previous_change.warnings
     
     change.save
     
