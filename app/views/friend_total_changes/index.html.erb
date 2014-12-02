@@ -26,6 +26,10 @@
         <th sortable-header sorting_handler='sort' sorted_column='difference' ng-model='params.sorting' >Difference</th>
 
         <th sortable-header sorting_handler='sort' sorted_column='requests_sent' ng-model='params.sorting' >Requests Sent</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='warnings' ng-model='params.sorting' >Warnings</th>
+
+        <th sortable-header sorting_handler='sort' sorted_column='warning_difference' ng-model='params.sorting' >Warning Difference</th>
         
         <th>
 
@@ -63,6 +67,18 @@
         <td>
   
           {{friend_total_change.requests_sent}}
+  
+        </td>
+
+        <td>
+  
+          {{friend_total_change.warnings}}
+  
+        </td>
+
+        <td>
+  
+          {{friend_total_change.warning_difference}}
   
         </td>
                           
