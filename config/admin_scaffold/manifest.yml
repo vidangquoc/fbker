@@ -290,7 +290,7 @@ friend_change:
 
   list:
     columns:
-      order: account_id,number_of_friends,difference, requests_sent, date
+      order: account_id,number_of_friends,difference, requests_sent, warnings, warning_difference, date
       customize:
         date:
           filter: "|date:'dd/MM/yyyy'"

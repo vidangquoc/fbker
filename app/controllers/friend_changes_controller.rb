@@ -16,7 +16,7 @@ class FriendChangesController < ApplicationController
 
       
 
-        render json: "{\"friend_changes\": #{ result[:query].includes(:account).to_json( :include=>{ :account => { :only => [:id] } } , :methods => [:request_sent] ) }, \"total_items\": #{result[:count]}}"    
+        render json: "{\"friend_changes\": #{ result[:query].includes(:account).to_json( :include=>{ :account => { :only => [:id] } }  ) }, \"total_items\": #{result[:count]}}"    
 
 
         
