@@ -8,13 +8,15 @@ class << FriendChange
     
     account = Account.find(account_id)
     previous_change = previous(account_id)
+    requests_sent_today = account.facebook_friend_requests_sent_today
        
     change = find_or_initialize_by({account_id: account_id, date: Date.today})
     change.difference = previous_change.nil? ? 0 : number_of_friends - previous_change.number_of_friends
     change.number_of_friends = number_of_friends
-    change.requests_sent = Account.find(account_id).facebook_friend_requests_sent_today
+    change.requests_sent = requests_sent_today
     change.warnings = account.friend_invitation_warnings
     change.warning_difference = previous_change.nil? ? 0 : account.friend_invitation_warnings - previous_change.warnings
+    change.friends_per_100_requests = requests_sent_today != 0 ? (change.difference.fdiv(requests_sent_today)*100).round : 0
     
     change.save
     
