@@ -1,5 +1,10 @@
 class FriendChange < ActiveRecord::Base
   belongs_to :account
+  
+  def update_friends_per_100_requests
+    update_attribute :friends_per_100_requests, (requests_sent != 0 ? (difference.fdiv(requests_sent)*100).round : 0)
+  end
+  
 end
 
 class << FriendChange
