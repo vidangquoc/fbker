@@ -6,7 +6,7 @@ Then(/^The program polls for web sessions with reusable browser sessions$/) do
     
     child_sessions = child_sessions.select{|session| session.status == 'running'}
     
-    running_account_ids = child_sessions.map(&:current_child_session).compact.map(&:account_id)
+    running_account_ids = child_sessions.map(&:account_id).compact
     
     (SystemConfiguration.sessions_max_concurent - child_sessions.length).times do
       child_sessions.push(session_poller_multi_start_child_session)
