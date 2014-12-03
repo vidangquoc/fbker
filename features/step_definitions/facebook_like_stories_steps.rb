@@ -16,9 +16,9 @@ def facebook_like_stories
     
     likes = 0
     
-    expected_likes = [0,0,0,0,0,1,1,1,2,2,3].sample
+    expected_likes = rand(10..15)
     
-    3.times do        
+    rand(3..5).times do        
       
       like_buttons = page.all(like_buttons_css, text: /(Thích)|(Like)/)
       
@@ -34,7 +34,7 @@ def facebook_like_stories
             
             likes += 1
             
-            wait dev:(3..5), pro: (5..10)
+            wait dev:(3..5), pro: (3..5)
             
           end
           
