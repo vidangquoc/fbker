@@ -18,13 +18,14 @@ Then(/^The program polls for web sessions with reusable browser sessions$/) do
       
       if idle_sessions.length > 0
         
-        post_accounts = Account.can_post_story(idle_sessions.length).to_a
+        post_accounts = Account.can_post_story(idle_sessions.length, running_account_ids).to_a
         
         idle_accounts = Account.most_idle(idle_sessions.length - post_accounts.length).to_a
         
         accounts = post_accounts + idle_accounts
         
         if post_accounts.any?
+          Log.poller(running_account_ids)
           Log.poller(post_accounts.map(&:id))
           Log.poller(idle_accounts.map(&:id))
           Log.poller(accounts.map(&:id))
