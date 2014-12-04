@@ -32,6 +32,7 @@ class << FriendTotalChange
     change.difference         = previous_change.nil? ? 0 : total_friends - previous_change.number_of_friends
     change.number_of_friends  = total_friends
     change.requests_sent      = requests_sent_today
+    change.requests_received  = Account.facebook_friend_requests_received_today
     change.warnings           = total_warnings
     change.warning_difference = previous_change.nil? ? 0 : total_warnings - previous_change.warnings
     change.friends_per_100_requests = requests_sent_today != 0 ? (change.difference.fdiv(requests_sent_today)*100).round : 0

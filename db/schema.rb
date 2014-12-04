@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20141202134503) do
+ActiveRecord::Schema.define(version: 20141204151437) do
 
   create_table "account_configurations", force: true do |t|
     t.integer "account_id"
@@ -103,6 +103,7 @@ ActiveRecord::Schema.define(version: 20141202134503) do
     t.integer "warnings",                 default: 0
     t.integer "warning_difference",       default: 0
     t.integer "friends_per_100_requests", default: 0
+    t.integer "requests_received",        default: 0
   end
 
   add_index "friend_changes", ["account_id", "date"], name: "index_friend_changes_on_account_id_and_date", using: :btree
@@ -132,6 +133,7 @@ ActiveRecord::Schema.define(version: 20141202134503) do
     t.integer  "warnings",                 default: 0
     t.integer  "warning_difference",       default: 0
     t.integer  "friends_per_100_requests", default: 0
+    t.integer  "requests_received",        default: 0
   end
 
   create_table "invitation_batches", force: true do |t|

@@ -290,7 +290,7 @@ friend_change:
 
   list:
     columns:
-      order: account_id,number_of_friends,difference, requests_sent, friends_per_100_requests, warnings, warning_difference, date
+      order: account_id,number_of_friends,difference, requests_sent, friends_per_100_requests, requests_received, warnings, warning_difference, date
       customize:
         date:
           filter: "|date:'dd/MM/yyyy'"
@@ -327,7 +327,7 @@ friend_total_change:
 
   list:
     columns:
-      order: date,number_of_friends,difference,requests_sent, friends_per_100_requests, warnings, warning_difference
+      order: date,number_of_friends,difference,requests_sent, friends_per_100_requests, requests_received, warnings, warning_difference
       customize:
         date:
           filter: "|date:'dd/MM/yyyy'"

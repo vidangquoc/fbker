@@ -274,6 +274,10 @@ class Account < ActiveRecord::Base
   def facebook_friend_requests_sent_today
     facebook_friend_requests.where(['DATE(created_at) = ?', Date.today]).where(request_type: FacebookFriendRequest::TYPES[:outgoing]).count
   end
+  
+  def facebook_friend_requests_received_today
+    facebook_friend_requests.where(['DATE(created_at) = ?', Date.today]).where(request_type: FacebookFriendRequest::TYPES[:incomming]).count
+  end
     
   private
   
@@ -489,6 +493,10 @@ class Account < ActiveRecord::Base
        
     def facebook_friend_requests_sent_today
       where(facebook_ready_for_polling:true).map{|a| a.facebook_friend_requests_sent_today}.sum
+    end
+    
+    def facebook_friend_requests_received_today
+      where(facebook_ready_for_polling:true).map{|a| a.facebook_friend_requests_received_today}.sum
     end
     
     private
