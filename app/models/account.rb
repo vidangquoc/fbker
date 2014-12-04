@@ -272,7 +272,7 @@ class Account < ActiveRecord::Base
   end
   
   def facebook_friend_requests_sent_today
-    facebook_friend_requests.where(['DATE(created_at) = ?', Date.today]).count
+    facebook_friend_requests.where(['DATE(created_at) = ?', Date.today]).where(request_type: FacebookFriendRequest::TYPES[:outgoing]).count
   end
     
   private
@@ -486,13 +486,7 @@ class Account < ActiveRecord::Base
     def total_new_invitation_warnings
       where(facebook_ready_for_polling:true).sum(:new_friend_invitation_warnings)
     end
-    
-    #def facebook_friend_requests_sent_today
-    #  where(facebook_ready_for_polling:true).map do |account|
-    #    {account_id: account.id, requests: account.send(:facebook_friend_requests_sent_today) }
-    #  end
-    #end
-    
+       
     def facebook_friend_requests_sent_today
       where(facebook_ready_for_polling:true).map{|a| a.facebook_friend_requests_sent_today}.sum
     end
