@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20141204151437) do
+ActiveRecord::Schema.define(version: 20141212023531) do
 
   create_table "account_configurations", force: true do |t|
     t.integer "account_id"
@@ -168,6 +168,7 @@ ActiveRecord::Schema.define(version: 20141204151437) do
     t.string   "ad_title_position"
     t.string   "ad_title_color"
     t.integer  "target_page_id"
+    t.string   "id_string"
   end
 
   create_table "system_configurations", force: true do |t|

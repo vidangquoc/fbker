@@ -9,9 +9,7 @@ end
 def facebook_post_stories
   
   return if ! @account.can_post_story?
-  
-  @account.update_attribute :last_posted_story_at, DateTime.now
-  
+    
   story = @account.get_story_to_post
   
   post_form_css = %Q{form[action*="ajax/updatestatus.php"]}  
@@ -33,6 +31,14 @@ def facebook_post_stories
     if_not_found_raise(text_area_css).set(story.url)
     
     if ( find(text_area_css).value.to_s.strip == story.url.to_s.strip ) && page.has_css?(post_image_css)
+      
+        title = if_not_found_raise("#{post_form_css} .mbs span").text
+        
+        #puts title
+        #puts story.id_string
+        #puts 'match' if title.include?(story.id_string)
+        #
+        return if !story.id_string.nil? && !title.include?(story.id_string)
 
         if_not_found_raise(text_area_css).set(story.title.to_s)
         
@@ -83,9 +89,9 @@ def facebook_post_stories
     
     wait_for ['a', {text: /(Like)|(Thích)/}]
        
-    scroll_to_and_click( page.all('a', text: /(Like)|(Thích)/).last )
+    scroll_to_and_click( page.all('a', text: /(Like)|(Thích)/).last ) rescue nil
     
-    wait dev: 1, pro: 1
+    wait dev: 1, pro: 2
     
     scroll_to_and_click( page.all('a', text: /(Share)|(Chia sẻ)/).last )
        
@@ -100,9 +106,7 @@ def facebook_post_stories
   wait dev: 2, pro: 5
   
 rescue NoCssSelectorsMatch => e
-  
-  @account.update_attribute :last_posted_story_at, nil
-  
+    
   SystemMessage.save_message('error', "#{e.message}, session: #{@session.id}", @account.id)
   
 end

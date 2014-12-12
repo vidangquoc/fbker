@@ -36,6 +36,8 @@
 
         <th sortable-header sorting_handler='sort' sorted_column='url' ng-model='params.sorting' >Url</th>
 
+        <th sortable-header sorting_handler='sort' sorted_column='id_string' ng-model='params.sorting' >Id String</th>
+
         <th sortable-header sorting_handler='sort' sorted_column='image' ng-model='params.sorting' >Image</th>
 
         <th sortable-header sorting_handler='sort' sorted_column='expected_posted_times' ng-model='params.sorting' >Expected</th>
@@ -111,6 +113,12 @@
         <td>
     
           <input ng-model='active_story.url' error-message='story_errors.url' />
+  
+        </td>
+  
+        <td>
+    
+          <input ng-model='active_story.id_string' error-message='story_errors.id_string' />
   
         </td>
   
@@ -239,6 +247,12 @@
         </td>
 
         <td>
+  
+          {{story.id_string}}
+  
+        </td>
+
+        <td>
            
           <ul class="enlarge" ng-show='story.image_thumb_url'>
             <li>
@@ -248,6 +262,7 @@
               </span>
             </li>  
           </ul>
+
   
         </td>
 

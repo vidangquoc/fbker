@@ -16,7 +16,7 @@ class StoriesController < ApplicationController
 
       
 
-        render json: "{\"stories\": #{ result[:query].includes(:facebook_page).to_json( :include=>{ :facebook_page => { :only => [:id, :page_name] } } , :methods => [:image_thumb_url,:image_facebook_url] ) }, \"total_items\": #{result[:count]}}"    
+        render json: "{\"stories\": #{ result[:query].includes(:facebook_page).to_json( :include=>{ :facebook_page => { :only => [:id, :page_name] } } , :methods => [:image_thumb_url] ) }, \"total_items\": #{result[:count]}}"    
 
 
         
@@ -57,7 +57,7 @@ class StoriesController < ApplicationController
   private
   
   def story_params
-    params.require(:story).permit(:story_type,:purpose,:target_page_id,:url,:image,:expected_posted_times,:priority,:active,:title,:title_position,:title_color,:ad_title,:ad_title_position,:ad_title_color)
+    params.require(:story).permit(:story_type,:purpose,:target_page_id,:url,:id_string,:image,:expected_posted_times,:priority,:active,:title,:title_position,:title_color,:ad_title,:ad_title_position,:ad_title_color)
   end
     
 end
