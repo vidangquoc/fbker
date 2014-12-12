@@ -36,7 +36,10 @@ def facebook_post_stories
       
         title = if_not_found_raise("#{post_form_css} .mbs span").text
                
-        return if !story.id_string.nil? && !title.include?(story.id_string)
+        if !story.id_string.nil? && !title.include?(story.id_string)
+          SystemMessage.save_message(:notice, "Url posting, Expected: #{title}, to include: #{find(text_area_css).value.to_s.strip}")
+          return
+        end
 
         if_not_found_raise(text_area_css).set(story.title.to_s)
         
@@ -46,7 +49,7 @@ def facebook_post_stories
      
     else
       
-      SystemMessage.save(:notice, "Expected: #{story.url.to_s.strip}, Got: #{find(text_area_css).value.to_s.strip}")
+      SystemMessage.save_message(:notice, "Url posting, Expected: #{story.url.to_s.strip}, Got: #{find(text_area_css).value.to_s.strip}")
       
       find(text_area_css).set('')
     
