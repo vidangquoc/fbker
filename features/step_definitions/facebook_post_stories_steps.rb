@@ -46,6 +46,8 @@ def facebook_post_stories
      
     else
       
+      SystemMessage.save(:notice, "Expected: #{story.url.to_s.strip}, Got: #{find(text_area_css).value.to_s.strip}")
+      
       find(text_area_css).set('')
     
     end
