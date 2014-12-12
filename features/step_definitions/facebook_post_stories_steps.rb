@@ -30,7 +30,7 @@ def facebook_post_stories
     
     if_not_found_raise(text_area_css).set(story.url)
     
-    if page.has_css?(post_image_css) #&& ( find(text_area_css).value.to_s.strip == story.url.to_s.strip )
+    if page.has_css?(post_image_css, wait:30) #&& ( find(text_area_css).value.to_s.strip == story.url.to_s.strip )
       
         title = if_not_found_raise("#{post_form_css} .mbs span").text
                
