@@ -32,7 +32,7 @@ def facebook_post_stories
     
     wait dev: 1, pro: 3
     
-    if ( find(text_area_css).value.to_s.strip == story.url.to_s.strip ) && page.has_css?(post_image_css)
+    if page.has_css?(post_image_css) #&& ( find(text_area_css).value.to_s.strip == story.url.to_s.strip )
       
         title = if_not_found_raise("#{post_form_css} .mbs span").text
                
@@ -48,8 +48,6 @@ def facebook_post_stories
         story.record_post(@account)
      
     else
-      
-      SystemMessage.save_message(:notice, "Url posting, Expected: #{story.url.to_s.strip}, Got: #{find(text_area_css).value.to_s.strip}")
       
       find(text_area_css).set('')
     
