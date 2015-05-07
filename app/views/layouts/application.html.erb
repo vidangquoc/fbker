@@ -64,6 +64,8 @@
 							<ul class="dropdown-menu" role="menu">								
 								<%= nav_item "MESSAGES", system_messages_path, SystemMessage %>
 								<li class="divider"></li>
+								<%= nav_item "UNHANDLED ERROR MESSAGES",unhandled_error_messages_path, UnhandledErrorMessage %>
+								<li class="divider"></li>
 								<%= nav_item "REQUESTS", facebook_friend_requests_path, FacebookFriendRequest %>	
 								<li class="divider"></li>
 								<%= nav_item "CHANGES",friend_changes_path, FriendChange %>

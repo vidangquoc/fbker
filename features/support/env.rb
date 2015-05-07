@@ -99,13 +99,15 @@ Spork.prefork do
       Log.send("#{@session.id}.html", page.html, 'cucumber')
       
       page.save_screenshot( Rails.root.join('log','cucumber',"#{@session.id}.png") )
-            
-      @session.account.update_attribute(:facebook_ready_for_polling, false) if ! scenario.exception.is_a?(Net::ReadTimeout)
-            
-      @session.update_attribute(:error_handled, false)
-    
-      while !@session.is_error_handled?
-        wait dev: 3, pro: 5
+      
+      if UnhandledErrorMessage.not_exists?(scenario.exception.message)
+        
+        @session.account.update_attribute(:facebook_ready_for_polling, false)
+              
+        @session.update_attribute(:error_handled, false)
+      
+        wait dev: 3, pro: 5 while !@session.is_error_handled?
+       
       end
             
       @session.update({

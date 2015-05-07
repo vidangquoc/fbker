@@ -331,3 +331,14 @@ friend_total_change:
       customize:
         date:
           filter: "|date:'dd/MM/yyyy'"
+          
+          
+unhandled_error_message:
+
+  list:
+    columns:
+      order: message
+    form:
+      columns:
+        active: message
+    
