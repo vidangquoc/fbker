@@ -96,23 +96,28 @@ Spork.prefork do
           
     if(scenario.failed?)
       
-      @session.update_attribute(:error_handled, false)
-      
-      @session.account.update_attribute(:facebook_ready_for_polling, false) if ! scenario.exception.is_a?(Net::ReadTimeout)
-      
       Log.send("#{@session.id}.html", page.html, 'cucumber')
       
       page.save_screenshot( Rails.root.join('log','cucumber',"#{@session.id}.png") )
+            
+      @session.account.update_attribute(:facebook_ready_for_polling, false) if ! scenario.exception.is_a?(Net::ReadTimeout)
       
+      #if scenario.exception.message !~ /\#fbRequestsFlyout \#fbRequestsList .fbRequestList/
+        
+      @session.update_attribute(:error_handled, false)
+    
       while !@session.is_error_handled?
         wait dev: 3, pro: 5
       end
+        
+      #end
       
       @session.update({
                         stopped: true,
                         status:'failed',
                         stopped_at: DateTime.now,
-                        error_type: scenario.exception.class.name
+                        error_type: scenario.exception.class.name,
+                        error_message: scenario.exception.message
       })
      
     else
