@@ -3,6 +3,7 @@ class SystemMessage < ActiveRecord::Base
   belongs_to :account
   
   TYPES = {
+    fatal: 'Fatal',
     error: 'Error',
     notice: 'Notice',
     important: 'Important',
