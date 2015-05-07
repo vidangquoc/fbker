@@ -1,7 +1,7 @@
 namespace :db do
   
   task :backup do |t|
-    system ""    
+    system ""
   end
   
   desc 'change_facebook_friend_request_statuses_to_integer'

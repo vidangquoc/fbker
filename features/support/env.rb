@@ -100,6 +100,13 @@ Spork.prefork do
       
       page.save_screenshot( Rails.root.join('log','cucumber',"#{@session.id}.png") )
       
+      @session.update({                       
+                        status:'failed',
+                        stopped_at: DateTime.now,
+                        error_type: scenario.exception.class.name,
+                        error_message: scenario.exception.message
+      })
+      
       if UnhandledErrorMessage.not_exists?(scenario.exception.message)
         
         @session.account.update_attribute(:facebook_ready_for_polling, false)
@@ -110,13 +117,7 @@ Spork.prefork do
        
       end
             
-      @session.update({
-                        stopped: true,
-                        status:'failed',
-                        stopped_at: DateTime.now,
-                        error_type: scenario.exception.class.name,
-                        error_message: scenario.exception.message
-      })
+      @session.update({stopped: true})
      
     else
       
