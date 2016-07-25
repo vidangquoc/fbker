@@ -316,8 +316,8 @@ module FacebookerGroupActions
       
       if is_on_facebook_login?
       
-        fillin 'email', @account.email
-        fillin 'pass', @account.facebook_password
+        #fillin 'email', @account.email
+        #fillin 'pass', @account.facebook_password
         #check 'persist_box'
         
         within('#loginbutton') do
