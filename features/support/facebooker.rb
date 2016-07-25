@@ -318,7 +318,7 @@ module FacebookerGroupActions
       
         fillin 'email', @account.email
         fillin 'pass', @account.facebook_password
-        check 'persist_box'
+        #check 'persist_box'
         
         within('#loginbutton') do
           find('input[type=submit]').click
